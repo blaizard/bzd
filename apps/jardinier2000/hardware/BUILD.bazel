@@ -1,0 +1,13 @@
+load("@bzd_tscircuit//:defs.bzl", "bzd_tscircuit_binary")
+
+bzd_tscircuit_binary(
+    name = "jardinier2000",
+    srcs = [
+        "jardinier2000.circuit.tsx",
+        "jardinier2000_epaper.circuit.tsx",
+        "jardinier2000_parts.ts",
+        "jardinier2000_rs485.circuit.tsx",
+    ],
+    main = "jardinier2000.circuit.tsx",
+    visibility = ["//visibility:public"],
+)

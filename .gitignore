@@ -41,6 +41,9 @@ _autosave-*
 *.bak
 .history
 
+# Tscircuit
+.tscircuit
+
 # OpenSCAD
 *.stl
 

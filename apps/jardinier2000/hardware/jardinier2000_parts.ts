@@ -1,0 +1,58 @@
+// JLCPCB/LCSC part numbers for the Jardinier2000 BOM.
+// Through-hole wire pads (J2-J5) are intentionally not populated and have no part here.
+
+export const PARTS = {
+	// 0805 resistors, 1%
+	r2r2: { jlcpcb: ["C17521"] },
+	r22: { jlcpcb: ["C17561"] },
+	r120: { jlcpcb: ["C17437"] },
+	r4k7: { jlcpcb: ["C17673"] },
+	r5k1: { jlcpcb: ["C27834"] },
+	r10k: { jlcpcb: ["C17414"] },
+	r47k: { jlcpcb: ["C17713"] },
+	r100k: { jlcpcb: ["C149504"] },
+	r560k: { jlcpcb: ["C15785"] },
+	r1m: { jlcpcb: ["C17514"] },
+
+	// 0805 / 1210 capacitors
+	c10p: { jlcpcb: ["C1785"] },
+	c100n: { jlcpcb: ["C49678"] },
+	c1u: { jlcpcb: ["C28323"] },
+	c4u7: { jlcpcb: ["C1779"] },
+	c10u: { jlcpcb: ["C15850"] },
+	c22u: { jlcpcb: ["C45783"] },
+	c100u: { jlcpcb: ["C7432790"] },
+
+	// Inductors
+	l1u: { jlcpcb: ["C3002557"] },
+	l10u: { jlcpcb: ["C189932"] },
+
+	// Fuse (4 A, 24 V, 2920)
+	fuse: { jlcpcb: ["C19078760"] },
+
+	// Diodes
+	smf5: { jlcpcb: ["C19077498"] },
+	mbr0530: { jlcpcb: ["C53100353"] },
+	bat54: { jlcpcb: ["C7502694"] }, // BAT54WS, SOD-323, exact footprint match
+
+	// Transistors
+	ao3400: { jlcpcb: ["C5296723"] },
+	dmg2301l: { jlcpcb: ["C7472914"] },
+	s8050: { jlcpcb: ["C2146"] },
+
+	// ICs / module
+	esp32: { jlcpcb: ["C2913204"] },
+	tps631000: { jlcpcb: ["C5219190"] },
+	usblc6: { jlcpcb: ["C7519"] },
+	tmp1075: { jlcpcb: ["C2864807"] }, // TMP1075DGKR reel variant
+	thvd1450: { jlcpcb: ["C2671361"] },
+	tps2065: { jlcpcb: ["C353882"] }, // TPS2065CDBVR reel variant
+	txb0108: { jlcpcb: ["C53406"] }, // TXB0108PWR reel variant
+
+	// Connectors
+	usbC: { jlcpcb: ["C165948"] },
+	fpc24: { jlcpcb: ["C202112"] },
+
+	// SMD tact switch, 4 x 3 mm
+	switch: { jlcpcb: ["C720477"] },
+};
