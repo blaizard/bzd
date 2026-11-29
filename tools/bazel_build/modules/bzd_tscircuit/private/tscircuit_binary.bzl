@@ -1,12 +1,15 @@
 """Rules for tscircuit."""
 
-load("@bzd_lib//:sh_binary_wrapper.bzl", "sh_binary_wrapper_impl")
+load("@bzd_lib//:sh_binary_wrapper.bzl", "sh_binary_wrapper", "sh_binary_wrapper_impl")
 load("//private:provider.bzl", "BzdTscircuitInfo")
 
-def _file_to_path(file):
-    """Path of a file within the project directory."""
+def _rlocation_path(ctx, file):
+    """Path of a file within the runfiles tree."""
 
-    return file.short_path.replace("../", "external/")
+    short_path = file.short_path
+    if short_path.startswith("../"):
+        return short_path[3:]
+    return ctx.workspace_name + "/" + short_path
 
 def _bzd_tscircuit_project_impl(ctx):
     sources = ctx.files.srcs + [ctx.file.main]
@@ -16,14 +19,20 @@ def _bzd_tscircuit_project_impl(ctx):
     # Only the sources are exposed, in a dedicated directory of the runfiles, so that
     # the tscircuit CLI does not try to serve the whole runfiles tree.
     root_symlinks = {
-        "project/" + _file_to_path(file): file
+        "project/" + _rlocation_path(ctx, file): file
         for file in sources
     }
 
-    return [DefaultInfo(runfiles = ctx.runfiles(root_symlinks = root_symlinks))]
+    return [sh_binary_wrapper_impl(
+        ctx = ctx,
+        binary = ctx.attr._tsci,
+        command = "cd {root}/project && {binary} \"$@\"",
+        output = ctx.outputs.executable,
+        extra_runfiles = [ctx.runfiles(root_symlinks = root_symlinks)],
+    )]
 
 _bzd_tscircuit_project = rule(
-    doc = """Collect the sources of a tscircuit project in a dedicated runfiles directory.""",
+    doc = """Expose the sources of a tscircuit project and run the tscircuit CLI in its directory.""",
     implementation = _bzd_tscircuit_project_impl,
     attrs = {
         "deps": attr.label_list(
@@ -39,49 +48,6 @@ _bzd_tscircuit_project = rule(
             allow_files = True,
             doc = "Source files of the circuit.",
         ),
-    },
-)
-
-def _bzd_tscircuit_command(mode, main):
-    if mode == "dev":
-        return "cd {{root}}/project && {{binary}} dev {main} \"$@\"".format(main = main)
-    if mode == "svg":
-        return "{{binary}} export {{root}}/project/{main} --format schematic-svg --output \"$@\"".format(main = main)
-    if mode == "json":
-        return "{{binary}} export {{root}}/project/{main} --format circuit-json --output \"$@\"".format(main = main)
-    fail("Unknown mode '{}'.".format(mode))
-
-def _bzd_tscircuit_wrapper_impl(ctx):
-    main = _file_to_path(ctx.file.main)
-
-    return [sh_binary_wrapper_impl(
-        ctx = ctx,
-        binary = ctx.attr._tsci,
-        command = _bzd_tscircuit_command(ctx.attr.mode, main),
-        output = ctx.outputs.executable,
-        extra_runfiles = [
-            ctx.attr.project[DefaultInfo].default_runfiles,
-        ],
-    )]
-
-_bzd_tscircuit_wrapper = rule(
-    doc = """Run the tscircuit CLI on a project.""",
-    implementation = _bzd_tscircuit_wrapper_impl,
-    attrs = {
-        "main": attr.label(
-            mandatory = True,
-            allow_single_file = True,
-            doc = "The tscircuit file to be evaluated.",
-        ),
-        "mode": attr.string(
-            mandatory = True,
-            values = ["dev", "svg", "json"],
-            doc = "The CLI command to run.",
-        ),
-        "project": attr.label(
-            mandatory = True,
-            doc = "The sources of the project.",
-        ),
         "_tsci": attr.label(
             default = Label("//private:tsci"),
             executable = True,
@@ -95,9 +61,9 @@ _bzd_tscircuit_wrapper = rule(
 def bzd_tscircuit_binary(name, srcs, main, deps = [], visibility = None, tags = None):
     """Run a tscircuit project.
 
-    The target `name` starts the development server, `name.svg` and `name.json`
-    generate the schematic and the circuit JSON, the output path is the first
-    argument.
+    The target `name` runs the tscircuit CLI with arbitrary arguments, `name.dev`
+    starts the development server, `name.svg` and `name.json` generate the schematic
+    and the circuit JSON, the output path is the first argument.
 
     Args:
         name: The name of the target.
@@ -108,22 +74,30 @@ def bzd_tscircuit_binary(name, srcs, main, deps = [], visibility = None, tags = 
         tags: Additional tags for the target.
     """
 
-    project = name + ".project"
-
     _bzd_tscircuit_project(
-        name = project,
+        name = name,
         srcs = srcs,
         main = main,
         deps = deps,
-        tags = ["tscircuit", "manual"],
+        visibility = visibility,
+        tags = ["tscircuit"] + (tags or []),
     )
 
-    for suffix, mode in (("", "dev"), (".svg", "svg"), (".json", "json")):
-        _bzd_tscircuit_wrapper(
+    sh_binary_wrapper(
+        name = name + ".dev",
+        binary = name,
+        args = ["dev", "$(rlocationpath {})".format(main)],
+        data = [main],
+        visibility = visibility,
+        tags = ["tscircuit"] + (tags or []),
+    )
+
+    for suffix, format in ((".svg", "schematic-svg"), (".json", "circuit-json")):
+        sh_binary_wrapper(
             name = name + suffix,
-            project = project,
-            main = main,
-            mode = mode,
+            binary = name,
+            args = ["export", "$(rlocationpath {})".format(main), "--format", format, "--output"],
+            data = [main],
             visibility = visibility,
             tags = ["tscircuit"] + (tags or []),
         )
