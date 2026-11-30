@@ -65,8 +65,6 @@ class FeatureDisplay(Feature):
 		self.volumes += [f"{waylandSocket}:{waylandSocket}"]
 		self.dockerCompose = {
 			"service": [
-				"cap_add:",
-				"  - DAC_OVERRIDE",
 				"environment:",
 				f"  - WAYLAND_DISPLAY={waylandDisplay}",
 				f"  - XDG_RUNTIME_DIR={xdgRuntimeDir}",
