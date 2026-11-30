@@ -100,6 +100,7 @@ if __name__ == "__main__":
 		help="Force re-build/clean the container if set.",
 	)
 	parser.add_argument("--no-isolate", action="store_true", help="Disable isolation.")
+	parser.add_argument("--dry", action="store_true", help="Dry run.")
 
 	args, remaining = parser.parse_known_args()
 	sandboxArgs = []
@@ -109,12 +110,14 @@ if __name__ == "__main__":
 		sandboxArgs += ["--build-force"]
 	if args.no_isolate:
 		sandboxArgs += ["--no-isolate"]
+	if args.dry:
+		sandboxArgs += ["--dry", "--verbose"]
 	SandboxContainer.fromCLI(
 		[
 			"--opencode=host-config",
 			"--enable=session",
 			"--enable=isolation",
-			"--enable=volume",
+			"--enable=display",
 			"--isolate",
 			f"--prefix=opencode{args.id}",
 			*sandboxArgs,

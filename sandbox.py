@@ -48,6 +48,32 @@ class Feature:
 			self.dockerFile.append(f"COPY --from=bzd --chown={context.uid}:{context.gid} /tmp/bzd/{source} {destination}")
 
 
+class FeatureDisplay(Feature):
+	"""Feature: Forward the host Wayland display server for clipboard support."""
+
+	def process(self, context: "SandboxContainer") -> None:
+		if os.getenv("XDG_SESSION_TYPE") != "wayland":
+			return
+
+		waylandDisplay = os.getenv("WAYLAND_DISPLAY", "")
+		xdgRuntimeDir = os.getenv("XDG_RUNTIME_DIR", "")
+		if not waylandDisplay or not xdgRuntimeDir:
+			return
+
+		waylandSocket = pathlib.Path(xdgRuntimeDir) / waylandDisplay
+		self.dockerFile += ["RUN sudo apt install -y wl-clipboard"]
+		self.volumes += [f"{waylandSocket}:{waylandSocket}"]
+		self.dockerCompose = {
+			"service": [
+				"cap_add:",
+				"  - DAC_OVERRIDE",
+				"environment:",
+				f"  - WAYLAND_DISPLAY={waylandDisplay}",
+				f"  - XDG_RUNTIME_DIR={xdgRuntimeDir}",
+			]
+		}
+
+
 class FeatureVolume(Feature):
 	"""Feature: Additional volume inside the container."""
 
@@ -658,9 +684,10 @@ services:
 			"isolation": FeatureIsolation,
 			"devcontainer": FeatureDevcontainerCLI,
 			"session": FeatureSession,
+			"display": FeatureDisplay,
 		}
 
-		defaultFeatures = ["docker", "platform", "volume", "isolation", "session"]
+		defaultFeatures = ["docker", "platform", "volume", "isolation", "session", "display"]
 
 		additionalCommands = {
 			"ls": SandboxContainer.ls,
