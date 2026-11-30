@@ -308,6 +308,7 @@ export const EpaperSheet = () => (
 			schTitle="PANEL INTERFACE (FPC 24P)"
 			schX="3"
 			schY="-3"
+			pcbRotation={0}
 			schSheetName={SHEET}
 			exposedNets={[
 				"EPD_BUSY_P",
@@ -342,6 +343,10 @@ export const EpaperSheet = () => (
 				supplierPartNumbers={PARTS.fpc24}
 				footprint="kicad:Connector_FFC-FPC/Hirose_FH12-24S-0.5SH_1x24-1MP_P0.50mm_Horizontal"
 				manufacturerPartNumber="FH12-24S-0.5SH(55)"
+				pcbX={0}
+				pcbY={-27.5}
+				pcbRotation={180}
+				pcbPositionMode="relative_to_board_anchor"
 				pinLabels={{
 					pin1: "NC1",
 					pin2: "GDR",

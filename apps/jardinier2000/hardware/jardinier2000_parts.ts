@@ -16,6 +16,7 @@ export const PARTS = {
 
 	// 0805 / 1210 capacitors
 	c10p: { jlcpcb: ["C1785"] },
+	c18p: { jlcpcb: ["C1797"] },
 	c100n: { jlcpcb: ["C49678"] },
 	c1u: { jlcpcb: ["C28323"] },
 	c4u7: { jlcpcb: ["C1779"] },
@@ -27,6 +28,9 @@ export const PARTS = {
 	l1u: { jlcpcb: ["C3002557"] },
 	l10u: { jlcpcb: ["C189932"] },
 
+	// 32.768 kHz RTC crystal, 12.5 pF load
+	xtal32k: { jlcpcb: ["C32346"] },
+
 	// Fuse (4 A, 24 V, 2920)
 	fuse: { jlcpcb: ["C19078760"] },
 
@@ -34,6 +38,7 @@ export const PARTS = {
 	smf5: { jlcpcb: ["C19077498"] },
 	mbr0530: { jlcpcb: ["C53100353"] },
 	bat54: { jlcpcb: ["C7502694"] }, // BAT54WS, SOD-323, exact footprint match
+	sm712: { jlcpcb: ["C502564"] }, // RS-485 asymmetric TVS, SOT-23
 
 	// Transistors
 	ao3400: { jlcpcb: ["C5296723"] },
@@ -45,7 +50,7 @@ export const PARTS = {
 	tps631000: { jlcpcb: ["C5219190"] },
 	usblc6: { jlcpcb: ["C7519"] },
 	tmp1075: { jlcpcb: ["C2864807"] }, // TMP1075DGKR reel variant
-	thvd1450: { jlcpcb: ["C2671361"] },
+	thvd1420: { jlcpcb: ["C3235215"] },
 	tps2065: { jlcpcb: ["C353882"] }, // TPS2065CDBVR reel variant
 	txb0108: { jlcpcb: ["C53406"] }, // TXB0108PWR reel variant
 

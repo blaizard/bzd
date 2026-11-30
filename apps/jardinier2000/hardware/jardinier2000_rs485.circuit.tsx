@@ -23,6 +23,9 @@ export const Rs485Port = ({ index, name, schX, schY }: Rs485PortProps) => (
 			`FLT${index}`,
 			"GND",
 			"P3V3",
+			`PORT${index}_5V`,
+			`RS485_A${index}`,
+			`RS485_B${index}`,
 			`RS485_DE${index}`,
 			`RS485_RO${index}`,
 			"RS485_TX",
@@ -30,10 +33,10 @@ export const Rs485Port = ({ index, name, schX, schY }: Rs485PortProps) => (
 		]}
 	>
 		<schematicbox
-			schX={0.32}
-			schY={0.63}
-			width={8.99}
-			height={9.19}
+			schX={1.33}
+			schY={-1.46}
+			width={10.6}
+			height={8.42}
 			title={`PORT ${index}`}
 			titleInside
 			titleAlignment="top_left"
@@ -43,9 +46,9 @@ export const Rs485Port = ({ index, name, schX, schY }: Rs485PortProps) => (
 		/>
 		<chip
 			name={`U${3 + index}`}
-			supplierPartNumbers={PARTS.thvd1450}
+			supplierPartNumbers={PARTS.thvd1420}
 			footprint="kicad:Package_SO/SOIC-8_3.9x4.9mm_P1.27mm"
-			manufacturerPartNumber="THVD1450DR"
+			manufacturerPartNumber="THVD1420DR"
 			pinLabels={{
 				pin1: "RO",
 				pin2: "RE",
@@ -65,6 +68,22 @@ export const Rs485Port = ({ index, name, schX, schY }: Rs485PortProps) => (
 				A: `net.RS485_A${index}`,
 				B: `net.RS485_B${index}`,
 				VCC: "net.P3V3",
+			}}
+		/>
+		<chip
+			name={`D${11 + index}`}
+			supplierPartNumbers={PARTS.sm712}
+			footprint="kicad:Package_TO_SOT_SMD/SOT-23"
+			manufacturerPartNumber="SM712"
+			pinLabels={{
+				pin1: "IO1",
+				pin2: "IO2",
+				pin3: "GND",
+			}}
+			connections={{
+				IO1: `net.RS485_A${index}`,
+				IO2: `net.RS485_B${index}`,
+				GND: "net.GND",
 			}}
 		/>
 		<chip
@@ -95,24 +114,6 @@ export const Rs485Port = ({ index, name, schX, schY }: Rs485PortProps) => (
 			manufacturerPartNumber="SMF5.0CA"
 			pinLabels={{ pin1: "cathode", pin2: "anode" }}
 			connections={{ cathode: `net.PORT${index}_5V`, anode: "net.GND" }}
-		/>
-		<chip
-			name={`J${1 + index}`}
-			doNotPlace
-			footprint="kicad:Connector_PinHeader_2.54mm/PinHeader_1x04_P2.54mm_Vertical"
-			manufacturerPartNumber="WIRE PADS"
-			pinLabels={{
-				pin1: "P5V",
-				pin2: "PGND",
-				pin3: "A",
-				pin4: "B",
-			}}
-			connections={{
-				P5V: `net.PORT${index}_5V`,
-				PGND: "net.GND",
-				A: `net.RS485_A${index}`,
-				B: `net.RS485_B${index}`,
-			}}
 		/>
 		<resistor
 			name={`R${13 + index}`}

@@ -1,7 +1,9 @@
 // Ported from jardinier2000.kicad_sch.
 // Subcircuits mirror the dashed functional boxes of the KiCad sheet.
-// Schematic-only port: PCB routing is disabled as the layout lives in KiCad.
+// Schematic + PCB placement port: the board is 100 x 60 mm, 2 layers.
+// Routing is disabled until the placement is finalized.
 // schX/schY use tscircuit schematic units (1 unit ~= 9.24 mm).
+// PCB coordinates are in mm, relative to the board center (0, 0).
 
 import { EpaperSheet } from "./jardinier2000_epaper.circuit";
 import { Rs485Port, RxCombiner } from "./jardinier2000_rs485.circuit";
@@ -12,7 +14,7 @@ const SHEET_RS485 = "RS-485 HUB (4 PORTS)";
 const SHEET_EPAPER = '3.97" E-PAPER (SSD1677)';
 
 export default () => (
-	<board routingDisabled>
+	<board width="100mm" height="60mm" routingDisabled>
 		<schematicsheet name={SHEET} displayName="Main" sheetSize="ANSI_B" />
 		<schematicsheet name={SHEET_RS485} displayName="RS-485 HUB (4 PORTS)" sheetSize="ANSI_B" />
 		<schematicsheet name={SHEET_EPAPER} displayName='3.97" E-PAPER (SSD1677)' sheetSize="ANSI_B" />
@@ -39,7 +41,19 @@ export default () => (
 		<net name="I2C_SCL" />
 		<net name="I2C_SDA" />
 		<net name="P3V3" isPowerNet />
+		<net name="PORT1_5V" />
+		<net name="PORT2_5V" />
+		<net name="PORT3_5V" />
+		<net name="PORT4_5V" />
 		<net name="RESE" />
+		<net name="RS485_A1" />
+		<net name="RS485_A2" />
+		<net name="RS485_A3" />
+		<net name="RS485_A4" />
+		<net name="RS485_B1" />
+		<net name="RS485_B2" />
+		<net name="RS485_B3" />
+		<net name="RS485_B4" />
 		<net name="RS485_DE1" />
 		<net name="RS485_DE2" />
 		<net name="RS485_DE3" />
@@ -82,6 +96,10 @@ export default () => (
 				supplierPartNumbers={PARTS.usbC}
 				footprint="kicad:Connector_USB/USB_C_Receptacle_HRO_TYPE-C-31-M-12"
 				manufacturerPartNumber="TYPE-C-31-M-12"
+				pcbX={46}
+				pcbY={17.5}
+				pcbRotation={270}
+				pcbPositionMode="relative_to_board_anchor"
 				pinLabels={{
 					pin1: "GND_A1",
 					pin2: "VBUS_A4",
@@ -337,10 +355,10 @@ export default () => (
 			]}
 		>
 			<schematicbox
-				schX={-1.07}
-				schY={-0.85}
-				width={9.27}
-				height={8.34}
+				schX={-0.5}
+				schY={0.13}
+				width={11.92}
+				height={9.28}
 				title="ESP32-S3-WROOM-1-N8R2"
 				titleInside
 				titleAlignment="top_left"
@@ -354,6 +372,10 @@ export default () => (
 				supplierPartNumbers={PARTS.esp32}
 				footprint="kicad:RF_Module/ESP32-S3-WROOM-1"
 				manufacturerPartNumber="ESP32-S3-WROOM-1-N8R2"
+				pcbX={37.075}
+				pcbY={-9.5}
+				pcbRotation={90}
+				pcbPositionMode="relative_to_board_anchor"
 				pinLabels={{
 					pin1: "GND_1",
 					pin2: "V3V3",
@@ -417,15 +439,15 @@ export default () => (
 					IO5: "net.RS485_RX",
 					IO6: "net.RS485_DE1",
 					IO7: "net.RS485_DE2",
-					IO15: "net.RS485_DE3",
-					IO16: "net.RS485_DE4",
+					IO15: "net.XTAL_32K_P",
+					IO16: "net.XTAL_32K_N",
 					IO17: "net.FLT1",
 					IO18: "net.FLT2",
 					IO8: "net.EPD_RST",
 					USB_DM: "net.USB_DN",
 					USB_DP: "net.USB_DP",
 					IO3: "net.IO3",
-					IO46: "net.IO46",
+					IO46: "net.RS485_DE4",
 					IO9: "net.EPD_DC",
 					IO10: "net.EPD_CS",
 					IO11: "net.EPD_DIN",
@@ -434,7 +456,7 @@ export default () => (
 					IO14: "net.EPD_BUSY",
 					IO21: "net.FLT3",
 					IO47: "net.FLT4",
-					IO45: "net.IO45",
+					IO45: "net.RS485_DE3",
 					IO0: "net.BOOT",
 					IO2: "net.I2C_SCL",
 					IO1: "net.I2C_SDA",
@@ -476,6 +498,30 @@ export default () => (
 				footprint="kicad:Capacitor_SMD/C_0805_2012Metric"
 				connections={{ pin1: "net.EN", pin2: "net.GND" }}
 			/>
+			<crystal
+				name="Y1"
+				supplierPartNumbers={PARTS.xtal32k}
+				manufacturerPartNumber="Q13FC13500004"
+				footprint="kicad:Crystal/Crystal_SMD_3215-2Pin_3.2x1.5mm"
+				frequency="32.768kHz"
+				loadCapacitance="12.5pF"
+				pinVariant="two_pin"
+				connections={{ pin1: "net.XTAL_32K_P", pin2: "net.XTAL_32K_N" }}
+			/>
+			<capacitor
+				name="C42"
+				supplierPartNumbers={PARTS.c18p}
+				capacitance="18pF"
+				footprint="kicad:Capacitor_SMD/C_0805_2012Metric"
+				connections={{ pin1: "net.XTAL_32K_P", pin2: "net.GND" }}
+			/>
+			<capacitor
+				name="C43"
+				supplierPartNumbers={PARTS.c18p}
+				capacitance="18pF"
+				footprint="kicad:Capacitor_SMD/C_0805_2012Metric"
+				connections={{ pin1: "net.XTAL_32K_N", pin2: "net.GND" }}
+			/>
 			<resistor
 				name="R7"
 				supplierPartNumbers={PARTS.r10k}
@@ -495,14 +541,14 @@ export default () => (
 				supplierPartNumbers={PARTS.r10k}
 				resistance="10k"
 				footprint="kicad:Resistor_SMD/R_0805_2012Metric"
-				connections={{ pin1: "net.IO45", pin2: "net.GND" }}
+				connections={{ pin1: "net.RS485_DE3", pin2: "net.GND" }}
 			/>
 			<resistor
 				name="R10"
 				supplierPartNumbers={PARTS.r10k}
 				resistance="10k"
 				footprint="kicad:Resistor_SMD/R_0805_2012Metric"
-				connections={{ pin1: "net.IO46", pin2: "net.GND" }}
+				connections={{ pin1: "net.RS485_DE4", pin2: "net.GND" }}
 			/>
 			<resistor
 				name="R11"
@@ -599,6 +645,39 @@ export default () => (
 		<Rs485Port index={2} name="port2" schX={2} schY={7} />
 		<Rs485Port index={3} name="port3" schX={-10} schY={-3} />
 		<Rs485Port index={4} name="port4" schX={2} schY={-3} />
+		{[
+			{ index: 1, schX: -10, schY: 7 },
+			{ index: 2, schX: 2, schY: 7 },
+			{ index: 3, schX: -10, schY: -3 },
+			{ index: 4, schX: 2, schY: -3 },
+		].map(({ index, schX, schY }) => (
+			<chip
+				key={`J${1 + index}`}
+				name={`J${1 + index}`}
+				doNotPlace
+				footprint="kicad:Connector_PinHeader_2.54mm/PinHeader_1x04_P2.54mm_Vertical"
+				manufacturerPartNumber="WIRE PADS"
+				schSheetName={SHEET_RS485}
+				schX={schX + 5}
+				schY={schY - 4}
+				pcbX={20 * index - 50}
+				pcbY={28.23}
+				pcbRotation={0}
+				pcbPositionMode="relative_to_board_anchor"
+				pinLabels={{
+					pin1: "P5V",
+					pin2: "PGND",
+					pin3: "A",
+					pin4: "B",
+				}}
+				connections={{
+					P5V: `net.PORT${index}_5V`,
+					PGND: "net.GND",
+					A: `net.RS485_A${index}`,
+					B: `net.RS485_B${index}`,
+				}}
+			/>
+		))}
 		<RxCombiner schX={-10} schY={-11.5} />
 		<EpaperSheet />
 	</board>
