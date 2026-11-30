@@ -2,6 +2,10 @@ name: checkout
 description: "Checkout a repository to the runner's workspace"
 
 inputs:
+    pr_number:
+        description: "Pull request number (inferred from the event when omitted)."
+        required: false
+        default: ""
     submodules:
         description: "Whether to fetch submodules. Can be 'true' or 'false'."
         required: false
@@ -17,16 +21,17 @@ runs:
         # Special logic for PRs, they do behave differently:
         # - comments on PR are treated as comment on the base branch (no info on the PR branch)
         # - The ref is not populated correctly.
+        # - `workflow_run` runs on the default branch, the PR is in the workflow run payload.
         # PR detection must not rely on `github.event_name`: inside a reusable workflow it is
         # always "workflow_call". Detect the PR from the event payload instead.
         - name: "Gather PR Metadata"
           id: metadata
           shell: bash
           env:
-              IS_PR: ${{ (github.event.issue.pull_request || github.event.pull_request) && 'true' || 'false' }}
+              IS_PR: ${{ (inputs.pr_number != '' || github.event.issue.pull_request || github.event.pull_request || github.event.workflow_run.pull_requests[0]) && 'true' || 'false' }}
               API_URL: ${{ github.api_url }}
               REPOSITORY: ${{ github.repository }}
-              PR_NUMBER: ${{ github.event.pull_request.number || github.event.issue.number }}
+              PR_NUMBER: ${{ inputs.pr_number || github.event.pull_request.number || github.event.issue.number || github.event.workflow_run.pull_requests[0].number }}
               TOKEN: ${{ inputs.token }}
           run: |
               set -euo pipefail

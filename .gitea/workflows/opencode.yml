@@ -10,6 +10,10 @@ on:
     # PR review.
     pull_request_review:
         types: [submitted, edited]
+    # PR gate completion, used to auto-fix failures.
+    workflow_run:
+        workflows: ["PR Gate"]
+        types: [completed]
 
 jobs:
     router:
@@ -28,6 +32,8 @@ jobs:
                   PR_BODY: ${{ github.event.pull_request.body || '' }}
                   IS_PR: ${{ github.event_name == 'issue_comment' && github.event.issue.pull_request && 'true' || 'false' }}
                   ISSUE_NUMBER: ${{ github.event.pull_request.number || github.event.issue.number }}
+                  WORKFLOW_RUN_EVENT: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.event || '' }}
+                  WORKFLOW_RUN_CONCLUSION: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.conclusion || '' }}
               run: |
                   set -euo pipefail
 
@@ -55,6 +61,8 @@ jobs:
                       route="initialize_pr"
                   elif [[ "$EVENT_NAME" == "pull_request_review" && "$ACTOR" != "agent" ]]; then
                       route="update_pr"
+                  elif [[ "$EVENT_NAME" == "workflow_run" && "$WORKFLOW_RUN_EVENT" == "pull_request" && "$WORKFLOW_RUN_CONCLUSION" == "failure" ]]; then
+                      route="fix_pr"
                   else
                       echo "No routing needed for this event."
                   fi
@@ -244,3 +252,41 @@ jobs:
                 - ABSOLUTELY NO introductory filler, thinking text, or explanations.
                 - CRITICAL: If you do not follow this exact format, the CI will fail.
                 - Your response must contain ONLY the summary of the successfully pushed implementation OR the clarification request.
+
+    route_fix_pr:
+        concurrency:
+            group: agent-pr-${{ github.event.workflow_run.pull_requests[0].number }}
+            cancel-in-progress: false
+        needs: [router, lease_linux]
+        runs-on: opencode
+        if: needs.router.outputs.route == 'fix_pr'
+        uses: ./.gitea/workflows/sub_opencode_comment.yml
+        secrets: inherit
+        with:
+            issue_number: ${{ github.event.workflow_run.pull_requests[0].number }}
+            agent: "build"
+            prompt: |
+                You are an expert software engineer fixing PR #${{ github.event.workflow_run.pull_requests[0].number }} in '${{ github.repository }}'.
+                The "PR Gate" workflow failed (run id ${{ github.event.workflow_run.id }}, commit ${{ github.event.workflow_run.head_sha }}). The workspace is already on the PR branch.
+
+                ABORT (do not modify code, just report what you observed) if any of these is true:
+                - `git rev-parse HEAD` is not the failing commit: this run is stale.
+                - Previous `fix(ci):` commits already addressed this same failure (check `git log -5` and their diffs): do not retry, to avoid an infinite loop.
+                - The Gitea MCP or its logs are unavailable: `gitea_actions_run_read` with `list_run_jobs`/`get_job_log_preview` fails or returns nothing useful for run id ${{ github.event.workflow_run.id }}.
+
+                1. READ THE FAILURE LOGS (Gitea MCP)
+                - `list_run_jobs` for the run: keep the jobs with conclusion `failure`.
+                - `get_job_log_preview` for each failing job (pattern '::error::|ERROR|error:|FAILED|FAIL|Traceback', context_lines=6); use `download_job_log` if truncated.
+                - Target the FIRST genuine error. If it is infrastructure-only (lease/runner/network), abort and report.
+
+                2. FIX
+                - Reproduce only the failing command from `.gitea/workflows/pr_gate.yml`.
+                - Smallest root-cause fix. Never disable or weaken CI.
+                - Run `./tools/bazel run :sanitizer` first if the sanitizer step is what failed.
+
+                3. COMMIT & PUSH
+                - One commit starting with `fix(ci):`, then `git push` to the PR branch. No force-push/amend/rebase.
+
+                4. OUTPUT
+                - Short summary: failing job/step, root cause, fix, validation command. No filler.
+                - If blocked, ask one precise QUESTION.
