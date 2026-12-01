@@ -25,10 +25,18 @@ describe("timestamp", () => {
     });
     describe("timestampUs", () => {
         it("Returns the current time in microseconds", () => {
-            // The microsecond value may be slightly below the truncated millisecond
-            // boundary, so allow a tolerance of one millisecond around it.
-            const diff = Math.abs(timestampUs() - timestampMs() * 1000);
-            Exception.assert(diff <= 1000, "Timestamp out of range: diff {}", diff);
+            // Date.now() truncates to the millisecond, so allow one millisecond of
+            // slack on each side of the reference range.
+            const before = timestampMs() * 1000;
+            const timestamp = timestampUs();
+            const after = timestampMs() * 1000;
+            Exception.assert(
+                timestamp >= before - 1000 && timestamp <= after + 1000,
+                "Timestamp out of range: {} not in [{}, {}]",
+                timestamp,
+                before - 1000,
+                after + 1000,
+            );
         });
 
         it("Has a sub-millisecond precision", () => {
