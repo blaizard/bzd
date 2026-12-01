@@ -24,30 +24,39 @@ class NodejsRequirements:
 	def __init__(self, context: Context) -> None:
 		self.context = context
 
-	def get(self) -> Dependencies:
-		"""Get all pinned packages, one per occurrence, in discovery order."""
+	def get(self) -> dict[str, Dependencies]:
+		"""Get all pinned packages, grouped by compile target, in discovery order."""
 
-		dependencies = Dependencies()
-		for _, lock in self._targets():
-			content = json.loads(lock.read_text(encoding="utf-8"))
-			for package in content["packages"]:
-				name, version = _parsePackage(package)
-				dependencies.add(name, version, lock)
+		dependencies: dict[str, Dependencies] = {}
+		for label, lock in self._targets():
+			cluster = self._getLock(lock)
+			if cluster:
+				dependencies[label] = cluster
 		return dependencies
 
-	def upgrade(self, dependencies: Dependencies) -> None:
+	def upgrade(self, dependencies: dict[str, Dependencies]) -> typing.Iterator[tuple[str, Dependencies]]:
 		"""Upgrade every requirements lock by running its compile target."""
 
-		targets = list(self._targets())
+		targets = [target for target in self._targets() if target[0] in dependencies]
 		snapshots = {lock: lock.read_bytes() for _, lock in targets}
 		try:
-			for label, _ in targets:
-				print(".", end="", flush=True)
+			for label, lock in targets:
 				self.context.localBazel(["run", label], timeoutS=None)
+				yield label, self._getLock(lock)
 		except BaseException:
 			for path, content in snapshots.items():
 				path.write_bytes(content)
 			raise
+
+	def _getLock(self, lock: pathlib.Path) -> Dependencies:
+		"""Get all pinned packages of a lock file, one per occurrence."""
+
+		dependencies = Dependencies()
+		content = json.loads(lock.read_text(encoding="utf-8"))
+		for package in content["packages"]:
+			name, version = _parsePackage(package)
+			dependencies.add(name, version, lock)
+		return dependencies
 
 	def _targets(self) -> typing.Iterator[tuple[str, pathlib.Path]]:
 		"""Discover the compile targets and their requirement locks."""

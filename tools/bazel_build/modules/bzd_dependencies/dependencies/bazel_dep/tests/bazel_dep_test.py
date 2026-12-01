@@ -38,11 +38,16 @@ class TestBazelDep(unittest.TestCase):
 			(workspace / "sub").mkdir()
 			(workspace / "sub" / "MODULE.bazel").write_bytes(b'bazel_dep(name = "rules_python", version = "1.0.0")\n')
 
-			dependencies = BazelDep(Context(workspace), _registry({})).get()
+			clusters = BazelDep(Context(workspace), _registry({})).get()
 
+			self.assertEqual(sorted(clusters), ["MODULE.bazel", "sub/MODULE.bazel"])
 			self.assertEqual(
-				sorted((name, version, len(extras)) for name, version, extras in dependencies.items()),
-				[("local", "1.0", 1), ("rules_python", "1.0.0", 2)],
+				sorted((name, version, len(extras)) for name, version, extras in clusters["MODULE.bazel"].items()),
+				[("local", "1.0", 1), ("rules_python", "1.0.0", 1)],
+			)
+			self.assertEqual(
+				sorted((name, version, len(extras)) for name, version, extras in clusters["sub/MODULE.bazel"].items()),
+				[("rules_python", "1.0.0", 1)],
 			)
 
 	def testUpgrade(self) -> None:
@@ -51,8 +56,13 @@ class TestBazelDep(unittest.TestCase):
 			(workspace / "MODULE.bazel").write_bytes(MODULE)
 			dependency = BazelDep(Context(workspace), _registry({"rules_python": ["1.0.0", "1.2.0"]}))
 
-			dependency.upgrade(dependency.get())
+			upgrades = list(dependency.upgrade(dependency.get()))
 
+			self.assertEqual([cluster for cluster, _ in upgrades], ["MODULE.bazel"])
+			self.assertEqual(
+				sorted((name, version) for name, version, _ in upgrades[0][1].items()),
+				[("local", "1.0"), ("rules_python", "1.2.0")],
+			)
 			self.assertEqual(
 				(workspace / "MODULE.bazel").read_bytes(),
 				b'module(name = "root")\n'
@@ -62,15 +72,33 @@ class TestBazelDep(unittest.TestCase):
 				b'bazel_dep(name = "local", version = "1.0")\n',
 			)
 
+	def testUpgradeReportsProgressPerCluster(self) -> None:
+		with tempfile.TemporaryDirectory() as directory:
+			workspace = pathlib.Path(directory)
+			(workspace / "MODULE.bazel").write_bytes(b'bazel_dep(name = "rules_python", version = "1.0.0")\n')
+			(workspace / "sub").mkdir()
+			(workspace / "sub" / "MODULE.bazel").write_bytes(b'bazel_dep(name = "rules_python", version = "1.0.0")\n')
+			dependency = BazelDep(Context(workspace), _registry({"rules_python": ["1.0.0", "1.2.0"]}))
+
+			upgrades = list(dependency.upgrade(dependency.get()))
+
+			self.assertEqual(
+				[(cluster, sorted((name, version) for name, version, _ in upgraded.items())) for cluster, upgraded in upgrades],
+				[
+					("MODULE.bazel", [("rules_python", "1.2.0")]),
+					("sub/MODULE.bazel", [("rules_python", "1.2.0")]),
+				],
+			)
+
 	def testUpgradeIsIdempotent(self) -> None:
 		with tempfile.TemporaryDirectory() as directory:
 			workspace = pathlib.Path(directory)
 			(workspace / "MODULE.bazel").write_bytes(MODULE)
 			dependency = BazelDep(Context(workspace), _registry({"rules_python": ["1.0.0", "1.2.0"]}))
-			dependency.upgrade(dependency.get())
+			list(dependency.upgrade(dependency.get()))
 			upgraded = (workspace / "MODULE.bazel").read_bytes()
 
-			dependency.upgrade(dependency.get())
+			list(dependency.upgrade(dependency.get()))
 
 			self.assertEqual((workspace / "MODULE.bazel").read_bytes(), upgraded)
 
@@ -80,7 +108,7 @@ class TestBazelDep(unittest.TestCase):
 			(workspace / "MODULE.bazel").write_bytes(b"bazel_dep(name = 'rules_python', version = '1.0.0')\r\n")
 			dependency = BazelDep(Context(workspace), _registry({"rules_python": ["1.0.0", "1.2.0"]}))
 
-			dependency.upgrade(dependency.get())
+			list(dependency.upgrade(dependency.get()))
 
 			self.assertEqual(
 				(workspace / "MODULE.bazel").read_bytes(),
@@ -93,7 +121,7 @@ class TestBazelDep(unittest.TestCase):
 			(workspace / "MODULE.bazel").write_bytes(b'bazel_dep(name = "rules_python", version = "2.0.0")\n')
 			dependency = BazelDep(Context(workspace), _registry({"rules_python": ["1.0.0", "1.2.0"]}))
 
-			dependency.upgrade(dependency.get())
+			list(dependency.upgrade(dependency.get()))
 
 			self.assertEqual(
 				(workspace / "MODULE.bazel").read_bytes(),
@@ -110,7 +138,7 @@ class TestBazelDep(unittest.TestCase):
 			dependency = BazelDep(Context(workspace), BcrRegistry(get=HttpClientMock(callback).get))
 
 			with self.assertRaises(HttpClientException):
-				dependency.upgrade(dependency.get())
+				list(dependency.upgrade(dependency.get()))
 
 			self.assertEqual((workspace / "MODULE.bazel").read_bytes(), MODULE)
 

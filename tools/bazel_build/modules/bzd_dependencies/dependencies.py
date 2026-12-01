@@ -44,26 +44,31 @@ if __name__ == "__main__":
 	success = True
 	context = Context(args.workspace)
 	for name in args.use if args.use else AllDependencies.keys():
-		print(f"==== {name}...", flush=True, end="")
+		print(f"==== {name} ====", flush=True)
 		startTime = time.monotonic()
 		try:
 			dependency = AllDependencies[name](context)
 			dependencies = dependency.get()
-			if not dependencies:
+			if not any(dependencies.values()):
 				raise RuntimeError(f"No dependencies found for '{name}'.")
 			if args.upgrade:
-				dependency.upgrade(dependencies)
-				upgraded = dependency.get()
-				print(f" UPGRADED ({time.monotonic() - startTime:.1f}s)")
-				for change in dependencies.diff(upgraded):
-					print(change)
+				previousTime = time.monotonic()
+				for cluster, upgraded in dependency.upgrade(dependencies):
+					currentTime = time.monotonic()
+					changes = dependencies[cluster].diff(upgraded)
+					status = "UPGRADED" if changes else "up to date"
+					print(f"  {cluster}: {status} ({currentTime - previousTime:.1f}s)", flush=True)
+					for change in changes:
+						print(f"    {change}", flush=True)
+					previousTime = currentTime
 			else:
-				print(f" ({time.monotonic() - startTime:.1f}s)")
-				print(dependencies)
+				for cluster, clusterDependencies in dependencies.items():
+					print(f"  {cluster}:", flush=True)
+					for line in str(clusterDependencies).splitlines():
+						print(f"    {line}", flush=True)
 			passed = True
 		except Exception as error:  # noqa: BLE001
-			print(f"{name}... FAILED ({time.monotonic() - startTime:.1f}s)")
-			print(str(error))
+			print(str(error), flush=True)
 			passed = False
 
 		success = success and passed

@@ -16,26 +16,25 @@ class PipRequirements:
 	def __init__(self, context: Context) -> None:
 		self.context = context
 
-	def get(self) -> Dependencies:
-		"""Get all pinned requirements, one per occurrence, in discovery order."""
+	def get(self) -> dict[str, Dependencies]:
+		"""Get all pinned requirements, grouped by update target, in discovery order."""
 
-		dependencies = Dependencies()
-		for _, _, lock in self._targets():
-			for line in lock.read_text(encoding="utf-8").splitlines():
-				match = _PIN.match(line)
-				if match is not None:
-					dependencies.add(match.group(1), match.group(2), lock)
+		dependencies: dict[str, Dependencies] = {}
+		for label, _, lock in self._targets():
+			cluster = self._getLock(lock)
+			if cluster:
+				dependencies[label] = cluster
 		return dependencies
 
-	def upgrade(self, dependencies: Dependencies) -> None:
+	def upgrade(self, dependencies: dict[str, Dependencies]) -> typing.Iterator[tuple[str, Dependencies]]:
 		"""Upgrade every requirements lock by running the update target of its compile rule."""
 
-		targets = list(self._targets())
+		targets = [target for target in self._targets() if target[0] in dependencies]
 		snapshots = {lock: lock.read_bytes() for _, _, lock in targets}
 		try:
-			for label, root, _ in targets:
-				print(".", end="", flush=True)
+			for label, root, lock in targets:
 				self._runBazel(root, label)
+				yield label, self._getLock(lock)
 		except BaseException:
 			for path, content in snapshots.items():
 				path.write_bytes(content)
@@ -45,6 +44,16 @@ class PipRequirements:
 			for _, _, lock in targets:
 				for path in lock.parent.glob(".__atomic-write*"):
 					path.unlink(missing_ok=True)
+
+	def _getLock(self, lock: pathlib.Path) -> Dependencies:
+		"""Get all pinned requirements of a lock file, one per occurrence."""
+
+		dependencies = Dependencies()
+		for line in lock.read_text(encoding="utf-8").splitlines():
+			match = _PIN.match(line)
+			if match is not None:
+				dependencies.add(match.group(1), match.group(2), lock)
+		return dependencies
 
 	def _targets(self) -> typing.Iterator[tuple[str, pathlib.Path, pathlib.Path]]:
 		"""Discover the update targets of the compile_pip_requirements rules."""
@@ -62,11 +71,9 @@ class PipRequirements:
 			path, label = location.groups()
 			name = label.rsplit(":", 1)[-1].removesuffix(".update")
 			lock = (pathlib.Path(path).parent / f"{name}.txt").resolve()
-			root = lock.parent
-			while not (root / "MODULE.bazel").exists():
-				if root.parent == root:
-					raise RuntimeError(f"Cannot find the module root of '{lock}'.")
-				root = root.parent
+			root = next((parent for parent in lock.parents if (parent / "MODULE.bazel").exists()), None)
+			if root is None:
+				raise RuntimeError(f"Cannot find the module root of '{lock}'.")
 			yield label, root, lock
 
 	def _runBazel(self, moduleRoot: pathlib.Path, label: str) -> None:
