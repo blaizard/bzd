@@ -42,7 +42,7 @@ format_spec ::= [sign][#][.precision][type]
 
 | Option | Description                                                |
 | ------ | ---------------------------------------------------------- |
-| `+`    | Always prefix the number with its sign.                    |
+| `+`    | Accepted but ignored; signs are only emitted if negative.  |
 | `-`    | Prefix the number with its sign only when it is negative.  |
 | `#`    | Alternate form, prefixes the output with `0b`, `0o`, `0x`. |
 | `b`    | Binary representation.                                     |

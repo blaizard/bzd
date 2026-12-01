@@ -147,7 +147,7 @@ where
 }
 ```
 
-The component implementation provides the concrete struct and implements the trait. The runtime support crate `//rust/bdl/generator/impl/adapter:component` provides `Component`, `CompositionComponent`, `StaticComponent`, `ComponentHandle`, and the `Lifecycle` trait.
+The component implementation provides the concrete struct and implements the trait. The runtime support crate `//rust/bdl/generator/impl/adapter:component` provides `CompositionComponent`, `StaticComponent`, `ComponentHandle`, and the `Lifecycle` trait.
 
 A config dependency can default to an inline component instance:
 
