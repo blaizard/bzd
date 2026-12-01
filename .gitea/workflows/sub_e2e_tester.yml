@@ -84,9 +84,18 @@ jobs:
                   } >> "$GITHUB_ENV"
 
             - name: "Create issue"
+              id: create_issue
               if: steps.parse.outputs.failure_found == 'true'
               uses: ./.gitea/actions/issue
               with:
                   token: ${{ secrets.BZD_AGENT_TOKEN }}
                   title: ${{ env.ISSUE_TITLE }}
                   body: ${{ env.ISSUE_BODY }}
+
+            - name: "Request plan"
+              if: steps.parse.outputs.failure_found == 'true'
+              uses: ./.gitea/actions/comment
+              with:
+                  issue_number: ${{ steps.create_issue.outputs.issue_number }}
+                  token: ${{ secrets.BZD_AGENT_TOKEN }}
+                  body: "/plan"

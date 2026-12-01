@@ -18,7 +18,10 @@ inputs:
         required: true
     body_file:
         description: "Path to a file containing the comment body (supports markdown)"
-        required: true
+        required: false
+    body:
+        description: "The comment body (supports markdown)"
+        required: false
 
 runs:
     using: composite
@@ -31,10 +34,18 @@ runs:
               TOKEN: ${{ inputs.token }}
               ISSUE_NUMBER: ${{ inputs.issue_number }}
               BODY_FILE: ${{ inputs.body_file }}
+              BODY: ${{ inputs.body }}
           run: |
               set -euo pipefail
 
-              payload=$(jq -n --rawfile body "$BODY_FILE" '{body: $body}')
+              if [[ -n "${BODY_FILE:-}" ]]; then
+                  payload=$(jq -n --rawfile body "$BODY_FILE" '{body: $body}')
+              elif [[ -n "${BODY:-}" ]]; then
+                  payload=$(jq -n --arg body "$BODY" '{body: $body}')
+              else
+                  echo "ERROR: either 'body' or 'body_file' must be provided." >&2
+                  exit 1
+              fi
 
               curl -sS --fail-with-body -X POST \
                   -H "Authorization: token $TOKEN" \

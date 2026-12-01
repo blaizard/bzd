@@ -37,15 +37,19 @@ jobs:
               run: |
                   set -euo pipefail
 
-                  route="none"
+                  route=""
                   issue_number="$ISSUE_NUMBER"
 
-                  if [[ "$EVENT_NAME" == "issue_comment" && "$ACTOR" != "agent" ]]; then
+                  if [[ "$EVENT_NAME" == "issue_comment" && "$IS_PR" == "true" ]]; then
                       read -r ACTION _ <<< "$COMMENT_BODY"
                       ACTION="$(printf '%s' "$ACTION" | tr -d '[:cntrl:]')"
-                      if [[ "$IS_PR" == "true" ]]; then
+                      if [[ "$ACTOR" != "agent" ]]; then
                           route="update_pr"
-                      elif [[ "$ACTION" == "/pr" ]]; then
+                      fi
+                  elif [[ "$EVENT_NAME" == "issue_comment" ]]; then
+                      read -r ACTION _ <<< "$COMMENT_BODY"
+                      ACTION="$(printf '%s' "$ACTION" | tr -d '[:cntrl:]')"
+                      if [[ "$ACTION" == "/pr" ]]; then
                           route="create_pr"
                       elif [[ "$ACTION" == "/plan" ]]; then
                           route="issue_plan"
@@ -54,8 +58,6 @@ jobs:
                       elif [[ "$ACTION" == /* ]]; then
                           echo "Unsupported command: $COMMENT_BODY" >&2
                           exit 1
-                      else
-                          echo "No routing needed for this event."
                       fi
                   elif [[ "$EVENT_NAME" == "pull_request" && "$ACTOR" == "agent" && "$PR_BODY" == *"[Issue #"* ]]; then
                       route="initialize_pr"
@@ -63,8 +65,6 @@ jobs:
                       route="update_pr"
                   elif [[ "$EVENT_NAME" == "workflow_run" && "$WORKFLOW_RUN_EVENT" == "pull_request" && "$WORKFLOW_RUN_CONCLUSION" == "failure" ]]; then
                       route="fix_pr"
-                  else
-                      echo "No routing needed for this event."
                   fi
 
                   echo "route=$route" >> $GITHUB_OUTPUT
