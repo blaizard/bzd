@@ -57,15 +57,15 @@ if __name__ == "__main__":
 					currentTime = time.monotonic()
 					changes = dependencies[cluster].diff(upgraded)
 					status = "UPGRADED" if changes else "up to date"
-					print(f"  {cluster}: {status} ({currentTime - previousTime:.1f}s)", flush=True)
+					print(f"{cluster}: {status} ({currentTime - previousTime:.1f}s)", flush=True)
 					for change in changes:
-						print(f"    {change}", flush=True)
+						print(f"   {change}", flush=True)
 					previousTime = currentTime
 			else:
 				for cluster, clusterDependencies in dependencies.items():
-					print(f"  {cluster}:", flush=True)
+					print(f"{cluster}:", flush=True)
 					for line in str(clusterDependencies).splitlines():
-						print(f"    {line}", flush=True)
+						print(f"   {line}", flush=True)
 			passed = True
 		except Exception as error:  # noqa: BLE001
 			print(str(error), flush=True)
