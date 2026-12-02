@@ -497,7 +497,7 @@ public:
 	}
 
 	/// Pop the current element from the list. This is available only if
-	/// supportMultiContainer and supportDiscard is enabled, as it has the knowledge of the parent container.
+	/// supportMultiContainer and supportDiscard are enabled, as it has the knowledge of the parent container.
 	[[nodiscard]] constexpr Result<void> popToDiscard() noexcept
 	requires(supportMultiContainer && supportDiscard)
 	{

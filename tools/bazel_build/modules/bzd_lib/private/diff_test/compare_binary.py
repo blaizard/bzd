@@ -199,7 +199,7 @@ class Diff:
 
 	@property
 	def isMatch(self) -> bool:
-		"""If the 2 content are matching."""
+		"""If the 2 contents are matching."""
 		return len(self.diffs) == 0
 
 	def _preprocess(self) -> None:

@@ -47,7 +47,7 @@ class BufferEntryBulk:
 	# - For a single-node bulk: a BulkEntries list of [subKey, [[ts, value], ...]] entries.
 	# - For a multi-node bulk: a BulkMulti mapping of node uid to a BulkEntries list.
 	data: BulkEntries | BulkMulti
-	# If true, it means that the timestamp given for each entry are the client timestamp in microseconds.
+	# If true, it means that the timestamp given for each entry is the client timestamp in microseconds.
 	# They might be adjusted to match the exact time at which they will be sent.
 	# If false, they will not be modified.
 	isClientTimestamp: bool
@@ -227,7 +227,7 @@ class Node(ArtifactsBase):
 		        uid: The unique identifier of the node.
 		        volume: The volume to which the data should be sent.
 		        path: The path to publish to.
-		        isClientTimestamp: If true, it means that the timestamp given for each entry are the client timestamp in microseconds.
+		        isClientTimestamp: If true, it means that the timestamp given for each entry is the client timestamp in microseconds.
 		                                           They might be adjusted to match the exact time at which they will be sent.
 		                                           If false, they will not be modified.
 		"""

@@ -36,9 +36,7 @@ export function fromChunk(data) {
 }
 
 export async function copy(writeStream, readStream) {
-	return new Promise((resolve, reject) => {
-		readStream.on("error", reject).on("end", resolve).on("finish", resolve).pipe(writeStream);
-	});
+	return pipeline(readStream, writeStream);
 }
 
 export async function* streamChunks(stream) {

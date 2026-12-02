@@ -36,7 +36,7 @@ export default class Mutex {
 	 * Release the current lock and execute (if any) the next process
 	 */
 	release() {
-		// If there are pending lock in the queue
+		// If there are pending locks in the queue
 		if (this.queue.length > 0) {
 			const callback = this.queue.shift();
 			// Immediately process the next item with the next tick. This is done in order

@@ -442,7 +442,7 @@ class Entities:
 			dep = resolver.getEntityResolved(fqn=fqn).assertValue(element=expression.element)
 			if isinstance(dep, Expression):
 				dep.resolveValue(resolver=resolver.make(expression=dep))
-				# Non-literal deps needs to be treated as dependencies to be later resolved.
+				# Non-literal deps need to be treated as dependencies to be later resolved.
 				# Literal ones can be used directly.
 				if not dep.isLiteral:
 					entry.deps.push(dep)

@@ -18,7 +18,7 @@ const Log = LogFactory("authentication", "session");
 ///                  by a 3rd party to access user specific info.
 ///                  This token does not change when refreshed, only its expiration date changes.
 ///                  The sole purpose of the refresh token is to convert it into an access token.
-/// -  access token: This is the one used to authorized request to access specific information.
+/// -  access token: This is the one used to authorize requests to access specific information.
 ///                  It is short-lived and resides in a cache (or any fast access memory). It has
 ///                  a short expiry date.
 ///                  When refreshed it changes together with its expiry date.

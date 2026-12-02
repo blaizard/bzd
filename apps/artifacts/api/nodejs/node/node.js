@@ -48,7 +48,7 @@ export class Node extends ArtifactsBase {
 	/// \param uid The unique identifier of the node.
 	/// \param volume The volume to which the data should be sent.
 	/// \param path The path to publish to.
-	/// \param isClientTimestamp If true, the timestamps given for each entry are the client timestamp
+	/// \param isClientTimestamp If true, the timestamps given for each entry are the client timestamps
 	///                          in microseconds.
 	/// \param callback Function invoked with a `publish(timestampUs, data)` helper.
 	async publishBulk({ uid = null, volume = null, path = null, isClientTimestamp = true } = {}, callback) {

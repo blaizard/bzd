@@ -81,11 +81,11 @@
 			atLeastOne() {
 				return this.getOption("atLeastOne", false);
 			},
-			/// Allow add a new element
+			/// Allow adding a new element
 			allowAdd() {
 				return this.getOption("allowAdd", true);
 			},
-			/// Allow add a new element even if one of the others is empty
+			/// Allow adding a new element even if one of the others is empty
 			allowAddIfEmpty() {
 				return this.getOption("allowAddIfEmpty", false);
 			},

@@ -125,7 +125,7 @@ def estimatePageDPIs(
 	for index, (pageWidth, pageHeight) in enumerate(dimensions):
 		pageArea = pageWidth * pageHeight
 
-		# Area should be within ~2x larger or most common page. This accounts to some pages that are double pages,
+		# Area should be within ~2x larger or most common page. This accounts for some pages that are double pages,
 		# anything larger is likely an outlier.
 		if abs((pageArea - area) / area) > 2.1:
 			pageDPI = dpi * math.sqrt(pageArea / area)

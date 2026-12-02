@@ -97,7 +97,7 @@ def analyze(data: Parser) -> None:
 		[obj for address, obj in byAddresses.items()], key=lambda x: x["address"]
 	)
 
-	# Ensure there is no overlaps
+	# Ensure there are no overlaps
 	addressEnd = 0
 	previousSection = None
 	for item in sortedByAddresses:

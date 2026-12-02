@@ -1,6 +1,6 @@
 # Config
 
-Configuration build settings are used as follow.
+Configuration build settings are used as follows.
 
 ```py
 bzd_config_default(
@@ -23,7 +23,7 @@ bzd_config_default(
 
 ## Key escaping
 
-A key element is a segment of the doted path, separated by '.' (e.g. `nested.key` has the elements `nested` and `key`). To represent a literal '.' or '\' within a single key element, escape it with a backslash (e.g. `a\.b` is the single element `a.b`). Since '\.' is not a valid escape sequence in Starlark string literals, BUILD files must double the backslash: `"a\\.b"`.
+A key element is a segment of the dotted path, separated by '.' (e.g. `nested.key` has the elements `nested` and `key`). To represent a literal '.' or '\' within a single key element, escape it with a backslash (e.g. `a\.b` is the single element `a.b`). Since '\.' is not a valid escape sequence in Starlark string literals, BUILD files must double the backslash: `"a\\.b"`.
 
 ```py
 bzd_config_default(
@@ -54,7 +54,7 @@ The file must have the following syntax:
 }
 ```
 
-Where `<key>` is the doted path of the configuration item to set.
+Where `<key>` is the dotted path of the configuration item to set.
 
 or
 
@@ -62,7 +62,7 @@ or
 bazel build --//path:config.set=key1=value1 --//path:config.set=key2=value2 ...
 ```
 
-Additionally, the configuration can be applied to a rule with `bzd_config_apply` or its variants, as follow for example.
+Additionally, the configuration can be applied to a rule with `bzd_config_apply` or its variants, as follows for example.
 
 ```py
 bzd_config_apply(

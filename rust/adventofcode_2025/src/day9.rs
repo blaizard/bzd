@@ -15,7 +15,7 @@ fn part1(tiles: &Vec<(i64, i64)>) {
         true
     };
 
-    // Check rectangle that are empty
+    // Check rectangles that are empty
     for (x1, y1) in tiles {
         for (x2, y2) in tiles {
             // Area of 0, ignore.

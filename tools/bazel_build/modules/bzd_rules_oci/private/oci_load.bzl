@@ -10,7 +10,7 @@ def bzd_oci_load(name, image, repository, remote_tags, **kwargs):
         name: The name of the bazel target.
         image: The image name.
         repository: Repository of the image.
-        remote_tags: Tags to used.
+        remote_tags: Tags to use.
         **kwargs: Extra arguments common to all build rules.
     """
 

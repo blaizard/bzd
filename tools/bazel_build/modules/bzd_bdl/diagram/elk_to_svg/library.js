@@ -97,7 +97,7 @@ export default class ElkToSVG {
 		}
 	}
 
-	/// Some elements needs to be preprocessed, like the labels for example,
+	/// Some elements need to be preprocessed, like the labels for example,
 	/// as they do not have a size.
 	preprocess(svg, json) {
 		for (const label of json.labels || []) {

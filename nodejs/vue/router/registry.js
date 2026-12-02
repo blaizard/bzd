@@ -9,7 +9,7 @@ export default class Registry {
 		this.wait = {};
 	}
 
-	/// This reset the state of the component registry by clearing waiting actions.
+	/// This resets the state of the component registry by clearing waiting actions.
 	reset() {
 		for (const callbacks of Object.values(this.wait)) {
 			for (const [resolve, reject] of callbacks) {

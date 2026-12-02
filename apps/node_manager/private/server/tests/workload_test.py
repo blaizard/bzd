@@ -103,7 +103,7 @@ class TestWorkload(unittest.TestCase):
 		self.assertAlmostEqual(data["2"]["ttl"], 50)
 
 	def testTerminationWatcher(self) -> None:
-		# Scenario 1: No active leases triggers termination grace period.
+		# Scenario 1: No active leases trigger termination grace period.
 		self.workload.terminationWatcher()
 		self.assertFalse(self.terminated)
 

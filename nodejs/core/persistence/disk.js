@@ -42,7 +42,7 @@ export default class PersistenceDisk {
 				},
 				/**
 				 * Type of operations supported.
-				 * Note arguments needs to be POD as they will be saved as JSON format into file before being replayed.
+				 * Note arguments need to be POD as they will be saved as JSON format into file before being replayed.
 				 */
 				operations: {
 					/**
@@ -180,7 +180,7 @@ export default class PersistenceDisk {
 			dirty: false,
 		};
 
-		// If there is no directories for delta, create it.
+		// If there are no directories for delta, create it.
 		await FileSystem.mkdir(delta.dir);
 
 		// List all existing delta files if any

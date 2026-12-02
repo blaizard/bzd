@@ -73,7 +73,7 @@ class Semver:
 			# Handle 1.0-beta < 1.0
 			if not self.preRelease or not other.preRelease:
 				return self.preRelease > other.preRelease
-			# Each pre release need to be split by '.'
+			# Each pre release needs to be split by '.'
 			splitSelf = self.preRelease.split(".")
 			splitOther = other.preRelease.split(".")
 			for selfPart, otherPart in zip(splitSelf, splitOther):

@@ -73,7 +73,7 @@ class Connections:
 	def addConnection(self, source: EndpointId, sink: EndpointId) -> None:
 		"""Add a new connection between a source and a sink."""
 
-		# Make sure the endpoints exists.
+		# Make sure the endpoints exist.
 		assert source in self.endpoints, (
 			f"The source '{source}' is not registered, only the following are: {list(self.endpoints.keys())}."
 		)

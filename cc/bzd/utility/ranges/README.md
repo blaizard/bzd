@@ -4,7 +4,7 @@ Ranges are any container with `begin()` and `end()` methods that return respecti
 
 Range can be owning or non-owning.
 
-Views is a subset of ranges that do not own the underlying data like a range might do. It only points to it through its iterator pair.
+Views are a subset of ranges that do not own the underlying data like a range might do. They only point to it through their iterator pair.
 
 A view can be created from a range using `ranges::all`.
 

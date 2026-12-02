@@ -131,7 +131,7 @@ export class Storage extends AsyncInitialize {
 
 	/// Try to delete a file or directory from a path, do nothing if the file does not exist.
 	///
-	/// \return true if the file was deleted, false if the file did not exists.
+	/// \return true if the file was deleted, false if the file did not exist.
 	async tryDelete(path) {
 		try {
 			await this.delete(path);

@@ -133,7 +133,7 @@ export default class PersistenceTimeSeries {
 			return;
 		}
 
-		// Make sure the first timestamps is valid
+		// Make sure the first timestamp is valid
 		let timestamp = typeof timestampStart === "undefined" ? -Number.MAX_VALUE : timestampStart;
 		timestamp = Math.max(timestamp, await this.getTimestamp(0));
 		timestampEnd = typeof timestampEnd === "undefined" ? await this.getTimestamp(-1) : timestampEnd;

@@ -41,7 +41,7 @@ class StdOutputToLogger(io.TextIOBase):
 			# If set is called, reset the timer.
 			if self.timeEvent.wait(timeout=self.bufferTimeS):
 				self.timeEvent.clear()
-			# The timeout kicked and there are data in the buffer.
+			# The timeout kicked in and there is data in the buffer.
 			elif len(self.buffer) > 0:
 				self.flush()
 			if len(self.buffer) > self.maxBufferSize:

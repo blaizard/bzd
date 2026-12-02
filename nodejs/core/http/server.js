@@ -422,7 +422,7 @@ export default class HttpServer {
 				const context = new HttpServerContext(request, response);
 
 				// Override the params.
-				// This is needed because Express apply a urldecode operation to the params which is not
+				// This is needed because Express applies a urldecode operation to the params which is not
 				// wanted with variable arguments. Because we need to differentiate between / and %2F.
 				const match = endpoint.match(request.path);
 				Exception.assert(
