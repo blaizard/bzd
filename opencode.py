@@ -3,7 +3,7 @@ import argparse
 import pathlib
 import typing
 
-from sandbox import Feature, SandboxContainer
+from sandbox import Feature, FeatureNodeJs, SandboxContainer
 
 
 class FeatureOpenCode(Feature):
@@ -19,6 +19,10 @@ class FeatureOpenCode(Feature):
 				"help": "Options for the opencode feature.",
 			}
 		}
+
+	@staticmethod
+	def dependencies() -> list[type[Feature]]:
+		return [FeatureNodeJs]
 
 	def process(self, context: SandboxContainer) -> None:
 		# Add Linux essential tools
@@ -36,7 +40,7 @@ class FeatureOpenCode(Feature):
 			"findutils",
 		]
 		self.dockerFile += [
-			f"RUN sudo apt install -y nodejs npm {' '.join(llmEssentials)}",
+			f"RUN sudo apt install -y {' '.join(llmEssentials)}",
 			"RUN sudo npm install -g @opencode/cli",
 		]
 
@@ -75,14 +79,30 @@ class FeatureKiCad(Feature):
 		]
 
 
+class FeatureTscircuit(Feature):
+	"""Feature: Add tscircuit to the container."""
+
+	@staticmethod
+	def dependencies() -> list[type[Feature]]:
+		return [FeatureNodeJs]
+
+	def process(self, context: SandboxContainer) -> None:
+		self.dockerFile += [
+			"RUN npx --yes skills add -g tscircuit/skill --skill tscircuit --agent opencode --yes",
+		]
+
+
 class FeaturePlaywright(Feature):
 	"""Feature: Add Playwright to the container."""
+
+	@staticmethod
+	def dependencies() -> list[type[Feature]]:
+		return [FeatureNodeJs]
 
 	def process(self, context: SandboxContainer) -> None:
 		self.includes(".opencode/skills/playwright-cli", f"{context.home}/.config/opencode/skills/playwright-cli", context)
 		self.dockerFile += [
-			# Newer version require node v20+ (which conflicts with ubuntu stock node version).
-			"RUN sudo npm install -g @playwright/cli@v0.1.15",
+			"RUN sudo npm install -g @playwright/cli",
 			"RUN playwright-cli install-browser chrome --with-deps",
 		]
 
@@ -128,5 +148,6 @@ if __name__ == "__main__":
 			FeatureOpenCode,
 			FeatureKiCad,
 			FeaturePlaywright,
+			FeatureTscircuit,
 		],
 	)

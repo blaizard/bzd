@@ -34,6 +34,10 @@ class Feature:
 	def cli() -> dict[str, dict[str, typing.Any]]:
 		return {}
 
+	@staticmethod
+	def dependencies() -> list[type["Feature"]]:
+		return []
+
 	def process(self, context: "SandboxContainer") -> None:
 		"""Process the feature."""
 		raise RuntimeError("Not Implemented")
@@ -163,12 +167,25 @@ class FeatureIsolation(Feature):
 			self.dockerCompose = {"service": ["network_mode: host"]}
 
 
-class FeatureDevcontainerCLI(Feature):
-	"""Feature: Add the devcontainer CLI to the container."""
+class FeatureNodeJs(Feature):
+	"""Feature: Add Node.js to the container."""
 
 	def process(self, context: "SandboxContainer") -> None:
 		self.dockerFile += [
-			"RUN sudo apt install -y nodejs npm",
+			"COPY --from=node:lts-slim /usr/local/bin /usr/local/bin",
+			"COPY --from=node:lts-slim /usr/local/lib/node_modules /usr/local/lib/node_modules",
+		]
+
+
+class FeatureDevcontainerCLI(Feature):
+	"""Feature: Add the devcontainer CLI to the container."""
+
+	@staticmethod
+	def dependencies() -> list[type[Feature]]:
+		return [FeatureNodeJs]
+
+	def process(self, context: "SandboxContainer") -> None:
+		self.dockerFile += [
 			"RUN sudo npm install -g @devcontainers/cli",
 		]
 
@@ -804,9 +821,14 @@ services:
 
 		# Select only the features asked.
 		featureNames = set(args.enable if len(args.enable) else defaultFeatures) - set(args.disable)
-		features = [allFeatures[name](args) for name in sorted(featureNames)] + [
-			feature(args) for feature in additionalFeatures
-		]
+		featureClasses = [allFeatures[name] for name in sorted(featureNames)] + additionalFeatures
+
+		# Resolve the dependencies of the features.
+		resolvedFeatureClasses = list(
+			{d: True for featureClass in featureClasses for d in [*featureClass.dependencies(), featureClass]}.keys()
+		)
+		features = [featureClass(args) for featureClass in resolvedFeatureClasses]
+
 		sandbox = SandboxContainer(args=args, features=features, temporaryPath=args.temp)
 		sandbox.initialize(dry=args.dry, verbose=args.verbose)
 		if not args.dry:
