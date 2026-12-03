@@ -11,25 +11,23 @@ The design must be water proof (at least IP65):
 
 The device might be outside but the following constraints are acceptable:
 
-- Temperature should be above 5C and belo 40C.
+- Temperature should be above 5C and below 40C.
 - No direct sunlight.
 
 ## Power
 
-The board should be lower power-enabled, meaning the following:
+The board should be low power-enabled, meaning the following:
 
 - Have low quiescent voltage converters.
 - Keep track of the time during deep sleep (with the RTC).
 
 The power budget should be split as follow:
 
-- 5V @ 3A for the input (what is delivered by the USB C).
+- 5V @ 3A for the input.
 - Reserve 1A @ 3.3V for all non-port loads combined, the rest is shared between the ports.
+- The 5V input power can come from the USB-C on the board OR from any of the ports.
 - If one or multiple ports combined exceed the power budget:
   - The rest of the board should work properly.
-  - The 5V power of ALL the ports should be cut or capped.
-  - The cut off should recover by itself when the power budget gets under the limit.
-  - The main controller should be notified by the cut off.
 
 ## Connectivity
 
