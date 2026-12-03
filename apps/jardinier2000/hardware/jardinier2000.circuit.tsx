@@ -1,5 +1,5 @@
-// Ported from jardinier2000.kicad_sch.
-// Subcircuits mirror the dashed functional boxes of the KiCad sheet.
+// Board source of truth (the KiCad sheets are no longer kept in sync).
+// Subcircuits mirror the dashed functional boxes of the schematic.
 // Schematic + PCB placement port: the board is 100 x 60 mm, 2 layers.
 // Routing is disabled until the placement is finalized.
 // schX/schY use tscircuit schematic units (1 unit ~= 9.24 mm).
@@ -32,19 +32,13 @@ export default () => (
 		<net name="EPD_RST_P" />
 		<net name="EPD_SCLK" />
 		<net name="EPD_SCLK_P" />
-		<net name="FLT1" />
-		<net name="FLT2" />
-		<net name="FLT3" />
-		<net name="FLT4" />
 		<net name="GDR" />
 		<net name="GND" isGroundNet />
 		<net name="I2C_SCL" />
 		<net name="I2C_SDA" />
 		<net name="P3V3" isPowerNet />
-		<net name="PORT1_5V" />
-		<net name="PORT2_5V" />
-		<net name="PORT3_5V" />
-		<net name="PORT4_5V" />
+		<net name="PORT_5V" isPowerNet />
+		<net name="PORT_PWR_FLT" />
 		<net name="RESE" />
 		<net name="RS485_A1" />
 		<net name="RS485_A2" />
@@ -63,7 +57,11 @@ export default () => (
 		<net name="RS485_RO3" />
 		<net name="RS485_RO4" />
 		<net name="RS485_RX" />
+		<net name="RS485_RX_EN" />
 		<net name="RS485_TX" />
+		<net name="SD_CLK" />
+		<net name="SD_CMD" />
+		<net name="SD_D0" />
 		<net name="USB_DN" />
 		<net name="USB_DP" />
 		<net name="VBUS" isPowerNet />
@@ -260,7 +258,7 @@ export default () => (
 					LX1: "net.LX1",
 					VIN: "net.VBUS",
 					EN: "net.VBUS",
-					MODE: "net.VBUS",
+					MODE: "net.GND",
 					GND: "net.GND",
 					FB: "net.FB",
 				}}
@@ -323,6 +321,90 @@ export default () => (
 			/>
 		</subcircuit>
 		<subcircuit
+			name="portPowerBudget"
+			schTitle="PORT 5V SWITCH (CH217)"
+			schX="-14"
+			schY="-4"
+			schSheetName={SHEET}
+			exposedNets={["GND", "P3V3", "PORT_5V", "PORT_PWR_FLT", "VBUS"]}
+		>
+			<schematicbox
+				schX={0.91}
+				schY={1.67}
+				width={9.23}
+				height={5.33}
+				title="PORT 5V SWITCH (CH217)"
+				titleInside
+				titleAlignment="top_left"
+				titleFontSize={0.22}
+				titleColor="#006464"
+				strokeStyle="dashed"
+			/>
+			{/* PORT 5V SWITCH (CH217) */}
+			<chip
+				name="U14"
+				supplierPartNumbers={PARTS.ch217}
+				footprint="kicad:Package_TO_SOT_SMD/SOT-23-6"
+				manufacturerPartNumber="CH217K"
+				pinLabels={{
+					pin1: "VOUT",
+					pin2: "GND",
+					pin3: "FLAG_N",
+					pin4: "EN_N",
+					pin5: "ISET",
+					pin6: "VIN",
+				}}
+				connections={{
+					VOUT: "net.PORT_5V",
+					GND: "net.GND",
+					EN_N: "net.GND",
+					FLAG_N: "net.PORT_PWR_FLT",
+					ISET: "net.CH217_ISET",
+					VIN: "net.VBUS",
+				}}
+			/>
+			<resistor
+				name="R36"
+				supplierPartNumbers={PARTS.r40k2}
+				resistance="40.2k"
+				footprint="kicad:Resistor_SMD/R_0805_2012Metric"
+				schRotation={-90}
+				connections={{ pin1: "net.CH217_ISET", pin2: "net.GND" }}
+			/>
+			<resistor
+				name="R37"
+				supplierPartNumbers={PARTS.r100k}
+				resistance="100k"
+				footprint="kicad:Resistor_SMD/R_0805_2012Metric"
+				schRotation={90}
+				connections={{ pin1: "net.PORT_PWR_FLT", pin2: "net.P3V3" }}
+			/>
+			<capacitor
+				name="C44"
+				supplierPartNumbers={PARTS.c10u}
+				capacitance="10uF"
+				footprint="kicad:Capacitor_SMD/C_0805_2012Metric"
+				schRotation={-90}
+				connections={{ pin1: "net.VBUS", pin2: "net.GND" }}
+			/>
+			<capacitor
+				name="C45"
+				supplierPartNumbers={PARTS.c10u}
+				capacitance="10uF"
+				footprint="kicad:Capacitor_SMD/C_0805_2012Metric"
+				schRotation={-90}
+				connections={{ pin1: "net.PORT_5V", pin2: "net.GND" }}
+			/>
+			<capacitor
+				name="C46"
+				supplierPartNumbers={PARTS.c100n}
+				capacitance="100nF"
+				footprint="kicad:Capacitor_SMD/C_0805_2012Metric"
+				schRotation={-90}
+				connections={{ pin1: "net.PORT_PWR_FLT", pin2: "net.GND" }}
+			/>
+		</subcircuit>
+		<subcircuit
 			name="esp32s3"
 			schTitle="ESP32-S3-WROOM-1-N8R2"
 			schX="9"
@@ -336,20 +418,21 @@ export default () => (
 				"EPD_PWR",
 				"EPD_RST",
 				"EPD_SCLK",
-				"FLT1",
-				"FLT2",
-				"FLT3",
-				"FLT4",
 				"GND",
 				"I2C_SCL",
 				"I2C_SDA",
 				"P3V3",
+				"PORT_PWR_FLT",
 				"RS485_DE1",
 				"RS485_DE2",
 				"RS485_DE3",
 				"RS485_DE4",
 				"RS485_RX",
+				"RS485_RX_EN",
 				"RS485_TX",
+				"SD_CLK",
+				"SD_CMD",
+				"SD_D0",
 				"USB_DN",
 				"USB_DP",
 			]}
@@ -441,8 +524,8 @@ export default () => (
 					IO7: "net.RS485_DE2",
 					IO15: "net.XTAL_32K_P",
 					IO16: "net.XTAL_32K_N",
-					IO17: "net.FLT1",
-					IO18: "net.FLT2",
+					IO17: "net.PORT_PWR_FLT",
+					IO18: "net.RS485_RX_EN",
 					IO8: "net.EPD_RST",
 					USB_DM: "net.USB_DN",
 					USB_DP: "net.USB_DP",
@@ -454,12 +537,13 @@ export default () => (
 					IO12: "net.EPD_SCLK",
 					IO13: "net.EPD_PWR",
 					IO14: "net.EPD_BUSY",
-					IO21: "net.FLT3",
-					IO47: "net.FLT4",
 					IO45: "net.RS485_DE3",
 					IO0: "net.BOOT",
 					IO2: "net.I2C_SCL",
 					IO1: "net.I2C_SDA",
+					IO21: "net.SD_CLK",
+					IO47: "net.SD_CMD",
+					IO48: "net.SD_D0",
 					GND_40: "net.GND",
 					GND_41: "net.GND",
 					GND_42: "net.GND",
@@ -475,7 +559,7 @@ export default () => (
 					GND_52: "net.GND",
 					GND_53: "net.GND",
 				}}
-				noConnect={["IO48", "IO35", "IO36", "IO37", "IO38", "IO39", "IO40", "IO41", "IO42", "RXD0", "TXD0"]}
+				noConnect={["IO35", "IO36", "IO37", "IO41", "IO42", "RXD0", "TXD0"]}
 			/>
 			<capacitor
 				name="C6"
@@ -641,41 +725,230 @@ export default () => (
 				connections={{ pin1: "net.P3V3", pin2: "net.GND" }}
 			/>
 		</subcircuit>
+		<subcircuit
+			name="sdNand"
+			schTitle="SD NAND 128MB (MKDV1GCL-ABF)"
+			schX="-2.5"
+			schY="-4.5"
+			schSheetName={SHEET}
+			exposedNets={["GND", "P3V3", "SD_CLK", "SD_CMD", "SD_D0"]}
+		>
+			<schematicbox
+				schX={0.0}
+				schY={0.0}
+				width={12.0}
+				height={8.5}
+				title="SD NAND 128MB (MKDV1GCL-ABF)"
+				titleInside
+				titleAlignment="top_left"
+				titleFontSize={0.22}
+				titleColor="#006464"
+				strokeStyle="dashed"
+			/>
+			{/* SD NAND on SDMMC 1-bit: CLK=IO21, CMD=IO47, D0=IO48, DAT1..3 pulled up only. */}
+			<chip
+				name="U15"
+				schX={0.0}
+				schY={2.6}
+				supplierPartNumbers={PARTS.sdnand}
+				footprint="lga8_grid4x0_p1.27mm_w7.85mm_pw0.7mm_pl1mm"
+				manufacturerPartNumber="MKDV1GCL-ABF"
+				pinLabels={{
+					pin1: "DAT2",
+					pin2: "DAT3",
+					pin3: "CLK",
+					pin4: "GND",
+					pin5: "CMD",
+					pin6: "DAT0",
+					pin7: "DAT1",
+					pin8: "VDD",
+				}}
+				connections={{
+					DAT2: "net.SD_D2",
+					DAT3: "net.SD_D3",
+					CLK: "net.SD_CLK_N",
+					GND: "net.GND",
+					CMD: "net.SD_CMD",
+					DAT0: "net.SD_D0",
+					DAT1: "net.SD_D1",
+					VDD: "net.P3V3",
+				}}
+			/>
+			<resistor
+				name="R38"
+				supplierPartNumbers={PARTS.r10k}
+				resistance="10k"
+				footprint="kicad:Resistor_SMD/R_0805_2012Metric"
+				schX={-4.4}
+				schY={-1.6}
+				schRotation={-90}
+				connections={{ pin1: "net.P3V3", pin2: "net.SD_CMD" }}
+			/>
+			<resistor
+				name="R39"
+				supplierPartNumbers={PARTS.r10k}
+				resistance="10k"
+				footprint="kicad:Resistor_SMD/R_0805_2012Metric"
+				schX={-2.9}
+				schY={-1.6}
+				schRotation={-90}
+				connections={{ pin1: "net.P3V3", pin2: "net.SD_D0" }}
+			/>
+			<resistor
+				name="R40"
+				supplierPartNumbers={PARTS.r10k}
+				resistance="10k"
+				footprint="kicad:Resistor_SMD/R_0805_2012Metric"
+				schX={-1.4}
+				schY={-1.6}
+				schRotation={-90}
+				connections={{ pin1: "net.P3V3", pin2: "net.SD_D1" }}
+			/>
+			<resistor
+				name="R41"
+				supplierPartNumbers={PARTS.r10k}
+				resistance="10k"
+				footprint="kicad:Resistor_SMD/R_0805_2012Metric"
+				schX={0.1}
+				schY={-1.6}
+				schRotation={-90}
+				connections={{ pin1: "net.P3V3", pin2: "net.SD_D2" }}
+			/>
+			<resistor
+				name="R42"
+				supplierPartNumbers={PARTS.r10k}
+				resistance="10k"
+				footprint="kicad:Resistor_SMD/R_0805_2012Metric"
+				schX={1.6}
+				schY={-1.6}
+				schRotation={-90}
+				connections={{ pin1: "net.P3V3", pin2: "net.SD_D3" }}
+			/>
+			<resistor
+				name="R43"
+				supplierPartNumbers={PARTS.r22}
+				resistance="22R"
+				footprint="kicad:Resistor_SMD/R_0805_2012Metric"
+				schX={4.4}
+				schY={2.6}
+				schRotation={-90}
+				connections={{ pin1: "net.SD_CLK", pin2: "net.SD_CLK_N" }}
+			/>
+			<capacitor
+				name="C47"
+				supplierPartNumbers={PARTS.c4u7}
+				capacitance="4.7uF"
+				footprint="kicad:Capacitor_SMD/C_0805_2012Metric"
+				schX={4.0}
+				schY={0.4}
+				schRotation={-90}
+				connections={{ pin1: "net.P3V3", pin2: "net.GND" }}
+			/>
+			<capacitor
+				name="C48"
+				supplierPartNumbers={PARTS.c100n}
+				capacitance="100nF"
+				footprint="kicad:Capacitor_SMD/C_0805_2012Metric"
+				schX={4.65}
+				schY={-0.7}
+				schRotation={-90}
+				connections={{ pin1: "net.P3V3", pin2: "net.GND" }}
+			/>
+		</subcircuit>
 		<Rs485Port index={1} name="port1" schX={-10} schY={7} />
 		<Rs485Port index={2} name="port2" schX={2} schY={7} />
 		<Rs485Port index={3} name="port3" schX={-10} schY={-3} />
 		<Rs485Port index={4} name="port4" schX={2} schY={-3} />
+		{/* Angled M8 sockets: the bodies overhang the board edge so the barrels reach the enclosure panel. */}
 		{[
 			{ index: 1, schX: -10, schY: 7 },
 			{ index: 2, schX: 2, schY: 7 },
 			{ index: 3, schX: -10, schY: -3 },
 			{ index: 4, schX: 2, schY: -3 },
 		].map(({ index, schX, schY }) => (
-			<chip
+			<connector
 				key={`J${1 + index}`}
 				name={`J${1 + index}`}
-				doNotPlace
-				footprint="kicad:Connector_PinHeader_2.54mm/PinHeader_1x04_P2.54mm_Vertical"
-				manufacturerPartNumber="WIRE PADS"
+				supplierPartNumbers={PARTS.portConn}
+				manufacturerPartNumber="M8-S4A-GPL M10-JD"
 				schSheetName={SHEET_RS485}
 				schX={schX + 5}
 				schY={schY - 4}
 				pcbX={20 * index - 50}
-				pcbY={28.23}
-				pcbRotation={0}
+				pcbY={27.0}
+				pcbRotation={180}
 				pcbPositionMode="relative_to_board_anchor"
+				allowOffBoard
 				pinLabels={{
 					pin1: "P5V",
-					pin2: "PGND",
-					pin3: "A",
+					pin2: "A",
+					pin3: "PGND",
 					pin4: "B",
 				}}
 				connections={{
-					P5V: `net.PORT${index}_5V`,
-					PGND: "net.GND",
+					P5V: "net.PORT_5V",
 					A: `net.RS485_A${index}`,
+					PGND: "net.GND",
 					B: `net.RS485_B${index}`,
 				}}
+				footprint={
+					<footprint insertionDirection="from_bottom">
+						{/* Pin diamond and slot positions from the EasyEDA package SMA-TH_M8-S4A-GPL-M10-JD. */}
+						<platedhole
+							shape="circle"
+							pcbX={-1.75}
+							pcbY={-0.975}
+							holeDiameter={1.2}
+							outerDiameter={1.6}
+							portHints={["pin1"]}
+						/>
+						<platedhole
+							shape="circle"
+							pcbX={-1.075}
+							pcbY={0.975}
+							holeDiameter={1.2}
+							outerDiameter={1.6}
+							portHints={["pin2"]}
+						/>
+						<platedhole
+							shape="circle"
+							pcbX={1.75}
+							pcbY={-0.975}
+							holeDiameter={1.2}
+							outerDiameter={1.6}
+							portHints={["pin3"]}
+						/>
+						<platedhole
+							shape="circle"
+							pcbX={1.075}
+							pcbY={0.975}
+							holeDiameter={1.2}
+							outerDiameter={1.6}
+							portHints={["pin4"]}
+						/>
+						{/* Shell solder tabs, mechanically isolated. */}
+						<platedhole
+							shape="oval"
+							pcbX={-6.25}
+							pcbY={-0.475}
+							holeWidth={0.7}
+							holeHeight={3.1}
+							outerWidth={1}
+							outerHeight={4}
+						/>
+						<platedhole
+							shape="oval"
+							pcbX={6.25}
+							pcbY={-0.475}
+							holeWidth={0.7}
+							holeHeight={3.1}
+							outerWidth={1}
+							outerHeight={4}
+						/>
+						<silkscreenrect pcbX={0} pcbY={-8.85} width={12.8} height={20.6} strokeWidth={0.15} />
+						<courtyardrect pcbX={0} pcbY={-8.85} width={12.8} height={20.6} strokeWidth={0.1} />
+					</footprint>
+				}
 			/>
 		))}
 		<RxCombiner schX={-10} schY={-11.5} />

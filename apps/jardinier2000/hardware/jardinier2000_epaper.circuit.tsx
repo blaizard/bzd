@@ -181,7 +181,7 @@ export const EpaperSheet = () => (
 				variant="schottky"
 				footprint="kicad:Diode_SMD/D_SOD-123"
 				manufacturerPartNumber="MBR0530"
-				pinLabels={{ pin1: "cathode", pin2: "anode" }}
+				pinLabels={{ pin1: "anode", pin2: "cathode" }}
 				connections={{ cathode: "net.VGH", anode: "net.D9_SW" }}
 			/>
 			<diode
@@ -190,7 +190,7 @@ export const EpaperSheet = () => (
 				variant="schottky"
 				footprint="kicad:Diode_SMD/D_SOD-123"
 				manufacturerPartNumber="MBR0530"
-				pinLabels={{ pin1: "cathode", pin2: "anode" }}
+				pinLabels={{ pin1: "anode", pin2: "cathode" }}
 				connections={{ cathode: "net.GND", anode: "net.D10_A" }}
 			/>
 			<diode
@@ -199,7 +199,7 @@ export const EpaperSheet = () => (
 				variant="schottky"
 				footprint="kicad:Diode_SMD/D_SOD-123"
 				manufacturerPartNumber="MBR0530"
-				pinLabels={{ pin1: "cathode", pin2: "anode" }}
+				pinLabels={{ pin1: "anode", pin2: "cathode" }}
 				connections={{ cathode: "net.D10_A", anode: "net.VGL" }}
 			/>
 			<capacitor
