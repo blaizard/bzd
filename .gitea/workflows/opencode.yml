@@ -106,6 +106,10 @@ jobs:
                 - Identify the precise technical root cause based on deep research.
                 - Do not ask a question if the answer can be found independently.
 
+                PLAN INSTRUCTIONS:
+                - Keep the plan as minimal as possible.
+                - A good plan is a simple plan.
+
                 STRICT OUTPUT FORMAT:
                 - You MUST start your final output IMMEDIATELY with the word 'PLAN:' or 'QUESTION:'.
                 - ABSOLUTELY NO introductory filler, thinking text, or explanations.
