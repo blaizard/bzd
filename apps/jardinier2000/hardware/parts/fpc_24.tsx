@@ -42,5 +42,10 @@ export const fpc24 = {
     jlcpcb: ["C202112"],
   },
   manufacturerPartNumber: "FH12-24S-0.5SH(55)",
+  pinAttributes: {
+    pin15: {requiresPower: true, requiresVoltage: "3.3V"},
+    pin16: {requiresPower: true, requiresVoltage: "3.3V"},
+    pin17: {requiresGround: true},
+  },
   footprint,
 } as const;

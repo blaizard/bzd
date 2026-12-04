@@ -16,5 +16,10 @@ export const tvsSm712 = {
     jlcpcb: ["C502564"],
   },
   manufacturerPartNumber: "SM712",
+  pinAttributes: {
+    pin1: {isPassive: true},
+    pin2: {isPassive: true},
+    pin3: {requiresGround: true},
+  },
   footprint,
 } as const;

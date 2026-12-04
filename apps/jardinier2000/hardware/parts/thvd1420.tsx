@@ -35,5 +35,9 @@ export const thvd1420 = {
     jlcpcb: ["C3235215"],
   },
   manufacturerPartNumber: "THVD1420DR",
+  pinAttributes: {
+    pin5: {requiresGround: true},
+    pin8: {requiresPower: true, requiresVoltage: "3.3V"},
+  },
   footprint,
 } as const;

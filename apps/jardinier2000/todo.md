@@ -7,7 +7,7 @@ Remaining items from the schematic review of `hardware/jardinier2000.circuit.tsx
 - `tsci export` succeeds.
 - `tsci check netlist`: **0 errors, 0 warnings**.
 - `sanitizer -- --check`: passes.
-- Port binding: J1 16/16, U1 49/49, J2-J5 4/4 each, J6 24/24, U31 8/8, U16 6/6, U2 8/8, U19 10/10.
+- Port binding: J1 16/16, U1 49/49, J2-J5 4/4 each, J6 24/24, U31 8/8, U16 6/6, U2 8/8.
 - No `kicad:` footprint references remain in the TSX; the parts live in `hardware/parts/*.tsx`.
 - Four schematic sheets: `Power`, `MCU / Storage`, `RS-485 HUB (4 PORTS)`, `3.97" E-PAPER (SSD1677)`.
 - Each sheet has its own source file: `jardinier2000_power.circuit.tsx`, `jardinier2000_mcu.circuit.tsx`, `jardinier2000_rs485.circuit.tsx`, `jardinier2000_epaper.circuit.tsx`; `jardinier2000.circuit.tsx` holds the board, cross-sheet nets, and sheet composition.
@@ -20,7 +20,7 @@ Remaining items from the schematic review of `hardware/jardinier2000.circuit.tsx
 
 - [x] **USB-C 3 A input path — decision: keep 1.5 A.** `U14` (CH217, ~1.5 A with `R36 = 40.2 kΩ`) and `U16` (LM66100, 1.5 A) stay. The specification was relaxed from 3 A to a 1.5 A USB-to-port contribution plus up to 1 A for the board (~2.5 A from the USB-C source).
 - [x] **Per-port 2 A limit — decision: PTC fault protection only.** The 2 A-hold PTC (~4 A trip) is accepted as fault protection. The specification now states 2 A nominal per port and that this is not a hard current limit.
-- [ ] **Port load shedding / power budget.** There is no way for the firmware to disconnect a port. `U19` INA226 measures only the board input (`VSYS`), not the port bus. Accepted for the simple architecture; the PTC is the only per-port protection.
+- [ ] **Port load shedding / power budget.** There is no way for the firmware to disconnect a port, and there is no current monitoring. Accepted for the simple architecture; the PTC is the only per-port protection.
 - [x] **USB host overcurrent / CC detection — decision: keep it simple.** `CC1`/`CC2` stay as 5.1 kΩ Rd resistors with no MCU CC sensing. The USB-C source is assumed to be able to deliver the input current; revisit if 3 A or safe operation on a PC host is required.
 - [ ] **Use case 2 current sharing.** With an unpowered board and a lamp actuator on a port, the lamp and the board share the same 2 A PTC. A 2 A lamp plus the board will trip the PTC. Define how the port budget is split and how the lamp is detected.
 - [ ] **PCB packing / placement / routing.** Board is 100×60 mm (panel 96.62×56.24, bezel hides the ~1.7 mm border). Stack-up: the screen sits on the bare **top**; **all components are on the bottom** layer. USB-C on the right edge below the ESP32 (`44.8, −15`, opening right), ESP32 at `33.2, 5` with the antenna on the right edge, four M8 on the top edge pointing outward at x = −30/−10/+10/+30, and J6 at the bottom edge (`−14.65, −25.5`, inside the board and offset left) so the panel FPC wraps around the bottom edge to the bottom-side connector. The display image is rotated 180° in software. Functional subcircuits are PCB-anchored and the four RS-485 cells are explicitly placed. Netlist is 0/0, sanitizer passes, orientation and outside-board errors are 0. Placement still has 60 errors, all passive overlaps in the power/MCU/RS-485 groups. Finish the explicit passive placement before routing; verify the FPC wrap bend radius/length.
@@ -38,11 +38,11 @@ Remaining items from the schematic review of `hardware/jardinier2000.circuit.tsx
 - [ ] **RS-485 RX speed.** The 10 kΩ pull-up with four BAT54 diodes limits the RX rise time to roughly 1 Mbps. Fine for 115200/500 kbps; use 1-2.2 kΩ or a buffer/mux if higher baud is intended.
 - [ ] **Long-cable termination.** Only the master end is terminated with 120 Ω. Ensure the slave devices terminate their end, or add switchable termination per port.
 - [ ] **Hot-plug inrush.** Each port has 100 µF behind a PTC only. Consider an eFuse/soft-start or a larger PTC; inrush can trip the 2 A part.
-- [ ] **Port TVS clamping.** `SMF6.0CA` clamps around 10 V while the LM66100/CH217/INA226 are 5.5-6 V parts. Consider a 5 V-standoff TVS/eFuse combination for a hard 12 V miswire.
-- [ ] **USB data ESD / CC ESD.** The USBLC6 VBUS pin is 5 V, so the data-line clamp is ~5 V on 3.3 V ESP32 pins. Consider a 3.3 V ESD array and add ESD protection on CC1/CC2.
-- [ ] **INA226 input filtering.** Add a ≤10 Ω + 100 nF differential filter at `R44` and use a Kelvin layout; no input filter is present today.
+- [ ] **Port TVS clamping.** `SMF6.0CA` clamps around 10 V while the LM66100/CH217 are 5.5-6 V parts. Consider a 5 V-standoff TVS/eFuse combination for a hard 12 V miswire.
+- [x] **USB data ESD / CC ESD — decision: CC ESD omitted.** Data lines use U3 (USBLC6); the CC pins have only the 5.1 kΩ Rd and no active device, so the second ESD array was removed to limit component count.
+- [x] **INA226 input filtering — removed.** The INA226, its shunt and input filter were removed; the monitor was diagnostic only, not a specification requirement.
 - [ ] **RTC backup.** The 32.768 kHz crystal keeps time in deep sleep, but time is lost on full power removal. Add a supercap/battery if timekeeping across power cycles is required.
-- [ ] **Low-power budget.** The INA226 is ~330 µA and dominates the always-on load. Power-gate it or use a lower-Iq monitor if deep-sleep current matters.
+- [x] **Low-power budget.** The INA226 (~330 µA) was removed; the remaining always-on load is the TPS631000/ESP32.
 - [ ] **Temperature sensor location.** `U13` TMP1075 measures board temperature, not ambient, and sits near the ESP32/regulator. Confirm this matches the intended thermal use case.
 - [ ] **IP65 USB-C.** The M8 connectors are IP67 and the FPC is internal, but the USB-C receptacle is not sealed. The enclosure must provide a sealed USB-C cover/door.
 
@@ -50,7 +50,7 @@ Remaining items from the schematic review of `hardware/jardinier2000.circuit.tsx
 
 - [ ] **Schematic label collisions.** The export still reports 34 schematic styling warnings across the ESP32, Power, RS-485 port, and E-paper blocks. `tsci check schematic-placement` also suggests 59 two-pin rotations, 8 decoupling-capacity groupings, 2 resistor-separated-from-chip-pin fixes, 1 flip, 1 diode-capacitor junction tightening, and 1 crystal centering. Apply the suggested moves/rotations in a follow-up manual pass; the block boxes and spacing are now correct.
 - [ ] **U1 49-port symbol.** The custom ESP32 footprint uses 9 separate thermal pads, producing `GND_41` plus 8 `pin41_internal_*` ports. The netlist puts all of them on GND, so this is electrically fine, but it clutters the symbol. Use a single large thermal pad (or a merged copper shape) to get back to 41 ports.
-- [ ] **Pin attributes / ERC.** 13 components are underspecified; 19 report no power pin and 19 report no ground pin. Add `requiresPower`/`requiresGround` in the `parts/*.tsx` files.
+- [x] **Pin attributes / ERC.** Added `pinAttributes` to the IC/connector parts; pin-specification warnings dropped from 50 to 4 (the remaining 4 are the SM712 TVS, which has no power pin by nature).
 - [x] **J6 FPC orientation.** Checked against the GDEY0397T81P datasheet: the pinout matches 24/24 (pins 1/4/6/7 are NC and VPP is left open), and the FH12-24S-0.5SH is a bottom-contact connector with the panel contacts on its back. With `pcbRotation={180}`, J6 pin 1 lands on the correct side for a front-mounted panel, so the carried-over rotation is correct. Optional: add `insertionDirection` metadata to silence the board-edge placement heuristic.
 - [ ] **Schematic sheet size.** The four sheets use `ANSI_B`; the project style prefers A4. Confirm the larger sheets are intentional.
 - [ ] **Refdes conventions.** J1 and J6 are `<chip>` elements with a `J` prefix; consider using `<connector>`.
@@ -73,4 +73,5 @@ Remaining items from the schematic review of `hardware/jardinier2000.circuit.tsx
 - [x] Added functional one-line descriptions under each block title and enlarged the boxes for extra padding.
 - [x] Re-spaced the subcircuits and re-sized the dashed boxes so all 14 functional blocks are fully enclosed. The boxes are fixed and sized from the current layout; if components move, recompute them.
 - [x] Moved the M8 connectors inside the `Rs485Port` subcircuits and gave every port component an explicit position, fixing the 144 RS-485 component overlaps.
+- [x] Removed the INA226 board-input monitor, shunt and filter; it was not required by the specification and added ~330 µA always-on.
 - [x] Netlist is clean (0 errors, 0 warnings) and the sanitizer passes.

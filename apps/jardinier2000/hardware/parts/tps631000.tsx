@@ -21,5 +21,10 @@ export const tps631000 = {
     jlcpcb: ["C5219190"],
   },
   manufacturerPartNumber: "TPS631000DRLR",
+  pinAttributes: {
+    pin1: {providesPower: true},
+    pin4: {requiresPower: true, requiresVoltage: "5V"},
+    pin7: {requiresGround: true},
+  },
   footprint,
 } as const;

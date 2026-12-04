@@ -61,7 +61,6 @@ export default () => (
 		<net name="USB_DP" />
 		<net name="VBUS" isPowerNet />
 		<net name="VBUS_PRESENT" />
-		<net name="VSYS_BB" isPowerNet />
 		<net name="VGH" />
 		<net name="VGL" />
 		<PowerSheet />

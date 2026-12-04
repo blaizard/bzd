@@ -19,5 +19,10 @@ export const lm66100 = {
     jlcpcb: ["C2869734"],
   },
   manufacturerPartNumber: "LM66100DCKR",
+  pinAttributes: {
+    pin1: {requiresPower: true, requiresVoltage: "5V"},
+    pin2: {requiresGround: true},
+    pin6: {providesPower: true},
+  },
   footprint,
 } as const;

@@ -19,5 +19,10 @@ export const ch217 = {
     jlcpcb: ["C7462749"],
   },
   manufacturerPartNumber: "CH217K",
+  pinAttributes: {
+    pin1: {providesPower: true},
+    pin2: {requiresGround: true},
+    pin6: {requiresPower: true, requiresVoltage: "5V"},
+  },
   footprint,
 } as const;

@@ -21,5 +21,9 @@ export const tmp1075 = {
     jlcpcb: ["C2864807"],
   },
   manufacturerPartNumber: "TMP1075DGKR",
+  pinAttributes: {
+    pin4: {requiresGround: true},
+    pin8: {requiresPower: true, requiresVoltage: "3.3V"},
+  },
   footprint,
 } as const;

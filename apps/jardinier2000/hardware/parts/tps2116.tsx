@@ -21,5 +21,12 @@ export const tps2116 = {
     jlcpcb: ["C3235557"],
   },
   manufacturerPartNumber: "TPS2116DRLR",
+  pinAttributes: {
+    pin1: {requiresGround: true},
+    pin2: {providesPower: true},
+    pin3: {requiresPower: true, requiresVoltage: "5V"},
+    pin6: {requiresPower: true, requiresVoltage: "5V"},
+    pin7: {providesPower: true},
+  },
   footprint,
 } as const;

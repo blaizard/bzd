@@ -7,7 +7,6 @@ import { cap1u } from "./parts/cap_1u";
 import { cap22u } from "./parts/cap_22u";
 import { ch217 } from "./parts/ch217";
 import { fuse4a } from "./parts/fuse_4a";
-import { ina226 } from "./parts/ina226";
 import { ind1u } from "./parts/ind_1u";
 import { lm66100 } from "./parts/lm66100";
 import { res100k } from "./parts/res_100k";
@@ -17,7 +16,6 @@ import { res40k2 } from "./parts/res_40k2";
 import { res5k1 } from "./parts/res_5k1";
 import { res510k } from "./parts/res_510k";
 import { res91k } from "./parts/res_91k";
-import { shunt10m } from "./parts/shunt_10m";
 import { tps2116 } from "./parts/tps2116";
 import { tps631000 } from "./parts/tps631000";
 import { usbC } from "./parts/usb_c";
@@ -114,7 +112,7 @@ export const PowerSheet = () => (
 			pcbX={-18}
 			pcbY={-8}
 			pcbPositionMode="relative_to_board_anchor"
-			exposedNets={["GND", "P3V3", "VSYS_BB"]}
+			exposedNets={["GND", "P3V3", "VSYS"]}
 		>
 			<schematicbox
 				{...buckBox}
@@ -140,8 +138,8 @@ export const PowerSheet = () => (
 					VOUT: "net.P3V3",
 					LX2: "net.LX2",
 					LX1: "net.LX1",
-					VIN: "net.VSYS_BB",
-					EN: "net.VSYS_BB",
+					VIN: "net.VSYS",
+					EN: "net.VSYS",
 					MODE: "net.GND",
 					GND: "net.GND",
 					FB: "net.FB",
@@ -215,25 +213,25 @@ export const PowerSheet = () => (
 		</subcircuit>
 		<subcircuit
 			name="busPower"
-			schTitle="POWER PATH / BUS MONITOR"
+			schTitle="POWER PATH / SOURCE MUX"
 			schX="0"
 			schY="-4"
 			schSheetName={SHEET}
 			pcbX={0}
 			pcbY={-8}
 			pcbPositionMode="relative_to_board_anchor"
-			exposedNets={["GND", "P3V3", "VBUS", "PORT_5V", "VSYS_BB", "VBUS_PRESENT", "I2C_SCL", "I2C_SDA"]}
+			exposedNets={["GND", "VBUS", "PORT_5V", "VSYS", "VBUS_PRESENT"]}
 		>
 			<schematicbox
 				{...busBox}
-				title="POWER PATH / BUS MONITOR"
+				title="POWER PATH / SOURCE MUX"
 				titleInside
 				titleAlignment="top_left"
 				titleFontSize={0.22}
 				titleColor="#006464"
 				strokeStyle="dashed"
 			/>
-			<Description text="Selects USB or port power; monitors board input current." box={busBox} />
+			<Description text="Selects USB or port power for the board; USB presence is sensed separately." box={busBox} />
 			{/* Controller 5V input OR: MODE low selects the higher of USB and the port rail. */}
 			<chip {...tps2116} layer="bottom" name="U31" pinLabels={{
 					pin1: "GND",
@@ -255,34 +253,10 @@ export const PowerSheet = () => (
 				}} noConnect={["ST"]} />
 			<capacitor {...cap1u} layer="bottom" name="C56" capacitance="1uF" connections={{ pin1: "net.VBUS", pin2: "net.GND" }} />
 			<capacitor {...cap1u} layer="bottom" name="C57" capacitance="1uF" connections={{ pin1: "net.PORT_5V", pin2: "net.GND" }} />
-			{/* Controller input current sense. IN+ = source side, IN- = load side. */}
-			<resistor {...shunt10m} layer="bottom" name="R44" resistance="0.01" connections={{ pin1: "net.VSYS", pin2: "net.VSYS_BB" }} />
-			<chip {...ina226} layer="bottom" name="U19" pinLabels={{
-					pin1: "A1",
-					pin2: "A0",
-					pin3: "ALERT",
-					pin4: "SDA",
-					pin5: "SCL",
-					pin6: "VS",
-					pin7: "GND",
-					pin8: "BUS_VOLTAGE",
-					pin9: "IN_N",
-					pin10: "IN_P",
-				}} connections={{
-					A1: "net.GND",
-					A0: "net.GND",
-					SDA: "net.I2C_SDA",
-					SCL: "net.I2C_SCL",
-					VS: "net.P3V3",
-					GND: "net.GND",
-					BUS_VOLTAGE: "net.PORT_5V",
-					IN_N: "net.VSYS_BB",
-					IN_P: "net.VSYS",
-				}} noConnect={["ALERT"]} />
 			<resistor {...res100k} layer="bottom" name="R45" resistance="100k" connections={{ pin1: "net.VBUS", pin2: "net.VBUS_PRESENT" }} />
 			<resistor {...res150k} layer="bottom" name="R46" resistance="150k" connections={{ pin1: "net.VBUS_PRESENT", pin2: "net.GND" }} />
 			<capacitor {...cap10u} layer="bottom" name="C50" capacitance="10uF" connections={{ pin1: "net.VSYS", pin2: "net.GND" }} />
-			<capacitor {...cap22u} layer="bottom" name="C51" capacitance="22uF" connections={{ pin1: "net.VSYS_BB", pin2: "net.GND" }} />
+			<capacitor {...cap22u} layer="bottom" name="C51" capacitance="22uF" connections={{ pin1: "net.VSYS", pin2: "net.GND" }} />
 			<capacitor {...cap100n} layer="bottom" name="C52" capacitance="100nF" connections={{ pin1: "net.VBUS_PRESENT", pin2: "net.GND" }} />
 			<capacitor {...cap100n} layer="bottom" name="C53" capacitance="100nF" connections={{ pin1: "net.VSYS", pin2: "net.GND" }} />
 			<capacitor {...cap100u} layer="bottom" name="C58" capacitance="100uF" connections={{ pin1: "net.VSYS", pin2: "net.GND" }} />

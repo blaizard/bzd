@@ -19,5 +19,9 @@ export const usblc6 = {
     jlcpcb: ["C7519"],
   },
   manufacturerPartNumber: "USBLC6-2SC6",
+  pinAttributes: {
+    pin2: {requiresGround: true},
+    pin5: {requiresPower: true, requiresVoltage: "5V"},
+  },
   footprint,
 } as const;

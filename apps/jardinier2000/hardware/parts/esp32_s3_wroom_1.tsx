@@ -68,5 +68,11 @@ export const esp32S3Wroom1 = {
     jlcpcb: ["C2913204"],
   },
   manufacturerPartNumber: "ESP32-S3-WROOM-1-N8R2",
+  pinAttributes: {
+    pin1: {requiresGround: true},
+    pin2: {requiresPower: true, requiresVoltage: "3.3V"},
+    pin40: {requiresGround: true},
+    pin41: {requiresGround: true},
+  },
   footprint,
 } as const;

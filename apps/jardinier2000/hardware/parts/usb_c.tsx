@@ -20,6 +20,10 @@ const pinLabels = {
 } as const
 
 const pinAttributes = {
+  pin1: {isPassive: true, requiresGround: true},
+  pin2: {isPassive: true, requiresGround: true},
+  pin3: {isPassive: true, requiresGround: true},
+  pin4: {isPassive: true, requiresGround: true},
   pin5: {isPassive: true},
   pin6: {isPassive: true},
   pin7: {isPassive: true},
@@ -27,7 +31,11 @@ const pinAttributes = {
   pin9: {isPassive: true},
   pin10: {isPassive: true},
   pin11: {isPassive: true},
-  pin12: {isPassive: true}
+  pin12: {isPassive: true},
+  pin13: {requiresGround: true},
+  pin14: {requiresGround: true},
+  pin15: {requiresPower: true, requiresVoltage: "5V"},
+  pin16: {requiresPower: true, requiresVoltage: "5V"}
 } satisfies NonNullable<ChipProps["pinAttributes"]>
 
 const footprint = (
