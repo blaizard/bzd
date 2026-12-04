@@ -700,6 +700,7 @@ services:
 			"devcontainer": FeatureDevcontainerCLI,
 			"session": FeatureSession,
 			"display": FeatureDisplay,
+			"nodejs": FeatureNodeJs,
 		}
 
 		defaultFeatures = ["docker", "platform", "volume", "isolation", "session", "display"]
