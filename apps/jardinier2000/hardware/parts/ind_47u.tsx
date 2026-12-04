@@ -1,0 +1,18 @@
+const footprint = (
+<footprint>
+        <smtpad portHints={["pin1"]} pcbX="-1.799971mm" pcbY="0mm" width="1.5999968mm" height="4.6999906mm" shape="rect" />
+<smtpad portHints={["pin2"]} pcbX="1.799971mm" pcbY="0mm" width="1.5999968mm" height="4.6999906mm" shape="rect" />
+<silkscreenpath route={[{"x":-2.5001727999998593,"y":2.500071200000093},{"x":2.4997664000001123,"y":2.500071200000093}]} />
+<silkscreenpath route={[{"x":2.4997664000001123,"y":-2.499918799999932},{"x":-2.5002489999999398,"y":-2.499918799999932}]} />
+<silkscreentext text="{NAME}" pcbX="0.001651mm" pcbY="3.509012mm" anchorAlignment="center" fontSize="1mm" />
+<courtyardoutline outline={[{"x":-2.8499693999999636,"y":2.750071200000093},{"x":2.8499693999999636,"y":2.750071200000093},{"x":2.8499693999999636,"y":-2.749918799999932},{"x":-2.8499693999999636,"y":-2.749918799999932},{"x":-2.8499693999999636,"y":2.750071200000093}]} />
+      </footprint>
+)
+
+export const ind47u = {
+  supplierPartNumbers: {
+    jlcpcb: ["C49234215"],
+  },
+  manufacturerPartNumber: "NR5040-470M",
+  footprint,
+} as const;

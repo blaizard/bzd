@@ -1,8 +1,22 @@
 // Single reusable port definition; the top-level circuit instantiates it four times.
+import { diodeBat54 } from "./parts/diode_bat54";
+import { cap100n } from "./parts/cap_100n";
+import { cap100u } from "./parts/cap_100u";
+import { cap1u } from "./parts/cap_1u";
+import { ptc2a } from "./parts/ptc_2a";
+import { res10k } from "./parts/res_10k";
+import { res120 } from "./parts/res_120";
+import { tvsSm712 } from "./parts/tvs_sm712";
+import { tvsSmf6 } from "./parts/tvs_smf6";
+import { thvd1420 } from "./parts/thvd1420";
+import { m8Connector } from "./parts/m8_connector";
+import { Description } from "./schematic_description";
 // schX/schY use tscircuit schematic units (1 unit ~= 9.24 mm).
 
-import { PARTS } from "./jardinier2000_parts";
 const SHEET = "RS-485 HUB (4 PORTS)";
+
+const portBox = { schX: 1.42, schY: -0.95, width: 11.26, height: 10.145 };
+const rxBox = { schX: 0.905, schY: -3.787, width: 5.45, height: 10.715 };
 
 type Rs485PortProps = {
 	index: number;
@@ -22,6 +36,7 @@ export const Rs485Port = ({ index, name, schX, schY }: Rs485PortProps) => (
 			"GND",
 			"P3V3",
 			"PORT_5V",
+			`PORT_5V_P${index}`,
 			`RS485_A${index}`,
 			`RS485_B${index}`,
 			`RS485_DE${index}`,
@@ -31,10 +46,7 @@ export const Rs485Port = ({ index, name, schX, schY }: Rs485PortProps) => (
 		]}
 	>
 		<schematicbox
-			schX={1.33}
-			schY={-1.46}
-			width={10.6}
-			height={8.42}
+			{...portBox}
 			title={`PORT ${index}`}
 			titleInside
 			titleAlignment="top_left"
@@ -42,12 +54,10 @@ export const Rs485Port = ({ index, name, schX, schY }: Rs485PortProps) => (
 			titleColor="#006464"
 			strokeStyle="dashed"
 		/>
-		<chip
-			name={`U${3 + index}`}
-			supplierPartNumbers={PARTS.thvd1420}
-			footprint="kicad:Package_SO/SOIC-8_3.9x4.9mm_P1.27mm"
-			manufacturerPartNumber="THVD1420DR"
-			pinLabels={{
+		<Description text="RS-485 slave link + 5 V; one shared receive line, master selects talker." box={portBox} />
+		{/* Resettable fuse on the bidirectional port 5V line. */}
+		<fuse {...ptc2a} name={`F${1 + index}`} schX={0.25} schY={-2.52} currentRating="2A" voltageRating="16V" connections={{ pin1: "net.PORT_5V", pin2: `net.PORT_5V_P${index}` }} />
+		<chip {...thvd1420} name={`U${3 + index}`} schX={-0.26} schY={0} pinLabels={{
 				pin1: "RO",
 				pin2: "RE",
 				pin3: "DE",
@@ -56,8 +66,7 @@ export const Rs485Port = ({ index, name, schX, schY }: Rs485PortProps) => (
 				pin6: "A",
 				pin7: "B",
 				pin8: "VCC",
-			}}
-			connections={{
+			}} connections={{
 				RO: `net.RS485_RO${index}`,
 				RE: "net.RS485_RX_EN",
 				DE: `net.RS485_DE${index}`,
@@ -66,67 +75,41 @@ export const Rs485Port = ({ index, name, schX, schY }: Rs485PortProps) => (
 				A: `net.RS485_A${index}`,
 				B: `net.RS485_B${index}`,
 				VCC: "net.P3V3",
-			}}
-		/>
-		<chip
-			name={`D${11 + index}`}
-			supplierPartNumbers={PARTS.sm712}
-			footprint="kicad:Package_TO_SOT_SMD/SOT-23"
-			manufacturerPartNumber="SM712"
-			pinLabels={{
+			}} />
+		<chip {...tvsSm712} name={`D${11 + index}`} schX={3.67} schY={-0.1} pinLabels={{
 				pin1: "IO1",
 				pin2: "IO2",
 				pin3: "GND",
-			}}
-			connections={{
+			}} connections={{
 				IO1: `net.RS485_A${index}`,
 				IO2: `net.RS485_B${index}`,
 				GND: "net.GND",
+			}} />
+		<diode {...tvsSmf6} name={`D${index}`} schX={2.28} schY={-2.44} variant="tvs" pinLabels={{ pin1: "anode", pin2: "cathode" }} connections={{ cathode: `net.PORT_5V_P${index}`, anode: "net.GND" }} />
+		<resistor {...res120} name={`R${13 + index}`} schX={2.205} schY={2.14} resistance="120R" connections={{ pin1: `net.RS485_A${index}`, pin2: `net.RS485_B${index}` }} />
+		<resistor {...res10k} name={`R${17 + index}`} schX={-2.61} schY={-0.735} resistance="10k" connections={{ pin1: `net.RS485_DE${index}`, pin2: "net.GND" }} />
+		<capacitor {...cap100u} name={`C${16 + index}`} schX={5.08} schY={-2.42} capacitance="100uF" connections={{ pin1: `net.PORT_5V_P${index}`, pin2: "net.GND" }} />
+		<capacitor {...cap100n} name={`C${20 + index}`} schX={0.395} schY={2.52} capacitance="100nF" connections={{ pin1: "net.P3V3", pin2: "net.GND" }} />
+		<capacitor {...cap1u} name={`C${36 + index}`} schX={2.515} schY={-4.4} capacitance="1uF" connections={{ pin1: `net.PORT_5V_P${index}`, pin2: "net.GND" }} />
+		{/* Angled M8 socket: the body overhangs the board edge so the barrel reaches the enclosure panel. */}
+		<connector
+			{...m8Connector}
+			name={`J${1 + index}`}
+			schSheetName={SHEET}
+			schX={5}
+			schY={-4}
+			pcbX={20 * index - 50}
+			pcbY={27.0}
+			pcbRotation={180}
+			pcbPositionMode="relative_to_board_anchor"
+			allowOffBoard
+			pinLabels={{ pin1: "P5V", pin2: "A", pin3: "PGND", pin4: "B" }}
+			connections={{
+				P5V: `net.PORT_5V_P${index}`,
+				A: `net.RS485_A${index}`,
+				PGND: "net.GND",
+				B: `net.RS485_B${index}`,
 			}}
-		/>
-		<diode
-			name={`D${index}`}
-			supplierPartNumbers={PARTS.smf5}
-			variant="tvs"
-			footprint="kicad:Diode_SMD/D_SMF"
-			manufacturerPartNumber="SMF5.0CA"
-			pinLabels={{ pin1: "anode", pin2: "cathode" }}
-			connections={{ cathode: "net.PORT_5V", anode: "net.GND" }}
-		/>
-		<resistor
-			name={`R${13 + index}`}
-			supplierPartNumbers={PARTS.r120}
-			resistance="120R"
-			footprint="kicad:Resistor_SMD/R_0805_2012Metric"
-			connections={{ pin1: `net.RS485_A${index}`, pin2: `net.RS485_B${index}` }}
-		/>
-		<resistor
-			name={`R${17 + index}`}
-			supplierPartNumbers={PARTS.r10k}
-			resistance="10k"
-			footprint="kicad:Resistor_SMD/R_0805_2012Metric"
-			connections={{ pin1: `net.RS485_DE${index}`, pin2: "net.GND" }}
-		/>
-		<capacitor
-			name={`C${16 + index}`}
-			supplierPartNumbers={PARTS.c100u}
-			capacitance="100uF"
-			footprint="kicad:Capacitor_SMD/C_1210_3225Metric"
-			connections={{ pin1: "net.PORT_5V", pin2: "net.GND" }}
-		/>
-		<capacitor
-			name={`C${20 + index}`}
-			supplierPartNumbers={PARTS.c100n}
-			capacitance="100nF"
-			footprint="kicad:Capacitor_SMD/C_0805_2012Metric"
-			connections={{ pin1: "net.P3V3", pin2: "net.GND" }}
-		/>
-		<capacitor
-			name={`C${36 + index}`}
-			supplierPartNumbers={PARTS.c1u}
-			capacitance="1uF"
-			footprint="kicad:Capacitor_SMD/C_0805_2012Metric"
-			connections={{ pin1: "net.PORT_5V", pin2: "net.GND" }}
 		/>
 	</subcircuit>
 );
@@ -146,10 +129,7 @@ export const RxCombiner = ({ schX, schY }: RxCombinerProps) => (
 		exposedNets={["P3V3", "RS485_RO1", "RS485_RO2", "RS485_RO3", "RS485_RO4", "RS485_RX", "RS485_RX_EN"]}
 	>
 		<schematicbox
-			schX={-0.91}
-			schY={-1.20}
-			width={3.85}
-			height={8.60}
+			{...rxBox}
 			title="RX COMBINER"
 			titleInside
 			titleAlignment="top_left"
@@ -157,55 +137,24 @@ export const RxCombiner = ({ schX, schY }: RxCombinerProps) => (
 			titleColor="#006464"
 			strokeStyle="dashed"
 		/>
-		<diode
-			name="D5"
-			supplierPartNumbers={PARTS.bat54}
-			variant="schottky"
-			footprint="kicad:Diode_SMD/D_SOD-323"
-			manufacturerPartNumber="BAT54WS"
-			pinLabels={{ pin1: "cathode", pin2: "anode" }}
-			connections={{ cathode: "net.RS485_RX", anode: "net.RS485_RO1" }}
-		/>
-		<diode
-			name="D6"
-			supplierPartNumbers={PARTS.bat54}
-			variant="schottky"
-			footprint="kicad:Diode_SMD/D_SOD-323"
-			manufacturerPartNumber="BAT54WS"
-			pinLabels={{ pin1: "cathode", pin2: "anode" }}
-			connections={{ cathode: "net.RS485_RX", anode: "net.RS485_RO2" }}
-		/>
-		<diode
-			name="D7"
-			supplierPartNumbers={PARTS.bat54}
-			variant="schottky"
-			footprint="kicad:Diode_SMD/D_SOD-323"
-			manufacturerPartNumber="BAT54WS"
-			pinLabels={{ pin1: "cathode", pin2: "anode" }}
-			connections={{ cathode: "net.RS485_RX", anode: "net.RS485_RO3" }}
-		/>
-		<diode
-			name="D8"
-			supplierPartNumbers={PARTS.bat54}
-			variant="schottky"
-			footprint="kicad:Diode_SMD/D_SOD-323"
-			manufacturerPartNumber="BAT54WS"
-			pinLabels={{ pin1: "cathode", pin2: "anode" }}
-			connections={{ cathode: "net.RS485_RX", anode: "net.RS485_RO4" }}
-		/>
-		<resistor
-			name="R22"
-			supplierPartNumbers={PARTS.r10k}
-			resistance="10k"
-			footprint="kicad:Resistor_SMD/R_0805_2012Metric"
-			connections={{ pin1: "net.P3V3", pin2: "net.RS485_RX" }}
-		/>
-		<resistor
-			name="R30"
-			supplierPartNumbers={PARTS.r10k}
-			resistance="10k"
-			footprint="kicad:Resistor_SMD/R_0805_2012Metric"
-			connections={{ pin1: "net.P3V3", pin2: "net.RS485_RX_EN" }}
-		/>
+		<Description text="Four receivers onto one MCU RX; one talker." box={rxBox} />
+		<diode {...diodeBat54} name="D5" variant="schottky" pinLabels={{ pin1: "cathode", pin2: "anode" }} connections={{ cathode: "net.RS485_RX", anode: "net.RS485_RO1" }} />
+		<diode {...diodeBat54} name="D6" variant="schottky" pinLabels={{ pin1: "cathode", pin2: "anode" }} connections={{ cathode: "net.RS485_RX", anode: "net.RS485_RO2" }} />
+		<diode {...diodeBat54} name="D7" variant="schottky" pinLabels={{ pin1: "cathode", pin2: "anode" }} connections={{ cathode: "net.RS485_RX", anode: "net.RS485_RO3" }} />
+		<diode {...diodeBat54} name="D8" variant="schottky" pinLabels={{ pin1: "cathode", pin2: "anode" }} connections={{ cathode: "net.RS485_RX", anode: "net.RS485_RO4" }} />
+		<resistor {...res10k} name="R22" resistance="10k" connections={{ pin1: "net.P3V3", pin2: "net.RS485_RX" }} />
+		<resistor {...res10k} name="R30" resistance="10k" connections={{ pin1: "net.P3V3", pin2: "net.RS485_RX_EN" }} />
 	</subcircuit>
+);
+
+export const RS485_SHEET_NAME = SHEET;
+
+export const Rs485Sheet = () => (
+	<>
+		<Rs485Port index={1} name="port1" schX={-10} schY={7.5} />
+		<Rs485Port index={2} name="port2" schX={3} schY={7.5} />
+		<Rs485Port index={3} name="port3" schX={-10} schY={-4.5} />
+		<Rs485Port index={4} name="port4" schX={3} schY={-4.5} />
+		<RxCombiner schX={13.5} schY={2} />
+	</>
 );

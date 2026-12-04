@@ -1,0 +1,74 @@
+# Jardinier2000 Hardware TODO
+
+Remaining items from the schematic review of `hardware/jardinier2000.circuit.tsx` and its dependencies.
+
+## Status (last check)
+
+- `tsci export` succeeds.
+- `tsci check netlist`: **0 errors, 0 warnings**.
+- `sanitizer -- --check`: passes.
+- Port binding: J1 16/16, U1 49/49, J2-J5 4/4 each, J6 24/24, U31 8/8, U16 6/6, U2 8/8, U19 10/10.
+- No `kicad:` footprint references remain in the TSX; the parts live in `hardware/parts/*.tsx`.
+- Four schematic sheets: `Power`, `MCU / Storage`, `RS-485 HUB (4 PORTS)`, `3.97" E-PAPER (SSD1677)`.
+- Each sheet has its own source file: `jardinier2000_power.circuit.tsx`, `jardinier2000_mcu.circuit.tsx`, `jardinier2000_rs485.circuit.tsx`, `jardinier2000_epaper.circuit.tsx`; `jardinier2000.circuit.tsx` holds the board, cross-sheet nets, and sheet composition.
+- All 14 functional blocks are enclosed by their dashed boxes; the 144 RS-485 port component overlaps are fixed.
+- Each block has a one-line functional description under its title; the boxes were enlarged for breathing room.
+- Remaining schematic label collisions: 34 warnings (down from 50) plus 59 two-pin rotation suggestions.
+- PCB placement is still not viable: 281 footprint overlaps, 197 courtyard overlaps, 77 pad-clearance errors, and 1 `pcb_packing_error`.
+
+## P0 - Power architecture / specification gaps
+
+- [ ] **USB-C 3 A input path.** `U14` (CH217) is set to ~1.5 A by `R36 = 40.2 kΩ` and `U16` (LM66100) is rated 1.5 A, so the USB contribution to the 5 V port bus cannot reach the specified 3 A. Replace the USB-to-port path with a ≥3 A switch/ideal-diode solution, or explicitly reduce the specification.
+- [ ] **Per-port 2 A limit.** Each port currently relies on a 2 A-hold PTC, which trips near 4 A and derates at 40 °C; it does not enforce a 2 A limit. Add a per-port current-limited switch/eFuse (bidirectional, because ports can source and sink) or change the protection strategy explicitly.
+- [ ] **Port load shedding / power budget.** There is no way for the firmware to disconnect a port. `U19` INA226 measures only the board input (`VSYS`), not the port bus. Add per-port switching plus port-bus current monitoring so the firmware can keep the board alive when ports exceed the budget.
+- [ ] **USB host overcurrent / CC detection.** The board can draw more than a PC USB port advertises. `CC1`/`CC2` are only 5.1 kΩ Rd resistors; the MCU cannot read the source current advertisement. Add CC sensing and/or a total USB input current limit.
+- [ ] **Use case 2 current sharing.** With an unpowered board and a lamp actuator on a port, the lamp and the board share the same 2 A PTC. A 2 A lamp plus the board will trip the PTC. Define how the port budget is split and how the lamp is detected.
+- [ ] **PCB packing / placement / routing.** `tsci check placement` fails with `pcb_packing_error: Unable to pack all PCB components within the layout bounds: No valid candidates found`, plus 281 footprint overlaps, 197 courtyard overlaps, and 77 pad-clearance errors. The board is still `routingDisabled`. Finalize placement (manual placement, larger board, or both-side placement) before routing.
+
+## P1 - Robustness / datasheet margins
+
+- [ ] **TPS2116 switchover validation.** The power mux uses break-before-make switchover; validate that the 3.3 V rail rides through source changes with C58 (100 µF) and the TPS631000 input capacitance. Connect `ST` to a GPIO or test point if source status is needed.
+- [ ] **Custom footprint verification.** The new `parts/*.tsx` footprints should be checked against the manufacturer drawings (pad sizes, courtyard, pin 1, connector insertion direction). The PCB placement errors suggest at least some courtyards are larger or differently shaped than the auto-placer expects.
+- [ ] **Panel pin 5 `VDHR` vs `VSH2`.** The schematic now uses `VDHR` on J6 pin 5 (with C33 on `VDHR`). Confirm this against the exact GDEY0397T81P datasheet; the sibling 3.97″ panel uses `VDHR`, but the Good Display “P” variant may differ.
+- [ ] **Panel VCI margin.** The SSD1677 `VCI` maximum is 3.3 V and the board rail is 3.3 V nominal (worst case ~3.37 V). Verify the panel tolerance or bias the rail slightly lower.
+- [ ] **E-paper boost MOSFET.** `Q1` is an AO3400; the SSD1677 reference uses a low-gate-charge Si1304BDL/Si1308EDL. Verify the GDR drive or switch to a lower-Qg 30 V NMOS.
+- [ ] **VGH/VGL capacitor voltage.** `C30`/`C31` are 25 V parts on a rail that is typically 20 V. Consider 35 V or 50 V for margin.
+- [ ] **RS-485 RX speed.** The 10 kΩ pull-up with four BAT54 diodes limits the RX rise time to roughly 1 Mbps. Fine for 115200/500 kbps; use 1-2.2 kΩ or a buffer/mux if higher baud is intended.
+- [ ] **Long-cable termination.** Only the master end is terminated with 120 Ω. Ensure the slave devices terminate their end, or add switchable termination per port.
+- [ ] **Hot-plug inrush.** Each port has 100 µF behind a PTC only. Consider an eFuse/soft-start or a larger PTC; inrush can trip the 2 A part.
+- [ ] **Port TVS clamping.** `SMF6.0CA` clamps around 10 V while the LM66100/CH217/INA226 are 5.5-6 V parts. Consider a 5 V-standoff TVS/eFuse combination for a hard 12 V miswire.
+- [ ] **USB data ESD / CC ESD.** The USBLC6 VBUS pin is 5 V, so the data-line clamp is ~5 V on 3.3 V ESP32 pins. Consider a 3.3 V ESD array and add ESD protection on CC1/CC2.
+- [ ] **INA226 input filtering.** Add a ≤10 Ω + 100 nF differential filter at `R44` and use a Kelvin layout; no input filter is present today.
+- [ ] **RTC backup.** The 32.768 kHz crystal keeps time in deep sleep, but time is lost on full power removal. Add a supercap/battery if timekeeping across power cycles is required.
+- [ ] **Low-power budget.** The INA226 is ~330 µA and dominates the always-on load. Power-gate it or use a lower-Iq monitor if deep-sleep current matters.
+- [ ] **Temperature sensor location.** `U13` TMP1075 measures board temperature, not ambient, and sits near the ESP32/regulator. Confirm this matches the intended thermal use case.
+- [ ] **IP65 USB-C.** The M8 connectors are IP67 and the FPC is internal, but the USB-C receptacle is not sealed. The enclosure must provide a sealed USB-C cover/door.
+
+## P2 - Schematic / PCB quality
+
+- [ ] **Schematic label collisions.** The export still reports 34 schematic styling warnings across the ESP32, Power, RS-485 port, and E-paper blocks. `tsci check schematic-placement` also suggests 59 two-pin rotations, 8 decoupling-capacity groupings, 2 resistor-separated-from-chip-pin fixes, 1 flip, 1 diode-capacitor junction tightening, and 1 crystal centering. Apply the suggested moves/rotations in a follow-up manual pass; the block boxes and spacing are now correct.
+- [ ] **U1 49-port symbol.** The custom ESP32 footprint uses 9 separate thermal pads, producing `GND_41` plus 8 `pin41_internal_*` ports. The netlist puts all of them on GND, so this is electrically fine, but it clutters the symbol. Use a single large thermal pad (or a merged copper shape) to get back to 41 ports.
+- [ ] **Pin attributes / ERC.** 13 components are underspecified; 19 report no power pin and 19 report no ground pin. Add `requiresPower`/`requiresGround` in the `parts/*.tsx` files.
+- [ ] **J6 FPC insertion direction.** The placement check warns that J6 should face the bottom board edge. Set an explicit footprint `insertionDirection` or adjust the custom FPC footprint.
+- [ ] **Schematic sheet size.** The four sheets use `ANSI_B`; the project style prefers A4. Confirm the larger sheets are intentional.
+- [ ] **Refdes conventions.** J1 and J6 are `<chip>` elements with a `J` prefix; consider using `<connector>`.
+- [ ] **BOM availability.** Re-check the 129 `source_component_availability_warning` entries against real stock; several are build-time/network artifacts.
+- [ ] **Stale KiCad comment.** `hardware/jardinier2000_epaper.circuit.tsx:1` still says “Ported from jardinier2000_epaper.kicad_sch.” Remove it when deleting the old KiCad files.
+- [ ] **Old KiCad files cleanup.** `*.kicad_sch`, `*.kicad_pro`, `*.kicad_prl`, `*.kicad_sym`, `fp-lib-table`, `sym-lib-table`, lock files, and `.history/` are no longer referenced by the TSX and can be deleted.
+
+## Already addressed
+
+- [x] Replaced the KiCad footprint strings with custom `parts/*.tsx` footprints; there are no `kicad:` references left in the TSX.
+- [x] USB-C is bound to the custom footprint; J1 is 16 source ports / 16 PCB ports, and the `EH1-EH4` shield tabs are connected to GND.
+- [x] Removed the phantom ESP32 pins 42-53 and FPC pins 25-26; U1 is now driven by the custom 41-pad footprint (with the thermal pad split into 9 pads).
+- [x] TPS631000 divider changed to 510 kΩ / 91 kΩ; input capacitance increased to 22 µF.
+- [x] Replaced U17/U18 LM66100 ideal diodes with U31 TPS2116 power mux (auto-switching, 2.5 A, reverse current blocking, 100 µF VSYS bulk).
+- [x] USB-C (J1) rotated to face the right board edge; ESP32 (U1) moved inboard.
+- [x] E-paper `TSCL`/`TSDA` changed from GND to no-connect; pin 5 changed to `VDHR` (verify against the exact panel).
+- [x] The BAT54WS supplier footprint mismatch is gone because D5-D8 now use the custom `diode_bat54` footprint.
+- [x] Split `Main` into `Power` and `MCU / Storage`; the schematic is now 4 sheets.
+- [x] Moved each sheet into its own source file: `jardinier2000_power.circuit.tsx`, `jardinier2000_mcu.circuit.tsx`, `jardinier2000_rs485.circuit.tsx`, `jardinier2000_epaper.circuit.tsx`.
+- [x] Added functional one-line descriptions under each block title and enlarged the boxes for extra padding.
+- [x] Re-spaced the subcircuits and re-sized the dashed boxes so all 14 functional blocks are fully enclosed. The boxes are fixed and sized from the current layout; if components move, recompute them.
+- [x] Moved the M8 connectors inside the `Rs485Port` subcircuits and gave every port component an explicit position, fixing the 144 RS-485 component overlaps.
+- [x] Netlist is clean (0 errors, 0 warnings) and the sanitizer passes.

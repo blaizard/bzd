@@ -2,6 +2,17 @@
 
 Here is a list of requirements that the jardinier2000 is intended to fulfill. This should be used as the guideline to ensure the development of the project is going toward the right direction.
 
+## Manufacturing
+
+### PCB
+
+- Should be ready for JLCPCB assembly services: https://jlcpcb.com/
+- Should use 2 layers PCB.
+- The component chosen for the board should meet the following citerias:
+  - Low cost.
+  - High availability.
+  - Long term availability.
+
 ## Environment
 
 The design must be water proof (at least IP65):
@@ -21,11 +32,14 @@ The board should be low power-enabled, meaning the following:
 - Have low quiescent voltage converters.
 - Keep track of the time during deep sleep (with the RTC).
 
-The power budget should be split as follow:
+The power budget should be split as follow (assuming 25C operating temperature):
 
-- 5V @ 3A for the input.
+- The 5V input source can come from:
+  - The onboard USB-C (5V @ 3A max).
+  - Any of the ports.
 - Reserve 1A @ 3.3V for all non-port loads combined, the rest is shared between the ports.
-- The 5V input power can come from the USB-C on the board OR from any of the ports.
+- The 5V port rail is a shared bus whose total available current is the sum of the USB and any sourcing ports.
+- Any ports is limited to 2A max (source/sink).
 - If one or multiple ports combined exceed the power budget:
   - The rest of the board should work properly.
 
@@ -40,4 +54,15 @@ The power budget should be split as follow:
 - It should accept short or long cables at each ports.
 - Ports should handle hot plugging.
 
+## Display
+
+- The display should be 3.97 inch GDEY0397T81P:
+  - Home page: https://www.good-display.com/product/613.html
+
 # Use Cases
+
+## Power supply
+
+1. The board is powered via USB-C and no ports are used. The user hot plugs a humidity sensor to one of the port, the software auto-detects it and make use of it.
+2. The board is not power at all. The use plugs a lamp actuator to one of the ports which provides 5V. The board is then power via this port and recognizes the lamp.
+3. The board is powered via USB-C and 2 ports also provide independenly 5V to the board. The board should work properly. The USB-C on the board is then dropped. The board should still work properly.
