@@ -68,7 +68,7 @@ export const McuSheet = () => (
 			/>
 			<Description text="Master controller for the hub, display, storage and sensors; RTC keeps time in deep sleep." box={espBox} />
 			{/* ESP32-S3-WROOM-1-N8R2 */}
-			<chip {...esp32S3Wroom1} name="U1" pcbX={36.75} pcbY={-9.5} pcbRotation={90} pcbPositionMode="relative_to_board_anchor" pinLabels={{
+			<chip {...esp32S3Wroom1} name="U1" pcbX={36.75} pcbY={-9.5} pcbRotation={270} pcbPositionMode="relative_to_board_anchor" pinLabels={{
 					pin1: "GND_1",
 					pin2: "V3V3",
 					pin3: "EN",

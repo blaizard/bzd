@@ -35,15 +35,17 @@ The board should be low power-enabled, meaning the following:
 The power budget should be split as follow (assuming 25C operating temperature):
 
 - The 5V input source can come from:
-  - The onboard USB-C (5V @ 3A max).
+  - The onboard USB-C (5V, up to 2.5A combined for the board and ports).
   - Any of the ports.
 - Reserve 1A @ 3.3V for all non-port loads combined, the rest is shared between the ports.
 - The 5V port rail is a shared bus whose total available current is the sum of the USB and any sourcing ports.
-- Any ports is limited to 2A max (source/sink).
+- Each port supports up to 2A nominal (source/sink).
 - If one or multiple ports combined exceed the power budget:
   - The rest of the board should work properly.
 
 ## Connectivity
+
+### Ports
 
 - 4 ports available.
 - Each port provides:
@@ -53,6 +55,10 @@ The power budget should be split as follow (assuming 25C operating temperature):
 - Everything connected to the ports are slaves.
 - It should accept short or long cables at each ports.
 - Ports should handle hot plugging.
+
+### USB C
+
+- Should be used to program the esp32s3.
 
 ## Display
 
