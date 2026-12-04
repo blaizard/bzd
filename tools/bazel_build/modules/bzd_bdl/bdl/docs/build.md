@@ -34,16 +34,15 @@ A `bdl` file is serialized into a `.bdl.o` file for caching purposes. Each `.bdl
 
 During the file `preprocessing` stage, all symbols are resolved and are matched with the previously discovered symbols.
 These symbols are stored into the `Symbol Map`.
-In other words, all symbols used must have been previously defined. However, there are a few exceptions to this
-rule: any symbol within a `composition` scope or within a `config` section.
+In other words, all symbols used must have been previously defined. However, there is an exception to this
+rule: any symbol within a `composition` scope.
 
 In a `composition` scope, only the name of the entity is registered, but the entity itself is not resolved, in other
 words, in `hello = my.func(a = 1);`, the name `hello` is registered but the function `my.func` is not resolved, so it can
 be declared later on.
 
-In a `config` section, nothing is resolved; this is because config names are not part of the id tree, they are virtual
-entities that do not concretely translate into code. Parameters in `config` are only resolved when the corresponding
-entity is instantiated.
+In a `config` section, identifiers are resolved during preprocessing. Only the value of a declaration with an explicit
+interface is resolved when the corresponding entity is instantiated.
 
 ## Composition
 

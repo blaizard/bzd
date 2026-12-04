@@ -1,5 +1,5 @@
 const footprint = (
-<footprint>
+<footprint insertionDirection="from_y_neg">
         <smtpad portHints={["pin12"]} pcbX="0.249936mm" pcbY="-1.81276625mm" width="0.2800096mm" height="1.3999972mm" shape="rect" />
 <smtpad portHints={["pin13"]} pcbX="-0.249936mm" pcbY="-1.81276625mm" width="0.2800096mm" height="1.3999972mm" shape="rect" />
 <smtpad portHints={["pin14"]} pcbX="-0.750062mm" pcbY="-1.81276625mm" width="0.2800096mm" height="1.3999972mm" shape="rect" />

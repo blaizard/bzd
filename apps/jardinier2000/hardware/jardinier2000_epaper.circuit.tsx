@@ -27,6 +27,9 @@ export const EpaperSheet = () => (
 			schX="-10"
 			schY="-3"
 			schSheetName={SHEET}
+			pcbX={-34}
+			pcbY={-18}
+			pcbPositionMode="relative_to_board_anchor"
 			exposedNets={[
 				"GDR",
 				"GND",
@@ -66,6 +69,9 @@ export const EpaperSheet = () => (
 			schY="-3"
 			pcbRotation={0}
 			schSheetName={SHEET}
+			pcbX={-38}
+			pcbY={0}
+			pcbPositionMode="relative_to_board_anchor"
 			exposedNets={[
 				"EPD_BUSY",
 				"EPD_CS",
@@ -92,7 +98,7 @@ export const EpaperSheet = () => (
 			/>
 			<Description text="Direct 3.3 V SPI interface; panel stays powered, no level shifting." box={panelBox} />
 			{/* PANEL INTERFACE (FPC 24P) */}
-			<chip {...fpc24} name="J6" pcbX={0} pcbY={-27.5} pcbRotation={180} pcbPositionMode="relative_to_board_anchor" pinLabels={{
+			<chip {...fpc24} name="J6" pcbX={0} pcbY={0} pcbRotation={270} pcbPositionMode="relative_to_group_anchor" pinLabels={{
 					pin1: "NC1",
 					pin2: "GDR",
 					pin3: "RESE",

@@ -5,7 +5,7 @@ Platform-agnostic building blocks used across all bzd applications: error handli
 ## Key Points
 
 - **Async-first** - built around C++20 coroutines (`bzd::Async`).
-- **Zero allocation** - relies on fixed-capacity containers.
+- **Zero-allocation containers** - fixed capacity determined at compile time.
 - **Platform-agnostic** - platform-specific behavior is provided by backends.
 
 ## Components

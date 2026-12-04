@@ -30,6 +30,9 @@ export const McuSheet = () => (
 			schX="5"
 			schY="6"
 			schSheetName={SHEET}
+			pcbX={16}
+			pcbY={5}
+			pcbPositionMode="relative_to_board_anchor"
 			exposedNets={[
 				"EPD_BUSY",
 				"EPD_CS",
@@ -68,7 +71,7 @@ export const McuSheet = () => (
 			/>
 			<Description text="Master controller for the hub, display, storage and sensors; RTC keeps time in deep sleep." box={espBox} />
 			{/* ESP32-S3-WROOM-1-N8R2 */}
-			<chip {...esp32S3Wroom1} name="U1" pcbX={36.75} pcbY={-9.5} pcbRotation={270} pcbPositionMode="relative_to_board_anchor" pinLabels={{
+			<chip {...esp32S3Wroom1} name="U1" pcbX={17.2} pcbY={0} pcbRotation={270} pcbPositionMode="relative_to_group_anchor" pinLabels={{
 					pin1: "GND_1",
 					pin2: "V3V3",
 					pin3: "EN",
@@ -163,6 +166,9 @@ export const McuSheet = () => (
 			schX="-10"
 			schY="-4"
 			schSheetName={SHEET}
+			pcbX={14}
+			pcbY={2}
+			pcbPositionMode="relative_to_board_anchor"
 			exposedNets={["GND", "I2C_SCL", "I2C_SDA", "P3V3"]}
 		>
 			<schematicbox
@@ -204,6 +210,9 @@ export const McuSheet = () => (
 			schX="-10"
 			schY="6"
 			schSheetName={SHEET}
+			pcbX={15}
+			pcbY={-22}
+			pcbPositionMode="relative_to_board_anchor"
 			exposedNets={["GND", "P3V3", "SD_CLK", "SD_CMD", "SD_D0"]}
 		>
 			<schematicbox

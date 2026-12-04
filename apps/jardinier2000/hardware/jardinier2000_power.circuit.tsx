@@ -41,6 +41,9 @@ export const PowerSheet = () => (
 			schX="-14"
 			schY="8"
 			schSheetName={SHEET}
+			pcbX={40}
+			pcbY={-22}
+			pcbPositionMode="relative_to_board_anchor"
 			exposedNets={["GND", "USB_DN", "USB_DP", "VBUS"]}
 		>
 			<schematicbox
@@ -56,9 +59,10 @@ export const PowerSheet = () => (
 			{/* USB-C INPUT / ESD / FUSE */}
 			<chip {...usbC}
 				name="J1"
-				pcbX={44.3}
-				pcbY={17.5}
+				pcbX={4.4}
+				pcbY={7}
 				pcbRotation={90}
+				allowOffBoard
 				pcbPositionMode="relative_to_board_anchor"
 				connections={{
 					EH1: "net.GND",
@@ -107,6 +111,9 @@ export const PowerSheet = () => (
 			schX="0"
 			schY="8"
 			schSheetName={SHEET}
+			pcbX={-18}
+			pcbY={-8}
+			pcbPositionMode="relative_to_board_anchor"
 			exposedNets={["GND", "P3V3", "VSYS_BB"]}
 		>
 			<schematicbox
@@ -154,6 +161,9 @@ export const PowerSheet = () => (
 			schX="-14"
 			schY="-4"
 			schSheetName={SHEET}
+			pcbX={42}
+			pcbY={18}
+			pcbPositionMode="relative_to_board_anchor"
 			exposedNets={["GND", "P3V3", "PORT_5V", "PORT_PWR_FLT", "VBUS"]}
 		>
 			<schematicbox
@@ -209,6 +219,9 @@ export const PowerSheet = () => (
 			schX="0"
 			schY="-4"
 			schSheetName={SHEET}
+			pcbX={0}
+			pcbY={-8}
+			pcbPositionMode="relative_to_board_anchor"
 			exposedNets={["GND", "P3V3", "VBUS", "PORT_5V", "VSYS_BB", "VBUS_PRESENT", "I2C_SCL", "I2C_SDA"]}
 		>
 			<schematicbox

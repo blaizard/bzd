@@ -4,7 +4,7 @@ Bzd templating language (`btl`) library with the following features:
 
 ## Syntax
 
-- Substitutions blocks are denoted as follows: `{{...}}`
+- Substitution blocks are denoted as follows: `{{...}}`
 - Control blocks are denoted as follows: `{%...%}`
 - Comment blocks are denoted as follows: `{#...#}`
 - The sequences `{{`, `{%` and `{#` can respectively be escaped using: `{{{`, `{{%` and `{{#`.

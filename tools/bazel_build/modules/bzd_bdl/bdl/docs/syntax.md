@@ -71,7 +71,8 @@ namespace bzd.dummy;
 ```
 
 In this example, all entities declared in this file will be accessed with the `bzd.dummy` namespace prepended.
-Only one namespace can be declared within a file and the namespace statement must be at the top of the file.
+A namespace statement must be at the top level of the file. Multiple namespace statements can be declared and
+are cumulative.
 
 ## Dependencies
 

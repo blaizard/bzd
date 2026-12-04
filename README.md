@@ -20,7 +20,7 @@ efficient and safe manner.
 
 It features the following:
 
-- No dynamic allocations. All storage is declared either at compile time or on the stack.
+- No dynamic allocations in the provided containers. All their storage is declared either at compile time or on the stack.
 - The core library is self-contained, with no reliance on third-party libraries, only on the freestanding C++ standard library.
 - Flexible error handling model.
 - Based on C++ coroutines.
@@ -120,5 +120,5 @@ The code in this repository follows several principles regarding naming conventi
 
 ## Memory Footprint
 
-All classes offered by this library share the same objective: a fixed memory size. Their footprint or maximum size
+All containers offered by this library share the same objective: a fixed memory size. Their footprint or maximum size
 is determined at compile time, ensuring no memory allocation at runtime, making this library ideal for any safety-critical application.

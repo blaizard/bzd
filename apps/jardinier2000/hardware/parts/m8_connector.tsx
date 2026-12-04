@@ -1,5 +1,5 @@
 const footprint = (
-<footprint insertionDirection="from_bottom">
+<footprint insertionDirection="from_y_pos">
         <platedhole  pcbX="6.249924mm" pcbY="0.475107mm" holeWidth="0.700024mm" holeHeight="3.0999938mm" outerWidth="0.999998mm" outerHeight="3.999992mm" pcbRotation="180deg" shape="pill" />
 <platedhole  pcbX="-6.249924mm" pcbY="0.475107mm" holeWidth="0.700024mm" holeHeight="3.0999938mm" outerWidth="0.999998mm" outerHeight="3.999992mm" pcbRotation="180deg" shape="pill" />
 <platedhole  portHints={["pin4"]} pcbX="1.074928mm" pcbY="-0.974979mm" outerDiameter="1.5999968mm" holeDiameter="1.1999976mm" shape="circle" />
