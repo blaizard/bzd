@@ -71,7 +71,7 @@ export const McuSheet = () => (
 			/>
 			<Description text="Master controller for the hub, display, storage and sensors; RTC keeps time in deep sleep." box={espBox} />
 			{/* ESP32-S3-WROOM-1-N8R2 */}
-			<chip {...esp32S3Wroom1} name="U1" pcbX={17.2} pcbY={0} pcbRotation={270} pcbPositionMode="relative_to_group_anchor" pinLabels={{
+			<chip {...esp32S3Wroom1} layer="bottom" name="U1" pcbX={17.2} pcbY={0} pcbRotation={270} pcbPositionMode="relative_to_group_anchor" pinLabels={{
 					pin1: "GND_1",
 					pin2: "V3V3",
 					pin3: "EN",
@@ -146,19 +146,19 @@ export const McuSheet = () => (
 					GND_40: "net.GND",
 					GND_41: "net.GND",
 				}} noConnect={["IO13", "IO35", "IO36", "IO37", "IO41", "IO42", "RXD0", "TXD0"]} />
-			<capacitor {...cap10u} name="C6" capacitance="10uF" connections={{ pin1: "net.P3V3", pin2: "net.GND" }} />
-			<capacitor {...cap100n} name="C7" capacitance="100nF" connections={{ pin1: "net.P3V3", pin2: "net.GND" }} />
-			<capacitor {...cap1u} name="C8" capacitance="1uF" connections={{ pin1: "net.EN", pin2: "net.GND" }} />
-			<crystal {...crystal32k} name="Y1" frequency="32.768kHz" loadCapacitance="12.5pF" pinVariant="two_pin" connections={{ pin1: "net.XTAL_32K_P", pin2: "net.XTAL_32K_N" }} />
-			<capacitor {...cap18p} name="C42" capacitance="18pF" connections={{ pin1: "net.XTAL_32K_P", pin2: "net.GND" }} />
-			<capacitor {...cap18p} name="C43" capacitance="18pF" connections={{ pin1: "net.XTAL_32K_N", pin2: "net.GND" }} />
-			<resistor {...res10k} name="R7" resistance="10k" connections={{ pin1: "net.P3V3", pin2: "net.EN" }} />
-			<resistor {...res10k} name="R8" resistance="10k" connections={{ pin1: "net.P3V3", pin2: "net.BOOT" }} />
-			<resistor {...res10k} name="R9" resistance="10k" connections={{ pin1: "net.RS485_DE3", pin2: "net.GND" }} />
-			<resistor {...res10k} name="R10" resistance="10k" connections={{ pin1: "net.RS485_DE4", pin2: "net.GND" }} />
-			<resistor {...res10k} name="R11" resistance="10k" connections={{ pin1: "net.IO3", pin2: "net.GND" }} />
-			<pushbutton {...switchTs1088} name="SW1" connections={{ pin1: "net.EN", pin2: "net.GND" }} />
-			<pushbutton {...switchTs1088} name="SW2" connections={{ pin1: "net.BOOT", pin2: "net.GND" }} />
+			<capacitor {...cap10u} layer="bottom" name="C6" capacitance="10uF" connections={{ pin1: "net.P3V3", pin2: "net.GND" }} />
+			<capacitor {...cap100n} layer="bottom" name="C7" capacitance="100nF" connections={{ pin1: "net.P3V3", pin2: "net.GND" }} />
+			<capacitor {...cap1u} layer="bottom" name="C8" capacitance="1uF" connections={{ pin1: "net.EN", pin2: "net.GND" }} />
+			<crystal {...crystal32k} layer="bottom" name="Y1" pcbX={3} pcbY={-5} frequency="32.768kHz" loadCapacitance="12.5pF" pinVariant="two_pin" connections={{ pin1: "net.XTAL_32K_P", pin2: "net.XTAL_32K_N" }} />
+			<capacitor {...cap18p} layer="bottom" name="C42" capacitance="18pF" connections={{ pin1: "net.XTAL_32K_P", pin2: "net.GND" }} />
+			<capacitor {...cap18p} layer="bottom" name="C43" capacitance="18pF" connections={{ pin1: "net.XTAL_32K_N", pin2: "net.GND" }} />
+			<resistor {...res10k} layer="bottom" name="R7" resistance="10k" connections={{ pin1: "net.P3V3", pin2: "net.EN" }} />
+			<resistor {...res10k} layer="bottom" name="R8" resistance="10k" connections={{ pin1: "net.P3V3", pin2: "net.BOOT" }} />
+			<resistor {...res10k} layer="bottom" name="R9" resistance="10k" connections={{ pin1: "net.RS485_DE3", pin2: "net.GND" }} />
+			<resistor {...res10k} layer="bottom" name="R10" resistance="10k" connections={{ pin1: "net.RS485_DE4", pin2: "net.GND" }} />
+			<resistor {...res10k} layer="bottom" name="R11" resistance="10k" connections={{ pin1: "net.IO3", pin2: "net.GND" }} />
+			<pushbutton {...switchTs1088} layer="bottom" name="SW1" connections={{ pin1: "net.EN", pin2: "net.GND" }} />
+			<pushbutton {...switchTs1088} layer="bottom" name="SW2" connections={{ pin1: "net.BOOT", pin2: "net.GND" }} />
 		</subcircuit>
 		<subcircuit
 			name="temperatureSensor"
@@ -182,7 +182,7 @@ export const McuSheet = () => (
 			/>
 			<Description text="Local board temperature, not ambient." box={tempBox} />
 			{/* TEMPERATURE SENSOR (TMP1075) */}
-			<chip {...tmp1075} name="U13" schX={0.51} schY={0} pinLabels={{
+			<chip {...tmp1075} layer="bottom" name="U13" schX={0.51} schY={0} pinLabels={{
 					pin1: "SDA",
 					pin2: "SCL",
 					pin3: "ALERT",
@@ -200,9 +200,9 @@ export const McuSheet = () => (
 					A0: "net.GND",
 					VPLUS: "net.P3V3",
 				}} noConnect={["ALERT"]} />
-			<resistor {...res4k7} name="R34" schX={0.62} schY={2.44} resistance="4.7k" connections={{ pin1: "net.P3V3", pin2: "net.I2C_SDA" }} />
-			<resistor {...res4k7} name="R35" schX={-2.44} schY={2.44} resistance="4.7k" connections={{ pin1: "net.P3V3", pin2: "net.I2C_SCL" }} />
-			<capacitor {...cap100n} name="C41" schX={-3.21} schY={0.48} capacitance="100nF" connections={{ pin1: "net.P3V3", pin2: "net.GND" }} />
+			<resistor {...res4k7} layer="bottom" name="R34" schX={0.62} schY={2.44} resistance="4.7k" connections={{ pin1: "net.P3V3", pin2: "net.I2C_SDA" }} />
+			<resistor {...res4k7} layer="bottom" name="R35" schX={-2.44} schY={2.44} resistance="4.7k" connections={{ pin1: "net.P3V3", pin2: "net.I2C_SCL" }} />
+			<capacitor {...cap100n} layer="bottom" name="C41" schX={-3.21} schY={0.48} capacitance="100nF" connections={{ pin1: "net.P3V3", pin2: "net.GND" }} />
 		</subcircuit>
 		<subcircuit
 			name="sdNand"
@@ -226,7 +226,7 @@ export const McuSheet = () => (
 			/>
 			<Description text="Non-volatile storage for logs, images and configuration; 1-bit SD mode." box={sdBox} />
 			{/* SD NAND on SDMMC 1-bit: CLK=IO21, CMD=IO47, D0=IO48, DAT1..3 pulled up only. */}
-			<chip {...sdNand} name="U15" schX={0.0} schY={2.6} pinLabels={{
+			<chip {...sdNand} layer="bottom" name="U15" schX={0.0} schY={2.6} pinLabels={{
 					pin1: "DAT2",
 					pin2: "DAT3",
 					pin3: "CLK",
@@ -245,14 +245,14 @@ export const McuSheet = () => (
 					DAT1: "net.SD_D1",
 					VDD: "net.P3V3",
 				}} />
-			<resistor {...res10k} name="R38" resistance="10k" schX={-4.4} schY={-1.6} schRotation={-90} connections={{ pin1: "net.P3V3", pin2: "net.SD_CMD" }} />
-			<resistor {...res10k} name="R39" resistance="10k" schX={-2.9} schY={-1.6} schRotation={-90} connections={{ pin1: "net.P3V3", pin2: "net.SD_D0" }} />
-			<resistor {...res10k} name="R40" resistance="10k" schX={-1.4} schY={-1.6} schRotation={-90} connections={{ pin1: "net.P3V3", pin2: "net.SD_D1" }} />
-			<resistor {...res10k} name="R41" resistance="10k" schX={0.1} schY={-1.6} schRotation={-90} connections={{ pin1: "net.P3V3", pin2: "net.SD_D2" }} />
-			<resistor {...res10k} name="R42" resistance="10k" schX={1.6} schY={-1.6} schRotation={-90} connections={{ pin1: "net.P3V3", pin2: "net.SD_D3" }} />
-			<resistor {...res22} name="R43" resistance="22R" schX={4.4} schY={2.6} schRotation={-90} connections={{ pin1: "net.SD_CLK", pin2: "net.SD_CLK_N" }} />
-			<capacitor {...cap4u7} name="C47" capacitance="4.7uF" schX={4.0} schY={0.4} schRotation={-90} connections={{ pin1: "net.P3V3", pin2: "net.GND" }} />
-			<capacitor {...cap100n} name="C48" capacitance="100nF" schX={4.65} schY={-0.7} schRotation={-90} connections={{ pin1: "net.P3V3", pin2: "net.GND" }} />
+			<resistor {...res10k} layer="bottom" name="R38" pcbX={0} pcbY={-6} resistance="10k" schX={-4.4} schY={-1.6} schRotation={-90} connections={{ pin1: "net.P3V3", pin2: "net.SD_CMD" }} />
+			<resistor {...res10k} layer="bottom" name="R39" pcbX={3} pcbY={-6} resistance="10k" schX={-2.9} schY={-1.6} schRotation={-90} connections={{ pin1: "net.P3V3", pin2: "net.SD_D0" }} />
+			<resistor {...res10k} layer="bottom" name="R40" resistance="10k" schX={-1.4} schY={-1.6} schRotation={-90} connections={{ pin1: "net.P3V3", pin2: "net.SD_D1" }} />
+			<resistor {...res10k} layer="bottom" name="R41" resistance="10k" schX={0.1} schY={-1.6} schRotation={-90} connections={{ pin1: "net.P3V3", pin2: "net.SD_D2" }} />
+			<resistor {...res10k} layer="bottom" name="R42" resistance="10k" schX={1.6} schY={-1.6} schRotation={-90} connections={{ pin1: "net.P3V3", pin2: "net.SD_D3" }} />
+			<resistor {...res22} layer="bottom" name="R43" resistance="22R" schX={4.4} schY={2.6} schRotation={-90} connections={{ pin1: "net.SD_CLK", pin2: "net.SD_CLK_N" }} />
+			<capacitor {...cap4u7} layer="bottom" name="C47" capacitance="4.7uF" schX={4.0} schY={0.4} schRotation={-90} connections={{ pin1: "net.P3V3", pin2: "net.GND" }} />
+			<capacitor {...cap100n} layer="bottom" name="C48" capacitance="100nF" schX={4.65} schY={-0.7} schRotation={-90} connections={{ pin1: "net.P3V3", pin2: "net.GND" }} />
 		</subcircuit>
 	</>
 );

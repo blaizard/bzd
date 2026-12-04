@@ -14,7 +14,7 @@ Remaining items from the schematic review of `hardware/jardinier2000.circuit.tsx
 - All 14 functional blocks are enclosed by their dashed boxes; the 144 RS-485 port component overlaps are fixed.
 - Each block has a one-line functional description under its title; the boxes were enlarged for breathing room.
 - Remaining schematic label collisions: 34 warnings (down from 50) plus 59 two-pin rotation suggestions.
-- PCB placement in progress: board is 100×60 mm and the big components are placed; 100 errors remain, all in the unplaced passives. Big-component orientation warnings are 0.
+- PCB stack-up: 100×60 mm board, all 130 components on the **bottom** layer, bare top under the screen; J6 at the bottom edge for the wrapping FPC. Netlist 0/0, sanitizer passes, 0 orientation/outside-board errors. 60 passive overlaps remain.
 
 ## P0 - Power architecture / specification gaps
 
@@ -23,7 +23,7 @@ Remaining items from the schematic review of `hardware/jardinier2000.circuit.tsx
 - [ ] **Port load shedding / power budget.** There is no way for the firmware to disconnect a port. `U19` INA226 measures only the board input (`VSYS`), not the port bus. Accepted for the simple architecture; the PTC is the only per-port protection.
 - [x] **USB host overcurrent / CC detection — decision: keep it simple.** `CC1`/`CC2` stay as 5.1 kΩ Rd resistors with no MCU CC sensing. The USB-C source is assumed to be able to deliver the input current; revisit if 3 A or safe operation on a PC host is required.
 - [ ] **Use case 2 current sharing.** With an unpowered board and a lamp actuator on a port, the lamp and the board share the same 2 A PTC. A 2 A lamp plus the board will trip the PTC. Define how the port budget is split and how the lamp is detected.
-- [ ] **PCB packing / placement / routing.** Board is 100×60 mm (panel 96.62×56.24, so the bezel hides the ~1.7 mm border). Big components placed: USB-C on the right edge below the ESP32 (`44.8, −15`, opening right), ESP32 at `33.2, 5` with the antenna on the right edge, four M8 on the top edge pointing outward at x = −30/−10/+10/+30, and J6 on the left edge at `−38, 0` matching the panel FPC (pad array ~4.3 mm inside the left edge, vertically centred). Functional subcircuits are PCB-anchored and the four RS-485 cells are explicitly placed. Netlist is 0/0, sanitizer passes, and big-component orientation warnings are 0. Placement still has 100 errors, all in the unplaced passives of the power/MCU/e-paper groups. Finish the explicit passive placement before routing.
+- [ ] **PCB packing / placement / routing.** Board is 100×60 mm (panel 96.62×56.24, bezel hides the ~1.7 mm border). Stack-up: the screen sits on the bare **top**; **all components are on the bottom** layer. USB-C on the right edge below the ESP32 (`44.8, −15`, opening right), ESP32 at `33.2, 5` with the antenna on the right edge, four M8 on the top edge pointing outward at x = −30/−10/+10/+30, and J6 at the bottom edge (`−14.65, −25.5`, inside the board and offset left) so the panel FPC wraps around the bottom edge to the bottom-side connector. The display image is rotated 180° in software. Functional subcircuits are PCB-anchored and the four RS-485 cells are explicitly placed. Netlist is 0/0, sanitizer passes, orientation and outside-board errors are 0. Placement still has 60 errors, all passive overlaps in the power/MCU/RS-485 groups. Finish the explicit passive placement before routing; verify the FPC wrap bend radius/length.
 
 ## P1 - Robustness / datasheet margins
 

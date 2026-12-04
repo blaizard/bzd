@@ -64,6 +64,7 @@ The power budget should be split as follow (assuming 25C operating temperature):
 
 - The display should be 3.97 inch GDEY0397T81P:
   - Home page: https://www.good-display.com/product/613.html
+  - Specification: https://v4.cecdn.yun300.cn/100001_1909185148/GDEY0397T81P.pdf
 
 # Use Cases
 

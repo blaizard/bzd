@@ -57,7 +57,7 @@ export const PowerSheet = () => (
 			/>
 			<Description text="Primary 5 V input; sink-only, no PD negotiation." box={usbCBox} />
 			{/* USB-C INPUT / ESD / FUSE */}
-			<chip {...usbC}
+			<chip {...usbC} layer="bottom"
 				name="J1"
 				pcbX={4.4}
 				pcbY={7}
@@ -82,8 +82,8 @@ export const PowerSheet = () => (
 				}}
 				noConnect={["SBU1", "SBU2"]}
 			/>
-			<fuse {...fuse4a} name="F1" currentRating="4A" voltageRating="15V" connections={{ pin1: "net.VBUS_C", pin2: "net.VBUS" }} />
-			<chip {...usblc6} name="U3" pinLabels={{
+			<fuse {...fuse4a} layer="bottom" name="F1" currentRating="4A" voltageRating="15V" connections={{ pin1: "net.VBUS_C", pin2: "net.VBUS" }} />
+			<chip {...usblc6} layer="bottom" name="U3" pinLabels={{
 					pin1: "IO1_1",
 					pin2: "GND",
 					pin3: "IO2_3",
@@ -98,12 +98,12 @@ export const PowerSheet = () => (
 					VBUS: "net.VBUS_C",
 					IO1_6: "net.USB_DP_ESD",
 				}} />
-			<resistor {...res5k1} name="R3" resistance="5.1k" connections={{ pin1: "net.CC1", pin2: "net.GND" }} />
-			<resistor {...res5k1} name="R4" resistance="5.1k" connections={{ pin1: "net.CC2", pin2: "net.GND" }} />
-			<resistor {...res22} name="R5" resistance="22R" connections={{ pin1: "net.USB_DP_ESD", pin2: "net.USB_DP" }} />
-			<resistor {...res22} name="R6" resistance="22R" connections={{ pin1: "net.USB_DN_ESD", pin2: "net.USB_DN" }} />
-			<capacitor {...cap22u} name="C1" capacitance="22uF" connections={{ pin1: "net.VBUS", pin2: "net.GND" }} />
-			<capacitor {...cap100n} name="C2" capacitance="100nF" connections={{ pin1: "net.VBUS", pin2: "net.GND" }} />
+			<resistor {...res5k1} layer="bottom" name="R3" resistance="5.1k" connections={{ pin1: "net.CC1", pin2: "net.GND" }} />
+			<resistor {...res5k1} layer="bottom" name="R4" resistance="5.1k" connections={{ pin1: "net.CC2", pin2: "net.GND" }} />
+			<resistor {...res22} layer="bottom" name="R5" resistance="22R" connections={{ pin1: "net.USB_DP_ESD", pin2: "net.USB_DP" }} />
+			<resistor {...res22} layer="bottom" name="R6" resistance="22R" connections={{ pin1: "net.USB_DN_ESD", pin2: "net.USB_DN" }} />
+			<capacitor {...cap22u} layer="bottom" name="C1" capacitance="22uF" connections={{ pin1: "net.VBUS", pin2: "net.GND" }} />
+			<capacitor {...cap100n} layer="bottom" name="C2" capacitance="100nF" connections={{ pin1: "net.VBUS", pin2: "net.GND" }} />
 		</subcircuit>
 		<subcircuit
 			name="buckBoost"
@@ -127,7 +127,7 @@ export const PowerSheet = () => (
 			/>
 			<Description text="3.3 V logic rail from the 5 V bus; rides through input sags." box={buckBox} />
 			{/* 3.3V BUCK-BOOST (TPS631000) */}
-			<chip {...tps631000} name="U2" pinLabels={{
+			<chip {...tps631000} layer="bottom" name="U2" pinLabels={{
 					pin1: "VOUT",
 					pin2: "LX2",
 					pin3: "LX1",
@@ -146,14 +146,14 @@ export const PowerSheet = () => (
 					GND: "net.GND",
 					FB: "net.FB",
 				}} />
-			<inductor {...ind1u} name="L1" inductance="1uH" connections={{ pin1: "net.LX2", pin2: "net.LX1" }} />
-			<resistor {...res510k} name="R1" resistance="510k" connections={{ pin1: "net.P3V3", pin2: "net.FB" }} />
-			<resistor {...res91k} name="R2" resistance="91k" connections={{ pin1: "net.FB", pin2: "net.GND" }} />
-			<capacitor {...cap22u} name="C3" capacitance="22uF" connections={{ pin1: "net.P3V3", pin2: "net.GND" }} />
-			<capacitor {...cap22u} name="C4" capacitance="22uF" connections={{ pin1: "net.P3V3", pin2: "net.GND" }} />
-			<capacitor {...cap100n} name="C5" capacitance="100nF" connections={{ pin1: "net.P3V3", pin2: "net.GND" }} />
-			<capacitor {...cap10p} name="C9" capacitance="10pF" connections={{ pin1: "net.P3V3", pin2: "net.FB" }} />
-			<capacitor {...cap22u} name="C10" capacitance="22uF" connections={{ pin1: "net.P3V3", pin2: "net.GND" }} />
+			<inductor {...ind1u} layer="bottom" name="L1" inductance="1uH" connections={{ pin1: "net.LX2", pin2: "net.LX1" }} />
+			<resistor {...res510k} layer="bottom" name="R1" resistance="510k" connections={{ pin1: "net.P3V3", pin2: "net.FB" }} />
+			<resistor {...res91k} layer="bottom" name="R2" resistance="91k" connections={{ pin1: "net.FB", pin2: "net.GND" }} />
+			<capacitor {...cap22u} layer="bottom" name="C3" capacitance="22uF" connections={{ pin1: "net.P3V3", pin2: "net.GND" }} />
+			<capacitor {...cap22u} layer="bottom" name="C4" capacitance="22uF" connections={{ pin1: "net.P3V3", pin2: "net.GND" }} />
+			<capacitor {...cap100n} layer="bottom" name="C5" capacitance="100nF" connections={{ pin1: "net.P3V3", pin2: "net.GND" }} />
+			<capacitor {...cap10p} layer="bottom" name="C9" capacitance="10pF" connections={{ pin1: "net.P3V3", pin2: "net.FB" }} />
+			<capacitor {...cap22u} layer="bottom" name="C10" capacitance="22uF" connections={{ pin1: "net.P3V3", pin2: "net.GND" }} />
 		</subcircuit>
 		<subcircuit
 			name="portPowerBudget"
@@ -177,7 +177,7 @@ export const PowerSheet = () => (
 			/>
 			<Description text="Lets USB source the port rail; blocks port-to-USB backfeed." box={portPowerBox} position="bottom" />
 			{/* PORT 5V SWITCH (CH217) */}
-			<chip {...ch217} name="U14" pinLabels={{
+			<chip {...ch217} layer="bottom" name="U14" pinLabels={{
 					pin1: "VOUT",
 					pin2: "GND",
 					pin3: "FLAG_N",
@@ -192,13 +192,13 @@ export const PowerSheet = () => (
 					ISET: "net.CH217_ISET",
 					VIN: "net.VBUS",
 				}} />
-			<resistor {...res40k2} name="R36" resistance="40.2k" schRotation={-90} connections={{ pin1: "net.CH217_ISET", pin2: "net.GND" }} />
-			<resistor {...res100k} name="R37" resistance="100k" schRotation={90} connections={{ pin1: "net.PORT_PWR_FLT", pin2: "net.P3V3" }} />
-			<capacitor {...cap10u} name="C44" capacitance="10uF" schRotation={-90} connections={{ pin1: "net.VBUS", pin2: "net.GND" }} />
-			<capacitor {...cap10u} name="C45" capacitance="10uF" schRotation={-90} connections={{ pin1: "net.USB_PORT", pin2: "net.GND" }} />
-			<capacitor {...cap100n} name="C46" capacitance="100nF" schRotation={-90} connections={{ pin1: "net.PORT_PWR_FLT", pin2: "net.GND" }} />
+			<resistor {...res40k2} layer="bottom" name="R36" resistance="40.2k" schRotation={-90} connections={{ pin1: "net.CH217_ISET", pin2: "net.GND" }} />
+			<resistor {...res100k} layer="bottom" name="R37" resistance="100k" schRotation={90} connections={{ pin1: "net.PORT_PWR_FLT", pin2: "net.P3V3" }} />
+			<capacitor {...cap10u} layer="bottom" name="C44" capacitance="10uF" schRotation={-90} connections={{ pin1: "net.VBUS", pin2: "net.GND" }} />
+			<capacitor {...cap10u} layer="bottom" name="C45" capacitance="10uF" schRotation={-90} connections={{ pin1: "net.USB_PORT", pin2: "net.GND" }} />
+			<capacitor {...cap100n} layer="bottom" name="C46" capacitance="100nF" schRotation={-90} connections={{ pin1: "net.PORT_PWR_FLT", pin2: "net.GND" }} />
 			{/* USB may source the port rail, but the port rail may not backfeed USB. */}
-			<chip {...lm66100} name="U16" pinLabels={{
+			<chip {...lm66100} layer="bottom" name="U16" pinLabels={{
 					pin1: "VIN",
 					pin2: "GND",
 					pin3: "CE_N",
@@ -211,7 +211,7 @@ export const PowerSheet = () => (
 					CE_N: "net.PORT_5V",
 					VOUT: "net.PORT_5V",
 				}} noConnect={["NC", "ST"]} />
-			<capacitor {...cap10u} name="C49" capacitance="10uF" schRotation={-90} connections={{ pin1: "net.PORT_5V", pin2: "net.GND" }} />
+			<capacitor {...cap10u} layer="bottom" name="C49" capacitance="10uF" schRotation={-90} connections={{ pin1: "net.PORT_5V", pin2: "net.GND" }} />
 		</subcircuit>
 		<subcircuit
 			name="busPower"
@@ -235,7 +235,7 @@ export const PowerSheet = () => (
 			/>
 			<Description text="Selects USB or port power; monitors board input current." box={busBox} />
 			{/* Controller 5V input OR: MODE low selects the higher of USB and the port rail. */}
-			<chip {...tps2116} name="U31" pinLabels={{
+			<chip {...tps2116} layer="bottom" name="U31" pinLabels={{
 					pin1: "GND",
 					pin2: "VOUT1",
 					pin3: "VIN1",
@@ -253,11 +253,11 @@ export const PowerSheet = () => (
 					VIN2: "net.PORT_5V",
 					VOUT2: "net.VSYS",
 				}} noConnect={["ST"]} />
-			<capacitor {...cap1u} name="C56" capacitance="1uF" connections={{ pin1: "net.VBUS", pin2: "net.GND" }} />
-			<capacitor {...cap1u} name="C57" capacitance="1uF" connections={{ pin1: "net.PORT_5V", pin2: "net.GND" }} />
+			<capacitor {...cap1u} layer="bottom" name="C56" capacitance="1uF" connections={{ pin1: "net.VBUS", pin2: "net.GND" }} />
+			<capacitor {...cap1u} layer="bottom" name="C57" capacitance="1uF" connections={{ pin1: "net.PORT_5V", pin2: "net.GND" }} />
 			{/* Controller input current sense. IN+ = source side, IN- = load side. */}
-			<resistor {...shunt10m} name="R44" resistance="0.01" connections={{ pin1: "net.VSYS", pin2: "net.VSYS_BB" }} />
-			<chip {...ina226} name="U19" pinLabels={{
+			<resistor {...shunt10m} layer="bottom" name="R44" resistance="0.01" connections={{ pin1: "net.VSYS", pin2: "net.VSYS_BB" }} />
+			<chip {...ina226} layer="bottom" name="U19" pinLabels={{
 					pin1: "A1",
 					pin2: "A0",
 					pin3: "ALERT",
@@ -279,13 +279,13 @@ export const PowerSheet = () => (
 					IN_N: "net.VSYS_BB",
 					IN_P: "net.VSYS",
 				}} noConnect={["ALERT"]} />
-			<resistor {...res100k} name="R45" resistance="100k" connections={{ pin1: "net.VBUS", pin2: "net.VBUS_PRESENT" }} />
-			<resistor {...res150k} name="R46" resistance="150k" connections={{ pin1: "net.VBUS_PRESENT", pin2: "net.GND" }} />
-			<capacitor {...cap10u} name="C50" capacitance="10uF" connections={{ pin1: "net.VSYS", pin2: "net.GND" }} />
-			<capacitor {...cap22u} name="C51" capacitance="22uF" connections={{ pin1: "net.VSYS_BB", pin2: "net.GND" }} />
-			<capacitor {...cap100n} name="C52" capacitance="100nF" connections={{ pin1: "net.VBUS_PRESENT", pin2: "net.GND" }} />
-			<capacitor {...cap100n} name="C53" capacitance="100nF" connections={{ pin1: "net.VSYS", pin2: "net.GND" }} />
-			<capacitor {...cap100u} name="C58" capacitance="100uF" connections={{ pin1: "net.VSYS", pin2: "net.GND" }} />
+			<resistor {...res100k} layer="bottom" name="R45" resistance="100k" connections={{ pin1: "net.VBUS", pin2: "net.VBUS_PRESENT" }} />
+			<resistor {...res150k} layer="bottom" name="R46" resistance="150k" connections={{ pin1: "net.VBUS_PRESENT", pin2: "net.GND" }} />
+			<capacitor {...cap10u} layer="bottom" name="C50" capacitance="10uF" connections={{ pin1: "net.VSYS", pin2: "net.GND" }} />
+			<capacitor {...cap22u} layer="bottom" name="C51" capacitance="22uF" connections={{ pin1: "net.VSYS_BB", pin2: "net.GND" }} />
+			<capacitor {...cap100n} layer="bottom" name="C52" capacitance="100nF" connections={{ pin1: "net.VBUS_PRESENT", pin2: "net.GND" }} />
+			<capacitor {...cap100n} layer="bottom" name="C53" capacitance="100nF" connections={{ pin1: "net.VSYS", pin2: "net.GND" }} />
+			<capacitor {...cap100u} layer="bottom" name="C58" capacitance="100uF" connections={{ pin1: "net.VSYS", pin2: "net.GND" }} />
 		</subcircuit>
 	</>
 );
