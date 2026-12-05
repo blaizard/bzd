@@ -145,11 +145,11 @@ export const RxCombiner = ({ schX, schY }: RxCombinerProps) => (
 			titleColor="#006464"
 			strokeStyle="dashed"
 		/>
-		<Description text="Four receivers onto one MCU RX; one talker." box={rxBox} />
-		<diode {...diodeBat54} layer="bottom" name="D5" variant="schottky" pinLabels={{ pin1: "cathode", pin2: "anode" }} connections={{ cathode: "net.RS485_RX", anode: "net.RS485_RO1" }} />
-		<diode {...diodeBat54} layer="bottom" name="D6" variant="schottky" pinLabels={{ pin1: "cathode", pin2: "anode" }} connections={{ cathode: "net.RS485_RX", anode: "net.RS485_RO2" }} />
-		<diode {...diodeBat54} layer="bottom" name="D7" variant="schottky" pinLabels={{ pin1: "cathode", pin2: "anode" }} connections={{ cathode: "net.RS485_RX", anode: "net.RS485_RO3" }} />
-		<diode {...diodeBat54} layer="bottom" name="D8" variant="schottky" pinLabels={{ pin1: "cathode", pin2: "anode" }} connections={{ cathode: "net.RS485_RX", anode: "net.RS485_RO4" }} />
+		<Description text="Four receivers onto one MCU RX via a wired-AND; one talker at a time." box={rxBox} />
+		<diode {...diodeBat54} layer="bottom" name="D5" variant="schottky" pinLabels={{ pin1: "cathode", pin2: "anode" }} connections={{ anode: "net.RS485_RX", cathode: "net.RS485_RO1" }} />
+		<diode {...diodeBat54} layer="bottom" name="D6" variant="schottky" pinLabels={{ pin1: "cathode", pin2: "anode" }} connections={{ anode: "net.RS485_RX", cathode: "net.RS485_RO2" }} />
+		<diode {...diodeBat54} layer="bottom" name="D7" variant="schottky" pinLabels={{ pin1: "cathode", pin2: "anode" }} connections={{ anode: "net.RS485_RX", cathode: "net.RS485_RO3" }} />
+		<diode {...diodeBat54} layer="bottom" name="D8" variant="schottky" pinLabels={{ pin1: "cathode", pin2: "anode" }} connections={{ anode: "net.RS485_RX", cathode: "net.RS485_RO4" }} />
 		<resistor {...res10k} layer="bottom" name="R22" resistance="10k" connections={{ pin1: "net.P3V3", pin2: "net.RS485_RX" }} />
 		<resistor {...res10k} layer="bottom" name="R30" resistance="10k" connections={{ pin1: "net.P3V3", pin2: "net.RS485_RX_EN" }} />
 	</subcircuit>

@@ -19,8 +19,8 @@ const footprint = (
 
 export const cap4u7 = {
   supplierPartNumbers: {
-    jlcpcb: ["C1779"],
+    jlcpcb: ["C20416437"],
   },
-  manufacturerPartNumber: "CL21A475KAQNNNE",
+  manufacturerPartNumber: "TCC0805X7R475M500FT",
   footprint,
 } as const;

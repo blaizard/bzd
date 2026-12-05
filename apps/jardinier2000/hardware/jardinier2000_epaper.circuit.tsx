@@ -57,10 +57,10 @@ export const EpaperSheet = () => (
 			<diode {...diodeMbr0530} layer="bottom" name="D9" variant="schottky" pinLabels={{ pin1: "anode", pin2: "cathode" }} connections={{ cathode: "net.VGH", anode: "net.D9_SW" }} />
 			<diode {...diodeMbr0530} layer="bottom" name="D10" variant="schottky" pinLabels={{ pin1: "anode", pin2: "cathode" }} connections={{ cathode: "net.GND", anode: "net.D10_A" }} />
 			<diode {...diodeMbr0530} layer="bottom" name="D11" variant="schottky" pinLabels={{ pin1: "anode", pin2: "cathode" }} connections={{ cathode: "net.D10_A", anode: "net.VGL" }} />
-			<capacitor {...cap4u7} layer="bottom" name="C30" capacitance="4.7uF" maxVoltageRating="25V" connections={{ pin1: "net.VGH", pin2: "net.GND" }} />
-			<capacitor {...cap4u7} layer="bottom" name="C31" capacitance="4.7uF" maxVoltageRating="25V" connections={{ pin1: "net.VGL", pin2: "net.GND" }} />
-			<capacitor {...cap4u7} layer="bottom" name="C35" capacitance="4.7uF" maxVoltageRating="25V" connections={{ pin1: "net.D9_SW", pin2: "net.D10_A" }} />
-			<capacitor {...cap4u7} layer="bottom" name="C54" capacitance="4.7uF" maxVoltageRating="25V" connections={{ pin1: "net.P3V3", pin2: "net.GND" }} />
+			<capacitor {...cap4u7} layer="bottom" name="C30" capacitance="4.7uF" maxVoltageRating="50V" connections={{ pin1: "net.VGH", pin2: "net.GND" }} />
+			<capacitor {...cap4u7} layer="bottom" name="C31" capacitance="4.7uF" maxVoltageRating="50V" connections={{ pin1: "net.VGL", pin2: "net.GND" }} />
+			<capacitor {...cap4u7} layer="bottom" name="C35" capacitance="4.7uF" maxVoltageRating="50V" connections={{ pin1: "net.D9_SW", pin2: "net.D10_A" }} />
+			<capacitor {...cap4u7} layer="bottom" name="C54" capacitance="4.7uF" maxVoltageRating="50V" connections={{ pin1: "net.P3V3", pin2: "net.GND" }} />
 		</subcircuit>
 		<subcircuit
 			name="panelInterface"
@@ -147,9 +147,9 @@ export const EpaperSheet = () => (
 				}} noConnect={["NC1", "NC4", "TSCL", "TSDA", "VPP"]} />
 			<resistor {...res1m} layer="bottom" name="R25" pcbX={18} pcbY={-8} resistance="1M" connections={{ pin1: "net.P3V3", pin2: "net.EPD_RST" }} />
 			<capacitor {...cap1u} layer="bottom" name="C29" pcbX={-13} pcbY={-8} capacitance="1uF" connections={{ pin1: "net.VDD_CORE", pin2: "net.GND" }} />
-			<capacitor {...cap4u7} layer="bottom" name="C32" pcbX={-4.5} pcbY={-8} capacitance="4.7uF" maxVoltageRating="25V" connections={{ pin1: "net.VSH1", pin2: "net.GND" }} />
-			<capacitor {...cap4u7} layer="bottom" name="C33" pcbX={4.5} pcbY={-8} capacitance="4.7uF" maxVoltageRating="25V" connections={{ pin1: "net.VDHR", pin2: "net.GND" }} />
-			<capacitor {...cap4u7} layer="bottom" name="C34" pcbX={13} pcbY={-8} capacitance="4.7uF" maxVoltageRating="25V" connections={{ pin1: "net.VSL", pin2: "net.GND" }} />
+			<capacitor {...cap4u7} layer="bottom" name="C32" pcbX={-4.5} pcbY={-8} capacitance="4.7uF" maxVoltageRating="50V" connections={{ pin1: "net.VSH1", pin2: "net.GND" }} />
+			<capacitor {...cap4u7} layer="bottom" name="C33" pcbX={4.5} pcbY={-8} capacitance="4.7uF" maxVoltageRating="50V" connections={{ pin1: "net.VDHR", pin2: "net.GND" }} />
+			<capacitor {...cap4u7} layer="bottom" name="C34" pcbX={13} pcbY={-8} capacitance="4.7uF" maxVoltageRating="50V" connections={{ pin1: "net.VSL", pin2: "net.GND" }} />
 			<capacitor {...cap1u} layer="bottom" name="C36" pcbX={-8} pcbY={-5} capacitance="1uF" maxVoltageRating="25V" connections={{ pin1: "net.VCOM", pin2: "net.GND" }} />
 			<capacitor {...cap1u} layer="bottom" name="C55" pcbX={1} pcbY={-5} capacitance="1uF" maxVoltageRating="25V" connections={{ pin1: "net.P3V3", pin2: "net.GND" }} />
 		</subcircuit>
