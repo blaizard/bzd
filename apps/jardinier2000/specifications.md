@@ -35,7 +35,7 @@ The board should be low power-enabled, meaning the following:
 The power budget should be split as follow (assuming 25C operating temperature):
 
 - The 5V input source can come from:
-  - The onboard USB-C (5V, up to 2.5A combined for the board and ports).
+  - The onboard USB-C (5V @ 3A max).
   - Any of the ports.
 - Reserve 1A @ 3.3V for all non-port loads combined, the rest is shared between the ports.
 - The 5V port rail is a shared bus whose total available current is the sum of the USB and any sourcing ports.
@@ -65,6 +65,15 @@ The power budget should be split as follow (assuming 25C operating temperature):
 - The display should be 3.97 inch GDEY0397T81P:
   - Home page: https://www.good-display.com/product/613.html
   - Specification: https://v4.cecdn.yun300.cn/100001_1909185148/GDEY0397T81P.pdf
+- The display can stay hardware powered and can be set to sleep by software.
+
+# Accepted Limitations
+
+- The USB-C to 5V port path is limited to 1.5A which is ok.
+  - This is because the component we use limits the current at 1.5A continuous. It can be set at 2A limit but it heats too much.
+
+- The 2A limit per port is a PTC which is not a limit but a hard cut off. Also the limit is loose, it depends on temperature, etc.
+  - This is ok for now.
 
 # Use Cases
 

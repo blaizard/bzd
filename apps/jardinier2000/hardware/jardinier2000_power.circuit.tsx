@@ -7,13 +7,14 @@ import { cap1u } from "./parts/cap_1u";
 import { cap22u } from "./parts/cap_22u";
 import { ch217 } from "./parts/ch217";
 import { fuse4a } from "./parts/fuse_4a";
+import { husb238 } from "./parts/husb238";
 import { ind1u } from "./parts/ind_1u";
 import { lm66100 } from "./parts/lm66100";
 import { res100k } from "./parts/res_100k";
 import { res150k } from "./parts/res_150k";
 import { res22 } from "./parts/res_22";
+import { res22k6 } from "./parts/res_22k6";
 import { res40k2 } from "./parts/res_40k2";
-import { res5k1 } from "./parts/res_5k1";
 import { res510k } from "./parts/res_510k";
 import { res91k } from "./parts/res_91k";
 import { tps2116 } from "./parts/tps2116";
@@ -35,26 +36,27 @@ export const PowerSheet = () => (
 	<>
 		<subcircuit
 			name="usbCInput"
-			schTitle="USB-C INPUT / ESD / FUSE"
+			schTitle="USB-C INPUT / PD / ESD / FUSE"
 			schX="-14"
 			schY="8"
 			schSheetName={SHEET}
 			pcbX={40}
 			pcbY={-22}
 			pcbPositionMode="relative_to_board_anchor"
-			exposedNets={["GND", "USB_DN", "USB_DP", "VBUS"]}
+			exposedNets={["GND", "I2C_SCL", "I2C_SDA", "USB_DN", "USB_DP", "VBUS"]}
 		>
 			<schematicbox
 				{...usbCBox}
-				title="USB-C INPUT / ESD / FUSE"
+				title="USB-C INPUT / PD / ESD / FUSE"
 				titleInside
 				titleAlignment="top_left"
 				titleFontSize={0.22}
 				titleColor="#006464"
 				strokeStyle="dashed"
 			/>
-			<Description text="Primary 5 V input; sink-only, no PD negotiation." box={usbCBox} />
-			{/* USB-C INPUT / ESD / FUSE */}
+			<Description text="USB-C PD sink requests 5 V / 3 A; contract status on I2C 0x08." box={usbCBox} />
+			<Description text="VSET=GND (5 V), ISET=22.6k (3 A). VSET must not float (20 V)." box={usbCBox} position="bottom" />
+			{/* USB-C INPUT / PD / ESD / FUSE */}
 			<chip {...usbC} layer="bottom"
 				name="J1"
 				pcbX={4.4}
@@ -80,8 +82,8 @@ export const PowerSheet = () => (
 				}}
 				noConnect={["SBU1", "SBU2"]}
 			/>
-			<fuse {...fuse4a} layer="bottom" name="F1" currentRating="4A" voltageRating="15V" connections={{ pin1: "net.VBUS_C", pin2: "net.VBUS" }} />
-			<chip {...usblc6} layer="bottom" name="U3" pinLabels={{
+			<fuse {...fuse4a} layer="bottom" name="F1" pcbX={-4.2} pcbY={7} pcbRotation={0} pcbPositionMode="relative_to_board_anchor" currentRating="4A" voltageRating="15V" connections={{ pin1: "net.VBUS_C", pin2: "net.VBUS" }} />
+			<chip {...usblc6} layer="bottom" name="U3" pcbX={-2} pcbY={0} pcbPositionMode="relative_to_board_anchor" pinLabels={{
 					pin1: "IO1_1",
 					pin2: "GND",
 					pin3: "IO2_3",
@@ -96,12 +98,22 @@ export const PowerSheet = () => (
 					VBUS: "net.VBUS_C",
 					IO1_6: "net.USB_DP_ESD",
 				}} />
-			<resistor {...res5k1} layer="bottom" name="R3" resistance="5.1k" connections={{ pin1: "net.CC1", pin2: "net.GND" }} />
-			<resistor {...res5k1} layer="bottom" name="R4" resistance="5.1k" connections={{ pin1: "net.CC2", pin2: "net.GND" }} />
-			<resistor {...res22} layer="bottom" name="R5" resistance="22R" connections={{ pin1: "net.USB_DP_ESD", pin2: "net.USB_DP" }} />
-			<resistor {...res22} layer="bottom" name="R6" resistance="22R" connections={{ pin1: "net.USB_DN_ESD", pin2: "net.USB_DN" }} />
-			<capacitor {...cap22u} layer="bottom" name="C1" capacitance="22uF" connections={{ pin1: "net.VBUS", pin2: "net.GND" }} />
-			<capacitor {...cap100n} layer="bottom" name="C2" capacitance="100nF" connections={{ pin1: "net.VBUS", pin2: "net.GND" }} />
+			<chip {...husb238} layer="bottom" name="U8" pcbX={-13} pcbY={10} pcbPositionMode="relative_to_board_anchor" connections={{
+					VIN: "net.VBUS_C",
+					CC1: "net.CC1",
+					CC2: "net.CC2",
+					VSET: "net.GND",
+					ISET: "net.PD_ISET",
+					SDA: "net.I2C_SDA",
+					SCL: "net.I2C_SCL",
+					GND: "net.GND",
+				}} noConnect={["D_POS", "D_NEG", "GATE"]} />
+			<resistor {...res22k6} layer="bottom" name="R44" pcbX={-13} pcbY={6.8} pcbPositionMode="relative_to_board_anchor" schRotation={-90} resistance="22.6k" connections={{ pin1: "net.PD_ISET", pin2: "net.GND" }} />
+			<capacitor {...cap1u} layer="bottom" name="C59" pcbX={-9} pcbY={2.5} pcbPositionMode="relative_to_board_anchor" capacitance="1uF" connections={{ pin1: "net.VBUS_C", pin2: "net.GND" }} />
+			<resistor {...res22} layer="bottom" name="R5" pcbX={1.7} pcbY={-2} pcbPositionMode="relative_to_board_anchor" resistance="22R" connections={{ pin1: "net.USB_DP_ESD", pin2: "net.USB_DP" }} />
+			<resistor {...res22} layer="bottom" name="R6" pcbX={5.9} pcbY={-2} pcbPositionMode="relative_to_board_anchor" resistance="22R" connections={{ pin1: "net.USB_DN_ESD", pin2: "net.USB_DN" }} />
+			<capacitor {...cap22u} layer="bottom" name="C1" pcbX={-6} pcbY={-2} pcbPositionMode="relative_to_board_anchor" capacitance="22uF" connections={{ pin1: "net.VBUS", pin2: "net.GND" }} />
+			<capacitor {...cap100n} layer="bottom" name="C2" pcbX={-10.2} pcbY={-2} pcbPositionMode="relative_to_board_anchor" capacitance="100nF" connections={{ pin1: "net.VBUS", pin2: "net.GND" }} />
 		</subcircuit>
 		<subcircuit
 			name="buckBoost"
