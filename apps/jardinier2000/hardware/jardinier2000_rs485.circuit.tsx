@@ -1,8 +1,8 @@
 // Single reusable port definition; the top-level circuit instantiates it four times.
 import { diodeBat54 } from "./parts/diode_bat54";
-import { cap100n } from "./parts/cap_100n";
-import { cap100u } from "./parts/cap_100u";
-import { cap1u } from "./parts/cap_1u";
+import { cap100n50v } from "./parts/cap_100n_50v";
+import { cap100u16v } from "./parts/cap_100u_16v";
+import { cap1u50v } from "./parts/cap_1u_50v";
 import { ptc2a } from "./parts/ptc_2a";
 import { res10k } from "./parts/res_10k";
 import { res120 } from "./parts/res_120";
@@ -93,9 +93,9 @@ export const Rs485Port = ({ index, name, schX, schY, pcbX, pcbY }: Rs485PortProp
 		<diode {...tvsSmf6} layer="bottom" name={`D${index}`} pcbX={5.5} pcbY={-3.5} schX={2.28} schY={-2.44} variant="tvs" pinLabels={{ pin1: "anode", pin2: "cathode" }} connections={{ cathode: `net.PORT_5V_P${index}`, anode: "net.GND" }} />
 		<resistor {...res120} layer="bottom" name={`R${13 + index}`} pcbX={0} pcbY={0} schX={2.205} schY={2.14} resistance="120R" connections={{ pin1: `net.RS485_A${index}`, pin2: `net.RS485_B${index}` }} />
 		<resistor {...res10k} layer="bottom" name={`R${17 + index}`} pcbX={-5.5} pcbY={5.0} schX={-2.61} schY={-0.735} resistance="10k" connections={{ pin1: `net.RS485_DE${index}`, pin2: "net.GND" }} />
-		<capacitor {...cap100u} layer="bottom" name={`C${16 + index}`} pcbX={5.5} pcbY={0.5} schX={5.08} schY={-2.42} capacitance="100uF" connections={{ pin1: `net.PORT_5V_P${index}`, pin2: "net.GND" }} />
-		<capacitor {...cap100n} layer="bottom" name={`C${20 + index}`} pcbX={0} pcbY={-4.8} schX={0.395} schY={2.52} capacitance="100nF" connections={{ pin1: "net.P3V3", pin2: "net.GND" }} />
-		<capacitor {...cap1u} layer="bottom" name={`C${36 + index}`} pcbX={-5.5} pcbY={-4.8} schX={2.515} schY={-4.4} capacitance="1uF" connections={{ pin1: `net.PORT_5V_P${index}`, pin2: "net.GND" }} />
+		<capacitor {...cap100u16v} layer="bottom" name={`C${16 + index}`} pcbX={5.5} pcbY={0.5} schX={5.08} schY={-2.42} connections={{ pin1: `net.PORT_5V_P${index}`, pin2: "net.GND" }} />
+		<capacitor {...cap100n50v} layer="bottom" name={`C${20 + index}`} pcbX={0} pcbY={-4.8} schX={0.395} schY={2.52} connections={{ pin1: "net.P3V3", pin2: "net.GND" }} />
+		<capacitor {...cap1u50v} layer="bottom" name={`C${36 + index}`} pcbX={-5.5} pcbY={-4.8} schX={2.515} schY={-4.4} connections={{ pin1: `net.PORT_5V_P${index}`, pin2: "net.GND" }} />
 		{/* Angled M8 socket: the body overhangs the board edge so the barrel reaches the enclosure panel. */}
 		<connector
 			{...m8Connector} layer="bottom"

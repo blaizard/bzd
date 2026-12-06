@@ -17,10 +17,12 @@ const footprint = (
       </footprint>
 )
 
-export const cap22u = {
+export const cap1u50v = {
   supplierPartNumbers: {
-    jlcpcb: ["C45783"],
+    jlcpcb: ["C28323"],
   },
-  manufacturerPartNumber: "CL21A226MAQNNNE",
+  manufacturerPartNumber: "CL21B105KBFNNNE",
+  capacitance: "1uF",
+  maxVoltageRating: "50V",
   footprint,
 } as const;

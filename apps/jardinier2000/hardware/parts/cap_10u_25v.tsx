@@ -17,10 +17,12 @@ const footprint = (
       </footprint>
 )
 
-export const cap4u7 = {
+export const cap10u25v = {
   supplierPartNumbers: {
-    jlcpcb: ["C20416437"],
+    jlcpcb: ["C15850"],
   },
-  manufacturerPartNumber: "TCC0805X7R475M500FT",
+  manufacturerPartNumber: "CL21A106KAYNNNE",
+  capacitance: "10uF",
+  maxVoltageRating: "25V",
   footprint,
 } as const;
