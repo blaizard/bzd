@@ -1,25 +1,27 @@
 // Power schematic sheet.
 import { cap100n50v } from "./parts/cap_100n_50v";
 import { cap100u16v } from "./parts/cap_100u_16v";
+import { cap10n50v } from "./parts/cap_10n_50v";
 import { cap10p50v } from "./parts/cap_10p_50v";
 import { cap10u25v } from "./parts/cap_10u_25v";
 import { cap1u50v } from "./parts/cap_1u_50v";
 import { cap22u25v } from "./parts/cap_22u_25v";
-import { ch217 } from "./parts/ch217";
 import { fuse4a } from "./parts/fuse_4a";
 import { husb238 } from "./parts/husb238";
 import { ind1u_20pct_5a } from "./parts/ind_1u_20pct_5a";
-import { lm66100 } from "./parts/lm66100";
 import { res100k_1pct } from "./parts/res_100k_1pct";
 import { res150k_1pct } from "./parts/res_150k_1pct";
+import { res1k65_1pct } from "./parts/res_1k65_1pct";
 import { res1m_1pct } from "./parts/res_1m_1pct";
 import { res22_1pct } from "./parts/res_22_1pct";
 import { res22k6_1pct } from "./parts/res_22k6_1pct";
+import { res24k_1pct } from "./parts/res_24k_1pct";
 import { res33k_1pct } from "./parts/res_33k_1pct";
-import { res40k2_1pct } from "./parts/res_40k2_1pct";
 import { res487k_1pct } from "./parts/res_487k_1pct";
+import { res47k_1pct } from "./parts/res_47k_1pct";
 import { res91k_1pct } from "./parts/res_91k_1pct";
 import { tps2116 } from "./parts/tps2116";
+import { tps25947 } from "./parts/tps25947";
 import { tps631000 } from "./parts/tps631000";
 import { usbC } from "./parts/usb_c";
 import { usblc6 } from "./parts/usblc6";
@@ -166,7 +168,7 @@ export const PowerSheet = () => (
 		</subcircuit>
 		<subcircuit
 			name="portPowerBudget"
-			schTitle="PORT 5V SWITCH (CH217)"
+			schTitle="PORT 5V SWITCH (TPS25947)"
 			schX="-14"
 			schY="-4"
 			schSheetName={SHEET}
@@ -177,7 +179,7 @@ export const PowerSheet = () => (
 		>
 			<schematicbox
 				{...portPowerBox}
-				title="PORT 5V SWITCH (CH217)"
+				title="PORT 5V SWITCH (TPS25947)"
 				titleInside
 				titleAlignment="top_left"
 				titleFontSize={0.22}
@@ -185,42 +187,28 @@ export const PowerSheet = () => (
 				strokeStyle="dashed"
 			/>
 			<Description text="Lets USB source the port rail; blocks port-to-USB backfeed." box={portPowerBox} position="bottom" />
-			{/* PORT 5V SWITCH (CH217) */}
-			<chip {...ch217} layer="bottom" name="U14" pinLabels={{
-					pin1: "VOUT",
-					pin2: "GND",
-					pin3: "FLAG_N",
-					pin4: "EN_N",
-					pin5: "ISET",
-					pin6: "VIN",
-				}} connections={{
-					VOUT: "net.USB_PORT",
+			{/* USB may source the port rail, but the port rail may not backfeed USB. */}
+			<chip {...tps25947} layer="bottom" name="U14" connections={{
+					EN: "net.TPS_UV",
+					OVLO: "net.TPS_OV",
+					IN: "net.VBUS",
+					OUT: "net.PORT_5V",
+					N_FLT: "net.PORT_PWR_FLT",
+					DVDT: "net.TPS_DVDT",
 					GND: "net.GND",
-					EN_N: "net.GND",
-					FLAG_N: "net.PORT_PWR_FLT",
-					ISET: "net.CH217_ISET",
-					VIN: "net.VBUS",
-				}} />
-			<resistor {...res40k2_1pct} layer="bottom" name="R36" schRotation={-90} connections={{ pin1: "net.CH217_ISET", pin2: "net.GND" }} />
+					ILM: "net.TPS_ILM",
+					ITIMER: "net.TPS_ITIMER",
+				}} noConnect={["AUXOFF"]} />
+			<resistor {...res1k65_1pct} layer="bottom" name="R50" schRotation={-90} connections={{ pin1: "net.TPS_ILM", pin2: "net.GND" }} />
+			<resistor {...res150k_1pct} layer="bottom" name="R51" schRotation={-90} connections={{ pin1: "net.VBUS", pin2: "net.TPS_UV" }} />
+			<resistor {...res24k_1pct} layer="bottom" name="R52" schRotation={-90} connections={{ pin1: "net.TPS_UV", pin2: "net.TPS_OV" }} />
+			<resistor {...res47k_1pct} layer="bottom" name="R53" schRotation={-90} connections={{ pin1: "net.TPS_OV", pin2: "net.GND" }} />
 			<resistor {...res100k_1pct} layer="bottom" name="R37" schRotation={90} connections={{ pin1: "net.PORT_PWR_FLT", pin2: "net.P3V3" }} />
 			<capacitor {...cap10u25v} layer="bottom" name="C44" schRotation={-90} connections={{ pin1: "net.VBUS", pin2: "net.GND" }} />
-			<capacitor {...cap10u25v} layer="bottom" name="C45" schRotation={-90} connections={{ pin1: "net.USB_PORT", pin2: "net.GND" }} />
+			<capacitor {...cap10n50v} layer="bottom" name="C45" schRotation={-90} connections={{ pin1: "net.TPS_DVDT", pin2: "net.GND" }} />
 			<capacitor {...cap100n50v} layer="bottom" name="C46" schRotation={-90} connections={{ pin1: "net.PORT_PWR_FLT", pin2: "net.GND" }} />
-			{/* USB may source the port rail, but the port rail may not backfeed USB. */}
-			<chip {...lm66100} layer="bottom" name="U16" pinLabels={{
-					pin1: "VIN",
-					pin2: "GND",
-					pin3: "CE_N",
-					pin4: "NC",
-					pin5: "ST",
-					pin6: "VOUT",
-				}} connections={{
-					VIN: "net.USB_PORT",
-					GND: "net.GND",
-					CE_N: "net.PORT_5V",
-					VOUT: "net.PORT_5V",
-				}} noConnect={["NC", "ST"]} />
 			<capacitor {...cap10u25v} layer="bottom" name="C49" schRotation={-90} connections={{ pin1: "net.PORT_5V", pin2: "net.GND" }} />
+			<capacitor {...cap10n50v} layer="bottom" name="C62" schRotation={-90} connections={{ pin1: "net.TPS_ITIMER", pin2: "net.GND" }} />
 		</subcircuit>
 		<subcircuit
 			name="busPower"

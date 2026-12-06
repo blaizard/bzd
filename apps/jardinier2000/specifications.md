@@ -38,7 +38,7 @@ The power budget should be split as follow (assuming 25C operating temperature):
   - The onboard USB-C (5V @ 3A max).
   - Any of the ports.
 - Reserve 1A @ 3.3V for all non-port loads combined, the rest is shared between the ports.
-- The 5V port rail is a shared bus whose total available current is the sum of the USB and any sourcing ports.
+- The 5V port rail is a shared bus whose total available current is the USB-C path (2A max) plus any sourcing ports.
 - Each port supports up to 2A nominal (source/sink).
 - If one or multiple ports combined exceed the power budget:
   - The rest of the board should work properly.
@@ -70,20 +70,11 @@ The power budget should be split as follow (assuming 25C operating temperature):
 
 # Accepted Limitations
 
-- The USB-C to 5V port path is limited to 1.5A which is ok.
-  - This is because the component we use limits the current at 1.5A continuous. It can be set at 2A limit but it heats too much.
-
-- The 2A limit per port is a PTC which is not a limit but a hard cut off. Also the limit is loose, it depends on temperature, etc.
-  - This is ok for now.
-
+- The 2A limit per port is a PTC which is not a limit but a hard cut off; it is loose, derates with temperature, and at 2A continuous it is at its hold limit. This is ok for now.
 - The 3.3V rail is trimmed to ~3.18V to keep the GDEY0397T81P VCI within its 3.3V maximum over component tolerance; this is accepted.
-
 - A port hard short, or a near-2A port source powering the board, may reset the board; with a healthy USB-C supply present, the board keeps running.
-
 - Port 5V inputs are protected against ESD and short-circuit, but not against a miswired source above ~6V; this is accepted.
-
-- The HUSB238 I2C bus is shared without an isolator.
-  - Unclear if unpower the I2C lines are open drain or not, this is accepted for this revision.
+- The HUSB238 I2C bus is shared without an isolator; unclear if unpowered the I2C lines are open drain, accepted for this revision (to be verified on the hardware).
 
 # Use Cases
 
