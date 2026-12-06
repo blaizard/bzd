@@ -75,6 +75,11 @@ The power budget should be split as follow (assuming 25C operating temperature):
 - The 2A limit per port is a PTC which is not a limit but a hard cut off. Also the limit is loose, it depends on temperature, etc.
   - This is ok for now.
 
+- A port hard short may reset the board only when the board is powered from the ports; with a healthy USB-C supply present, the board keeps running.
+
+- The HUSB238 I2C bus is shared without an isolator.
+  - Unclear if unpower the I2C lines are open drain or not, this is accepted for this revision.
+
 # Use Cases
 
 ## Power supply

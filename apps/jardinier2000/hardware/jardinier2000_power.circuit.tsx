@@ -12,8 +12,10 @@ import { ind1u } from "./parts/ind_1u";
 import { lm66100 } from "./parts/lm66100";
 import { res100k } from "./parts/res_100k";
 import { res150k } from "./parts/res_150k";
+import { res1m } from "./parts/res_1m";
 import { res22 } from "./parts/res_22";
 import { res22k6 } from "./parts/res_22k6";
+import { res33k } from "./parts/res_33k";
 import { res40k2 } from "./parts/res_40k2";
 import { res510k } from "./parts/res_510k";
 import { res91k } from "./parts/res_91k";
@@ -243,8 +245,8 @@ export const PowerSheet = () => (
 				titleColor="#006464"
 				strokeStyle="dashed"
 			/>
-			<Description text="Selects USB or port power for the board; USB presence is sensed separately." box={busBox} />
-			{/* Controller 5V input OR: MODE low selects the higher of USB and the port rail. */}
+			<Description text="USB priority: USB powers the board while above ~4.0V; the port rail takes over below that." box={busBox} />
+			{/* USB priority: MODE=VBUS, PR1 divider ~4.03V, ST resistor adds hysteresis. */}
 			<chip {...tps2116} layer="bottom" name="U31" pinLabels={{
 					pin1: "GND",
 					pin2: "VOUT1",
@@ -258,13 +260,19 @@ export const PowerSheet = () => (
 					GND: "net.GND",
 					VOUT1: "net.VSYS",
 					VIN1: "net.VBUS",
-					PR1: "net.GND",
-					MODE: "net.GND",
+					PR1: "net.PR1_MUX",
+					MODE: "net.VBUS",
 					VIN2: "net.PORT_5V",
 					VOUT2: "net.VSYS",
-				}} noConnect={["ST"]} />
+					ST: "net.PWR_MUX_ST",
+				}} />
 			<capacitor {...cap1u} layer="bottom" name="C56" capacitance="1uF" connections={{ pin1: "net.VBUS", pin2: "net.GND" }} />
 			<capacitor {...cap1u} layer="bottom" name="C57" capacitance="1uF" connections={{ pin1: "net.PORT_5V", pin2: "net.GND" }} />
+			<capacitor {...cap22u} layer="bottom" name="C61" capacitance="22uF" connections={{ pin1: "net.PORT_5V", pin2: "net.GND" }} />
+			<resistor {...res100k} layer="bottom" name="R47" resistance="100k" connections={{ pin1: "net.VBUS", pin2: "net.PR1_MUX" }} />
+			<resistor {...res33k} layer="bottom" name="R48" resistance="33k" connections={{ pin1: "net.PR1_MUX", pin2: "net.GND" }} />
+			<resistor {...res1m} layer="bottom" name="R49" resistance="1M" connections={{ pin1: "net.PR1_MUX", pin2: "net.PWR_MUX_ST" }} />
+			<capacitor {...cap100n} layer="bottom" name="C60" capacitance="100nF" connections={{ pin1: "net.PR1_MUX", pin2: "net.GND" }} />
 			<resistor {...res100k} layer="bottom" name="R45" resistance="100k" connections={{ pin1: "net.VBUS", pin2: "net.VBUS_PRESENT" }} />
 			<resistor {...res150k} layer="bottom" name="R46" resistance="150k" connections={{ pin1: "net.VBUS_PRESENT", pin2: "net.GND" }} />
 			<capacitor {...cap10u} layer="bottom" name="C50" capacitance="10uF" connections={{ pin1: "net.VSYS", pin2: "net.GND" }} />
