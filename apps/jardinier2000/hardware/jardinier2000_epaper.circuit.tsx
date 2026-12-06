@@ -6,8 +6,8 @@ import { cap4u7_50v } from "./parts/cap_4u7_50v";
 import { fpc24 } from "./parts/fpc_24";
 import { ind47u } from "./parts/ind_47u";
 import { diodeMbr0530 } from "./parts/diode_mbr0530";
-import { res1m } from "./parts/res_1m";
-import { res2r2 } from "./parts/res_2r2";
+import { res1m_1pct } from "./parts/res_1m_1pct";
+import { res2r2_1pct } from "./parts/res_2r2_1pct";
 // Follows the official GDEY0397T81P typical application circuit:
 // 3.3V logic direct from the MCU, no level shifter and no panel power gating.
 // schX/schY use tscircuit schematic units (1 unit ~= 9.24 mm).
@@ -52,8 +52,8 @@ export const EpaperSheet = () => (
 			{/* BOOST POWER STAGE */}
 			<inductor {...ind47u} layer="bottom" name="L2" inductance="47uH" connections={{ pin1: "net.P3V3", pin2: "net.D9_SW" }} />
 			<mosfet {...mosfetAo3400} layer="bottom" name="Q1" channelType="n" mosfetMode="enhancement" pinLabels={{ pin1: "gate", pin2: "source", pin3: "drain" }} connections={{ gate: "net.GDR", source: "net.RESE", drain: "net.D9_SW" }} />
-			<resistor {...res2r2} layer="bottom" name="R23" resistance="2.2R" connections={{ pin1: "net.RESE", pin2: "net.GND" }} />
-			<resistor {...res1m} layer="bottom" name="R24" resistance="1M" connections={{ pin1: "net.GDR", pin2: "net.GND" }} />
+			<resistor {...res2r2_1pct} layer="bottom" name="R23" connections={{ pin1: "net.RESE", pin2: "net.GND" }} />
+			<resistor {...res1m_1pct} layer="bottom" name="R24" connections={{ pin1: "net.GDR", pin2: "net.GND" }} />
 			<diode {...diodeMbr0530} layer="bottom" name="D9" variant="schottky" pinLabels={{ pin1: "anode", pin2: "cathode" }} connections={{ cathode: "net.VGH", anode: "net.D9_SW" }} />
 			<diode {...diodeMbr0530} layer="bottom" name="D10" variant="schottky" pinLabels={{ pin1: "anode", pin2: "cathode" }} connections={{ cathode: "net.GND", anode: "net.D10_A" }} />
 			<diode {...diodeMbr0530} layer="bottom" name="D11" variant="schottky" pinLabels={{ pin1: "anode", pin2: "cathode" }} connections={{ cathode: "net.D10_A", anode: "net.VGL" }} />
@@ -145,7 +145,7 @@ export const EpaperSheet = () => (
 					VGL: "net.VGL",
 					VCOM: "net.VCOM",
 				}} noConnect={["NC1", "NC4", "TSCL", "TSDA", "VPP"]} />
-			<resistor {...res1m} layer="bottom" name="R25" pcbX={18} pcbY={-8} resistance="1M" connections={{ pin1: "net.P3V3", pin2: "net.EPD_RST" }} />
+			<resistor {...res1m_1pct} layer="bottom" name="R25" pcbX={18} pcbY={-8} connections={{ pin1: "net.P3V3", pin2: "net.EPD_RST" }} />
 			<capacitor {...cap1u50v} layer="bottom" name="C29" pcbX={-13} pcbY={-8} connections={{ pin1: "net.VDD_CORE", pin2: "net.GND" }} />
 			<capacitor {...cap4u7_50v} layer="bottom" name="C32" pcbX={-4.5} pcbY={-8} connections={{ pin1: "net.VSH1", pin2: "net.GND" }} />
 			<capacitor {...cap4u7_50v} layer="bottom" name="C33" pcbX={4.5} pcbY={-8} connections={{ pin1: "net.VDHR", pin2: "net.GND" }} />

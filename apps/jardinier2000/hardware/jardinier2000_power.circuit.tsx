@@ -10,15 +10,15 @@ import { fuse4a } from "./parts/fuse_4a";
 import { husb238 } from "./parts/husb238";
 import { ind1u } from "./parts/ind_1u";
 import { lm66100 } from "./parts/lm66100";
-import { res100k } from "./parts/res_100k";
-import { res150k } from "./parts/res_150k";
-import { res1m } from "./parts/res_1m";
-import { res22 } from "./parts/res_22";
-import { res22k6 } from "./parts/res_22k6";
-import { res33k } from "./parts/res_33k";
-import { res40k2 } from "./parts/res_40k2";
-import { res510k } from "./parts/res_510k";
-import { res91k } from "./parts/res_91k";
+import { res100k_1pct } from "./parts/res_100k_1pct";
+import { res150k_1pct } from "./parts/res_150k_1pct";
+import { res1m_1pct } from "./parts/res_1m_1pct";
+import { res22_1pct } from "./parts/res_22_1pct";
+import { res22k6_1pct } from "./parts/res_22k6_1pct";
+import { res33k_1pct } from "./parts/res_33k_1pct";
+import { res40k2_1pct } from "./parts/res_40k2_1pct";
+import { res510k_1pct } from "./parts/res_510k_1pct";
+import { res91k_1pct } from "./parts/res_91k_1pct";
 import { tps2116 } from "./parts/tps2116";
 import { tps631000 } from "./parts/tps631000";
 import { usbC } from "./parts/usb_c";
@@ -110,10 +110,10 @@ export const PowerSheet = () => (
 					SCL: "net.I2C_SCL",
 					GND: "net.GND",
 				}} noConnect={["D_POS", "D_NEG", "GATE"]} />
-			<resistor {...res22k6} layer="bottom" name="R44" pcbX={-13} pcbY={6.8} pcbPositionMode="relative_to_board_anchor" schRotation={-90} resistance="22.6k" connections={{ pin1: "net.PD_ISET", pin2: "net.GND" }} />
+			<resistor {...res22k6_1pct} layer="bottom" name="R44" pcbX={-13} pcbY={6.8} pcbPositionMode="relative_to_board_anchor" schRotation={-90} connections={{ pin1: "net.PD_ISET", pin2: "net.GND" }} />
 			<capacitor {...cap1u50v} layer="bottom" name="C59" pcbX={-9} pcbY={2.5} pcbPositionMode="relative_to_board_anchor" connections={{ pin1: "net.VBUS_C", pin2: "net.GND" }} />
-			<resistor {...res22} layer="bottom" name="R5" pcbX={1.7} pcbY={-2} pcbPositionMode="relative_to_board_anchor" resistance="22R" connections={{ pin1: "net.USB_DP_ESD", pin2: "net.USB_DP" }} />
-			<resistor {...res22} layer="bottom" name="R6" pcbX={5.9} pcbY={-2} pcbPositionMode="relative_to_board_anchor" resistance="22R" connections={{ pin1: "net.USB_DN_ESD", pin2: "net.USB_DN" }} />
+			<resistor {...res22_1pct} layer="bottom" name="R5" pcbX={1.7} pcbY={-2} pcbPositionMode="relative_to_board_anchor" connections={{ pin1: "net.USB_DP_ESD", pin2: "net.USB_DP" }} />
+			<resistor {...res22_1pct} layer="bottom" name="R6" pcbX={5.9} pcbY={-2} pcbPositionMode="relative_to_board_anchor" connections={{ pin1: "net.USB_DN_ESD", pin2: "net.USB_DN" }} />
 			<capacitor {...cap22u25v} layer="bottom" name="C1" pcbX={-6} pcbY={-2} pcbPositionMode="relative_to_board_anchor" connections={{ pin1: "net.VBUS", pin2: "net.GND" }} />
 			<capacitor {...cap100n50v} layer="bottom" name="C2" pcbX={-10.2} pcbY={-2} pcbPositionMode="relative_to_board_anchor" connections={{ pin1: "net.VBUS", pin2: "net.GND" }} />
 		</subcircuit>
@@ -159,8 +159,8 @@ export const PowerSheet = () => (
 					FB: "net.FB",
 				}} />
 			<inductor {...ind1u} layer="bottom" name="L1" inductance="1uH" connections={{ pin1: "net.LX2", pin2: "net.LX1" }} />
-			<resistor {...res510k} layer="bottom" name="R1" resistance="510k" connections={{ pin1: "net.P3V3", pin2: "net.FB" }} />
-			<resistor {...res91k} layer="bottom" name="R2" resistance="91k" connections={{ pin1: "net.FB", pin2: "net.GND" }} />
+			<resistor {...res510k_1pct} layer="bottom" name="R1" connections={{ pin1: "net.P3V3", pin2: "net.FB" }} />
+			<resistor {...res91k_1pct} layer="bottom" name="R2" connections={{ pin1: "net.FB", pin2: "net.GND" }} />
 			<capacitor {...cap22u25v} layer="bottom" name="C3" connections={{ pin1: "net.P3V3", pin2: "net.GND" }} />
 			<capacitor {...cap22u25v} layer="bottom" name="C4" connections={{ pin1: "net.P3V3", pin2: "net.GND" }} />
 			<capacitor {...cap100n50v} layer="bottom" name="C5" connections={{ pin1: "net.P3V3", pin2: "net.GND" }} />
@@ -204,8 +204,8 @@ export const PowerSheet = () => (
 					ISET: "net.CH217_ISET",
 					VIN: "net.VBUS",
 				}} />
-			<resistor {...res40k2} layer="bottom" name="R36" resistance="40.2k" schRotation={-90} connections={{ pin1: "net.CH217_ISET", pin2: "net.GND" }} />
-			<resistor {...res100k} layer="bottom" name="R37" resistance="100k" schRotation={90} connections={{ pin1: "net.PORT_PWR_FLT", pin2: "net.P3V3" }} />
+			<resistor {...res40k2_1pct} layer="bottom" name="R36" schRotation={-90} connections={{ pin1: "net.CH217_ISET", pin2: "net.GND" }} />
+			<resistor {...res100k_1pct} layer="bottom" name="R37" schRotation={90} connections={{ pin1: "net.PORT_PWR_FLT", pin2: "net.P3V3" }} />
 			<capacitor {...cap10u25v} layer="bottom" name="C44" schRotation={-90} connections={{ pin1: "net.VBUS", pin2: "net.GND" }} />
 			<capacitor {...cap10u25v} layer="bottom" name="C45" schRotation={-90} connections={{ pin1: "net.USB_PORT", pin2: "net.GND" }} />
 			<capacitor {...cap100n50v} layer="bottom" name="C46" schRotation={-90} connections={{ pin1: "net.PORT_PWR_FLT", pin2: "net.GND" }} />
@@ -269,12 +269,12 @@ export const PowerSheet = () => (
 			<capacitor {...cap1u50v} layer="bottom" name="C56" connections={{ pin1: "net.VBUS", pin2: "net.GND" }} />
 			<capacitor {...cap1u50v} layer="bottom" name="C57" connections={{ pin1: "net.PORT_5V", pin2: "net.GND" }} />
 			<capacitor {...cap22u25v} layer="bottom" name="C61" connections={{ pin1: "net.PORT_5V", pin2: "net.GND" }} />
-			<resistor {...res100k} layer="bottom" name="R47" resistance="100k" connections={{ pin1: "net.VBUS", pin2: "net.PR1_MUX" }} />
-			<resistor {...res33k} layer="bottom" name="R48" resistance="33k" connections={{ pin1: "net.PR1_MUX", pin2: "net.GND" }} />
-			<resistor {...res1m} layer="bottom" name="R49" resistance="1M" connections={{ pin1: "net.PR1_MUX", pin2: "net.PWR_MUX_ST" }} />
+			<resistor {...res100k_1pct} layer="bottom" name="R47" connections={{ pin1: "net.VBUS", pin2: "net.PR1_MUX" }} />
+			<resistor {...res33k_1pct} layer="bottom" name="R48" connections={{ pin1: "net.PR1_MUX", pin2: "net.GND" }} />
+			<resistor {...res1m_1pct} layer="bottom" name="R49" connections={{ pin1: "net.PR1_MUX", pin2: "net.PWR_MUX_ST" }} />
 			<capacitor {...cap100n50v} layer="bottom" name="C60" connections={{ pin1: "net.PR1_MUX", pin2: "net.GND" }} />
-			<resistor {...res100k} layer="bottom" name="R45" resistance="100k" connections={{ pin1: "net.VBUS", pin2: "net.VBUS_PRESENT" }} />
-			<resistor {...res150k} layer="bottom" name="R46" resistance="150k" connections={{ pin1: "net.VBUS_PRESENT", pin2: "net.GND" }} />
+			<resistor {...res100k_1pct} layer="bottom" name="R45" connections={{ pin1: "net.VBUS", pin2: "net.VBUS_PRESENT" }} />
+			<resistor {...res150k_1pct} layer="bottom" name="R46" connections={{ pin1: "net.VBUS_PRESENT", pin2: "net.GND" }} />
 			<capacitor {...cap10u25v} layer="bottom" name="C50" connections={{ pin1: "net.VSYS", pin2: "net.GND" }} />
 			<capacitor {...cap22u25v} layer="bottom" name="C51" connections={{ pin1: "net.VSYS", pin2: "net.GND" }} />
 			<capacitor {...cap100n50v} layer="bottom" name="C52" connections={{ pin1: "net.VBUS_PRESENT", pin2: "net.GND" }} />

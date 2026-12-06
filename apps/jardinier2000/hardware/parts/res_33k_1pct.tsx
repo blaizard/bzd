@@ -12,10 +12,12 @@ const footprint = (
       </footprint>
 )
 
-export const res33k = {
+export const res33k_1pct = {
   supplierPartNumbers: {
     jlcpcb: ["C17633"],
   },
   manufacturerPartNumber: "0805W8F3302T5E",
+  resistance: "33k",
+  tolerance: "1%",
   footprint,
 } as const;
