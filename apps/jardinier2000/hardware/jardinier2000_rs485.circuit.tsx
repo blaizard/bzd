@@ -1,12 +1,10 @@
 // Single reusable port definition; the top-level circuit instantiates it four times.
-import { diodeBat54 } from "./parts/diode_bat54";
 import { cap100n50v } from "./parts/cap_100n_50v";
 import { cap100u16v } from "./parts/cap_100u_16v";
 import { cap1u50v } from "./parts/cap_1u_50v";
 import { ptc2a } from "./parts/ptc_2a";
 import { res10k_1pct } from "./parts/res_10k_1pct";
 import { res120_1pct } from "./parts/res_120_1pct";
-import { res2k2_1pct } from "./parts/res_2k2_1pct";
 import { tvsSm712 } from "./parts/tvs_sm712";
 import { tvsSmf6 } from "./parts/tvs_smf6";
 import { thvd1420 } from "./parts/thvd1420";
@@ -46,8 +44,8 @@ export const Rs485Port = ({ index, name, schX, schY, pcbX, pcbY }: Rs485PortProp
 			`RS485_A${index}`,
 			`RS485_B${index}`,
 			`RS485_DE${index}`,
-			"RS485_RX_EN",
-			`RS485_RO${index}`,
+			`RS485_RE${index}`,
+			"RS485_RX",
 			"RS485_TX",
 		]}
 	>
@@ -60,7 +58,7 @@ export const Rs485Port = ({ index, name, schX, schY, pcbX, pcbY }: Rs485PortProp
 			titleColor="#006464"
 			strokeStyle="dashed"
 		/>
-		<Description text="RS-485 slave link + 5 V; one shared receive line, master selects talker." box={portBox} />
+		<Description text="RS-485 slave link + 5 V; one shared receive line, firmware enables one receiver at a time." box={portBox} />
 		{/* Resettable fuse on the bidirectional port 5V line. */}
 		<fuse {...ptc2a} layer="bottom" name={`F${1 + index}`} pcbX={0} pcbY={4} schX={0.25} schY={-2.52} currentRating="2A" voltageRating="16V" connections={{ pin1: "net.PORT_5V", pin2: `net.PORT_5V_P${index}` }} />
 		<chip {...thvd1420} layer="bottom" name={`U${3 + index}`} pcbX={-5.5} pcbY={0} schX={-0.26} schY={0} pinLabels={{
@@ -73,8 +71,8 @@ export const Rs485Port = ({ index, name, schX, schY, pcbX, pcbY }: Rs485PortProp
 				pin7: "B",
 				pin8: "VCC",
 			}} connections={{
-				RO: `net.RS485_RO${index}`,
-				RE: "net.RS485_RX_EN",
+				RO: "net.RS485_RX",
+				RE: `net.RS485_RE${index}`,
 				DE: `net.RS485_DE${index}`,
 				DI: "net.RS485_TX",
 				GND: "net.GND",
@@ -135,7 +133,7 @@ export const RxCombiner = ({ schX, schY }: RxCombinerProps) => (
 		pcbX={12}
 		pcbY={-10}
 		pcbPositionMode="relative_to_board_anchor"
-		exposedNets={["P3V3", "RS485_RO1", "RS485_RO2", "RS485_RO3", "RS485_RO4", "RS485_RX", "RS485_RX_EN"]}
+		exposedNets={["P3V3", "RS485_RE1", "RS485_RE2", "RS485_RE3", "RS485_RE4", "RS485_RX"]}
 	>
 		<schematicbox
 			{...rxBox}
@@ -146,13 +144,12 @@ export const RxCombiner = ({ schX, schY }: RxCombinerProps) => (
 			titleColor="#006464"
 			strokeStyle="dashed"
 		/>
-		<Description text="Four receivers onto one MCU RX via a wired-AND; one talker at a time." box={rxBox} />
-		<diode {...diodeBat54} layer="bottom" name="D5" variant="schottky" pinLabels={{ pin1: "cathode", pin2: "anode" }} connections={{ anode: "net.RS485_RX", cathode: "net.RS485_RO1" }} />
-		<diode {...diodeBat54} layer="bottom" name="D6" variant="schottky" pinLabels={{ pin1: "cathode", pin2: "anode" }} connections={{ anode: "net.RS485_RX", cathode: "net.RS485_RO2" }} />
-		<diode {...diodeBat54} layer="bottom" name="D7" variant="schottky" pinLabels={{ pin1: "cathode", pin2: "anode" }} connections={{ anode: "net.RS485_RX", cathode: "net.RS485_RO3" }} />
-		<diode {...diodeBat54} layer="bottom" name="D8" variant="schottky" pinLabels={{ pin1: "cathode", pin2: "anode" }} connections={{ anode: "net.RS485_RX", cathode: "net.RS485_RO4" }} />
-		<resistor {...res2k2_1pct} layer="bottom" name="R22" connections={{ pin1: "net.P3V3", pin2: "net.RS485_RX" }} />
-		<resistor {...res10k_1pct} layer="bottom" name="R30" connections={{ pin1: "net.P3V3", pin2: "net.RS485_RX_EN" }} />
+		<Description text="Four receivers share one MCU RX; firmware enables one RE at a time." box={rxBox} />
+		<resistor {...res10k_1pct} layer="bottom" name="R30" connections={{ pin1: "net.P3V3", pin2: "net.RS485_RE1" }} />
+		<resistor {...res10k_1pct} layer="bottom" name="R54" connections={{ pin1: "net.P3V3", pin2: "net.RS485_RE2" }} />
+		<resistor {...res10k_1pct} layer="bottom" name="R55" connections={{ pin1: "net.P3V3", pin2: "net.RS485_RE3" }} />
+		<resistor {...res10k_1pct} layer="bottom" name="R56" connections={{ pin1: "net.P3V3", pin2: "net.RS485_RE4" }} />
+		<resistor {...res10k_1pct} layer="bottom" name="R22" connections={{ pin1: "net.P3V3", pin2: "net.RS485_RX" }} />
 	</subcircuit>
 );
 

@@ -49,8 +49,11 @@ export const McuSheet = () => (
 				"RS485_DE2",
 				"RS485_DE3",
 				"RS485_DE4",
+				"RS485_RE1",
+				"RS485_RE2",
+				"RS485_RE3",
+				"RS485_RE4",
 				"RS485_RX",
-				"RS485_RX_EN",
 				"RS485_TX",
 				"SD_CLK",
 				"SD_CMD",
@@ -124,7 +127,10 @@ export const McuSheet = () => (
 					IO15: "net.XTAL_32K_P",
 					IO16: "net.XTAL_32K_N",
 					IO17: "net.PORT_PWR_FLT",
-					IO18: "net.RS485_RX_EN",
+					IO18: "net.RS485_RE1",
+					IO13: "net.RS485_RE2",
+					IO39: "net.RS485_RE3",
+					IO40: "net.RS485_RE4",
 					IO8: "net.EPD_RST",
 					USB_DM: "net.USB_DN",
 					USB_DP: "net.USB_DP",
@@ -145,7 +151,7 @@ export const McuSheet = () => (
 					IO38: "net.VBUS_PRESENT",
 					GND_40: "net.GND",
 					GND_41: "net.GND",
-				}} noConnect={["IO13", "IO35", "IO36", "IO37", "IO39", "IO40", "IO41", "IO42", "RXD0", "TXD0"]} />
+				}} noConnect={["IO35", "IO36", "IO37", "IO41", "IO42", "RXD0", "TXD0"]} />
 			<capacitor {...cap10u25v} layer="bottom" name="C6" connections={{ pin1: "net.P3V3", pin2: "net.GND" }} />
 			<capacitor {...cap100n50v} layer="bottom" name="C7" connections={{ pin1: "net.P3V3", pin2: "net.GND" }} />
 			<capacitor {...cap1u50v} layer="bottom" name="C8" connections={{ pin1: "net.EN", pin2: "net.GND" }} />
@@ -154,8 +160,6 @@ export const McuSheet = () => (
 			<capacitor {...cap18p50v} layer="bottom" name="C43" connections={{ pin1: "net.XTAL_32K_N", pin2: "net.GND" }} />
 			<resistor {...res10k_1pct} layer="bottom" name="R7" connections={{ pin1: "net.P3V3", pin2: "net.EN" }} />
 			<resistor {...res10k_1pct} layer="bottom" name="R8" connections={{ pin1: "net.P3V3", pin2: "net.BOOT" }} />
-			<resistor {...res10k_1pct} layer="bottom" name="R9" connections={{ pin1: "net.RS485_DE3", pin2: "net.GND" }} />
-			<resistor {...res10k_1pct} layer="bottom" name="R10" connections={{ pin1: "net.RS485_DE4", pin2: "net.GND" }} />
 			<resistor {...res10k_1pct} layer="bottom" name="R11" connections={{ pin1: "net.IO3", pin2: "net.GND" }} />
 			<pushbutton {...switchTs1088} layer="bottom" name="SW1" connections={{ pin1: "net.EN", pin2: "net.GND" }} />
 			<pushbutton {...switchTs1088} layer="bottom" name="SW2" connections={{ pin1: "net.BOOT", pin2: "net.GND" }} />

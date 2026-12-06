@@ -53,6 +53,7 @@ The power budget should be split as follow (assuming 25C operating temperature):
   - 5V power supply.
 - The esp32s3 is the master.
 - Everything connected to the ports are slaves.
+- Any device sourcing 5V on a port must include its own reverse-current blocking.
 - It should accept short or long cables at each ports.
 - Ports should handle hot plugging.
 - Ports will be rarely hot plugged, only few times during setup.

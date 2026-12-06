@@ -7,14 +7,15 @@ import { cap10u25v } from "./parts/cap_10u_25v";
 import { cap1n50v } from "./parts/cap_1n_50v";
 import { cap1u50v } from "./parts/cap_1u_50v";
 import { cap22u25v } from "./parts/cap_22u_25v";
+import { cap4u7_50v } from "./parts/cap_4u7_50v";
 import { fuse4a } from "./parts/fuse_4a";
 import { ind1u_20pct_5a } from "./parts/ind_1u_20pct_5a";
 import { res100k_1pct } from "./parts/res_100k_1pct";
+import { res10k_1pct } from "./parts/res_10k_1pct";
 import { res150k_1pct } from "./parts/res_150k_1pct";
 import { res1k65_1pct } from "./parts/res_1k65_1pct";
 import { res1m_1pct } from "./parts/res_1m_1pct";
 import { res22_1pct } from "./parts/res_22_1pct";
-import { res24k_1pct } from "./parts/res_24k_1pct";
 import { res33k_1pct } from "./parts/res_33k_1pct";
 import { res487k_1pct } from "./parts/res_487k_1pct";
 import { res47k_1pct } from "./parts/res_47k_1pct";
@@ -101,9 +102,9 @@ export const PowerSheet = () => (
 				}} />
 			<resistor {...res5k1_1pct} layer="bottom" name="R3" pcbX={-13} pcbY={10} pcbPositionMode="relative_to_board_anchor" connections={{ pin1: "net.CC1", pin2: "net.GND" }} />
 			<resistor {...res5k1_1pct} layer="bottom" name="R4" pcbX={-13} pcbY={6.8} pcbPositionMode="relative_to_board_anchor" connections={{ pin1: "net.CC2", pin2: "net.GND" }} />
+			<capacitor {...cap100n50v} layer="bottom" name="C59" pcbX={-3} pcbY={-3} pcbPositionMode="relative_to_board_anchor" connections={{ pin1: "net.VBUS_C", pin2: "net.GND" }} />
 			<resistor {...res22_1pct} layer="bottom" name="R5" pcbX={1.7} pcbY={-2} pcbPositionMode="relative_to_board_anchor" connections={{ pin1: "net.USB_DP_ESD", pin2: "net.USB_DP" }} />
 			<resistor {...res22_1pct} layer="bottom" name="R6" pcbX={5.9} pcbY={-2} pcbPositionMode="relative_to_board_anchor" connections={{ pin1: "net.USB_DN_ESD", pin2: "net.USB_DN" }} />
-			<capacitor {...cap22u25v} layer="bottom" name="C1" pcbX={-6} pcbY={-2} pcbPositionMode="relative_to_board_anchor" connections={{ pin1: "net.VBUS", pin2: "net.GND" }} />
 			<capacitor {...cap100n50v} layer="bottom" name="C2" pcbX={-10.2} pcbY={-2} pcbPositionMode="relative_to_board_anchor" connections={{ pin1: "net.VBUS", pin2: "net.GND" }} />
 		</subcircuit>
 		<subcircuit
@@ -192,14 +193,14 @@ export const PowerSheet = () => (
 				}} noConnect={["AUXOFF"]} />
 			<resistor {...res1k65_1pct} layer="bottom" name="R50" schRotation={-90} connections={{ pin1: "net.TPS_ILM", pin2: "net.GND" }} />
 			<resistor {...res150k_1pct} layer="bottom" name="R51" schRotation={-90} connections={{ pin1: "net.VBUS", pin2: "net.TPS_UV" }} />
-			<resistor {...res24k_1pct} layer="bottom" name="R52" schRotation={-90} connections={{ pin1: "net.TPS_UV", pin2: "net.TPS_OV" }} />
+			<resistor {...res10k_1pct} layer="bottom" name="R52" schRotation={-90} connections={{ pin1: "net.TPS_UV", pin2: "net.TPS_OV" }} />
 			<resistor {...res47k_1pct} layer="bottom" name="R53" schRotation={-90} connections={{ pin1: "net.TPS_OV", pin2: "net.GND" }} />
 			<resistor {...res100k_1pct} layer="bottom" name="R37" schRotation={90} connections={{ pin1: "net.PORT_PWR_FLT", pin2: "net.P3V3" }} />
-			<capacitor {...cap10u25v} layer="bottom" name="C44" schRotation={-90} connections={{ pin1: "net.VBUS", pin2: "net.GND" }} />
+			<capacitor {...cap4u7_50v} layer="bottom" name="C44" schRotation={-90} connections={{ pin1: "net.VBUS", pin2: "net.GND" }} />
 			<capacitor {...cap10n50v} layer="bottom" name="C45" schRotation={-90} connections={{ pin1: "net.TPS_DVDT", pin2: "net.GND" }} />
 			<capacitor {...cap100n50v} layer="bottom" name="C46" schRotation={-90} connections={{ pin1: "net.PORT_PWR_FLT", pin2: "net.GND" }} />
 			<capacitor {...cap10u25v} layer="bottom" name="C49" schRotation={-90} connections={{ pin1: "net.PORT_5V", pin2: "net.GND" }} />
-			<capacitor {...cap10n50v} layer="bottom" name="C62" schRotation={-90} connections={{ pin1: "net.TPS_ITIMER", pin2: "net.GND" }} />
+			<capacitor {...cap1n50v} layer="bottom" name="C62" schRotation={-90} connections={{ pin1: "net.TPS_ITIMER", pin2: "net.GND" }} />
 		</subcircuit>
 		<subcircuit
 			name="busPower"
