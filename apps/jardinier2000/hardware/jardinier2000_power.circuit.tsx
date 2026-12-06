@@ -17,7 +17,7 @@ import { res22_1pct } from "./parts/res_22_1pct";
 import { res22k6_1pct } from "./parts/res_22k6_1pct";
 import { res33k_1pct } from "./parts/res_33k_1pct";
 import { res40k2_1pct } from "./parts/res_40k2_1pct";
-import { res510k_1pct } from "./parts/res_510k_1pct";
+import { res487k_1pct } from "./parts/res_487k_1pct";
 import { res91k_1pct } from "./parts/res_91k_1pct";
 import { tps2116 } from "./parts/tps2116";
 import { tps631000 } from "./parts/tps631000";
@@ -67,10 +67,7 @@ export const PowerSheet = () => (
 				allowOffBoard
 				pcbPositionMode="relative_to_board_anchor"
 				connections={{
-					EH1: "net.GND",
-					EH2: "net.GND",
-					EH3: "net.GND",
-					EH4: "net.GND",
+					EH: "net.GND",
 					GND1: "net.GND",
 					GND2: "net.GND",
 					VBUS1: "net.VBUS_C",
@@ -159,7 +156,7 @@ export const PowerSheet = () => (
 					FB: "net.FB",
 				}} />
 			<inductor {...ind1u_20pct_5a} layer="bottom" name="L1" connections={{ pin1: "net.LX2", pin2: "net.LX1" }} />
-			<resistor {...res510k_1pct} layer="bottom" name="R1" connections={{ pin1: "net.P3V3", pin2: "net.FB" }} />
+			<resistor {...res487k_1pct} layer="bottom" name="R1" connections={{ pin1: "net.P3V3", pin2: "net.FB" }} />
 			<resistor {...res91k_1pct} layer="bottom" name="R2" connections={{ pin1: "net.FB", pin2: "net.GND" }} />
 			<capacitor {...cap22u25v} layer="bottom" name="C3" connections={{ pin1: "net.P3V3", pin2: "net.GND" }} />
 			<capacitor {...cap22u25v} layer="bottom" name="C4" connections={{ pin1: "net.P3V3", pin2: "net.GND" }} />

@@ -6,6 +6,7 @@ import { cap1u50v } from "./parts/cap_1u_50v";
 import { ptc2a } from "./parts/ptc_2a";
 import { res10k_1pct } from "./parts/res_10k_1pct";
 import { res120_1pct } from "./parts/res_120_1pct";
+import { res2k2_1pct } from "./parts/res_2k2_1pct";
 import { tvsSm712 } from "./parts/tvs_sm712";
 import { tvsSmf6 } from "./parts/tvs_smf6";
 import { thvd1420 } from "./parts/thvd1420";
@@ -150,7 +151,7 @@ export const RxCombiner = ({ schX, schY }: RxCombinerProps) => (
 		<diode {...diodeBat54} layer="bottom" name="D6" variant="schottky" pinLabels={{ pin1: "cathode", pin2: "anode" }} connections={{ anode: "net.RS485_RX", cathode: "net.RS485_RO2" }} />
 		<diode {...diodeBat54} layer="bottom" name="D7" variant="schottky" pinLabels={{ pin1: "cathode", pin2: "anode" }} connections={{ anode: "net.RS485_RX", cathode: "net.RS485_RO3" }} />
 		<diode {...diodeBat54} layer="bottom" name="D8" variant="schottky" pinLabels={{ pin1: "cathode", pin2: "anode" }} connections={{ anode: "net.RS485_RX", cathode: "net.RS485_RO4" }} />
-		<resistor {...res10k_1pct} layer="bottom" name="R22" connections={{ pin1: "net.P3V3", pin2: "net.RS485_RX" }} />
+		<resistor {...res2k2_1pct} layer="bottom" name="R22" connections={{ pin1: "net.P3V3", pin2: "net.RS485_RX" }} />
 		<resistor {...res10k_1pct} layer="bottom" name="R30" connections={{ pin1: "net.P3V3", pin2: "net.RS485_RX_EN" }} />
 	</subcircuit>
 );

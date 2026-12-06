@@ -1,77 +1,83 @@
 import type { ChipProps } from "@tscircuit/props"
 
 const pinLabels = {
-  pin1: ["EH2"],
-  pin2: ["EH1"],
-  pin3: ["EH4"],
-  pin4: ["EH3"],
-  pin5: ["SBU2","B8"],
-  pin6: ["CC1","A5"],
-  pin7: ["DN2","B7"],
-  pin8: ["DP1","A6"],
-  pin9: ["DN1","A7"],
-  pin10: ["DP2","B6"],
-  pin11: ["SBU1","A8"],
-  pin12: ["CC2","B5"],
-  pin13: ["GND1","A1B12"],
-  pin14: ["GND2","B1A12"],
-  pin15: ["VBUS1","B4A9"],
-  pin16: ["VBUS2","A4B9"]
+  pin13: ["EH"],
+  pin14: ["GND1","B12A1"],
+  pin15: ["VBUS1","A4B9"],
+  pin16: ["GND2","B1A12"],
+  pin17: ["VBUS2","A9B4"],
+  pin18: ["CC2","B5"],
+  pin19: ["SBU1","A8"],
+  pin20: ["DP2","B6"],
+  pin21: ["DN1","A7"],
+  pin22: ["DP1","A6"],
+  pin23: ["DN2","B7"],
+  pin24: ["CC1","A5"],
+  pin25: ["SBU2","B8"]
 } as const
 
 const pinAttributes = {
-  pin1: {isPassive: true, requiresGround: true},
-  pin2: {isPassive: true, requiresGround: true},
-  pin3: {isPassive: true, requiresGround: true},
-  pin4: {isPassive: true, requiresGround: true},
-  pin5: {isPassive: true},
-  pin6: {isPassive: true},
-  pin7: {isPassive: true},
-  pin8: {isPassive: true},
-  pin9: {isPassive: true},
-  pin10: {isPassive: true},
-  pin11: {isPassive: true},
-  pin12: {isPassive: true},
-  pin13: {requiresGround: true},
+  pin13: {isPassive: true, requiresGround: true},
   pin14: {requiresGround: true},
   pin15: {requiresPower: true, requiresVoltage: "5V"},
-  pin16: {requiresPower: true, requiresVoltage: "5V"}
+  pin16: {requiresGround: true},
+  pin17: {requiresPower: true, requiresVoltage: "5V"},
+  pin18: {isPassive: true},
+  pin19: {isPassive: true},
+  pin20: {isPassive: true},
+  pin21: {isPassive: true},
+  pin22: {isPassive: true},
+  pin23: {isPassive: true},
+  pin24: {isPassive: true},
+  pin25: {isPassive: true}
 } satisfies NonNullable<ChipProps["pinAttributes"]>
 
 const footprint = (
 <footprint>
-        <hole pcbX="-2.899918mm" pcbY="0.9055672mm" diameter="0.5999988mm" />
-<hole pcbX="2.899918mm" pcbY="0.9055672mm" diameter="0.5999988mm" />
-<platedhole  portHints={["pin2"]} pcbX="4.325112mm" pcbY="-2.7741308mm" holeWidth="0.7999984mm" holeHeight="1.1999976mm" outerWidth="1.1999976mm" outerHeight="1.7999964mm" shape="pill" />
-<platedhole  portHints={["pin1"]} pcbX="4.325112mm" pcbY="1.4056932mm" holeWidth="0.7999984mm" holeHeight="1.499997mm" outerWidth="1.1999976mm" outerHeight="1.999996mm" shape="pill" />
-<platedhole  portHints={["pin4"]} pcbX="-4.325112mm" pcbY="1.4056932mm" holeWidth="0.7999984mm" holeHeight="1.499997mm" outerWidth="1.1999976mm" outerHeight="1.999996mm" shape="pill" />
-<platedhole  portHints={["pin3"]} pcbX="-4.325112mm" pcbY="-2.7741308mm" holeWidth="0.7999984mm" holeHeight="1.1999976mm" outerWidth="1.1999976mm" outerHeight="1.7999964mm" shape="pill" />
-<smtpad portHints={["pin5"]} pcbX="-1.75006mm" pcbY="2.1740432mm" width="0.2999994mm" height="1.2999974mm" shape="rect" />
-<smtpad portHints={["pin6"]} pcbX="-1.249934mm" pcbY="2.1740432mm" width="0.2999994mm" height="1.2999974mm" shape="rect" />
-<smtpad portHints={["pin7"]} pcbX="-0.750062mm" pcbY="2.1740432mm" width="0.2999994mm" height="1.2999974mm" shape="rect" />
-<smtpad portHints={["pin8"]} pcbX="-0.249936mm" pcbY="2.1740432mm" width="0.2999994mm" height="1.2999974mm" shape="rect" />
-<smtpad portHints={["pin9"]} pcbX="0.249936mm" pcbY="2.1740432mm" width="0.2999994mm" height="1.2999974mm" shape="rect" />
-<smtpad portHints={["pin10"]} pcbX="0.750062mm" pcbY="2.1740432mm" width="0.2999994mm" height="1.2999974mm" shape="rect" />
-<smtpad portHints={["pin11"]} pcbX="1.24968mm" pcbY="2.1740432mm" width="0.2999994mm" height="1.2999974mm" shape="rect" />
-<smtpad portHints={["pin12"]} pcbX="1.75006mm" pcbY="2.1740432mm" width="0.2999994mm" height="1.2999974mm" shape="rect" />
-<smtpad portHints={["pin13"]} points={[{x: "-2.8999688mm", y: "1.524108mm"}, {x: "-2.8999688mm", y: "2.8241308mm"}, {x: "-2.8999688mm", y: "2.8241308mm"}, {x: "-3.1999682mm", y: "2.8241308mm"}, {x: "-3.1999682mm", y: "2.8241308mm"}, {x: "-3.1999682mm", y: "2.8239784mm"}, {x: "-3.1999682mm", y: "2.8239784mm"}, {x: "-3.4999422mm", y: "2.8239784mm"}, {x: "-3.4999422mm", y: "2.8239784mm"}, {x: "-3.4999422mm", y: "1.5239556mm"}, {x: "-3.4999422mm", y: "1.5239556mm"}, {x: "-3.1999428mm", y: "1.5239556mm"}, {x: "-3.1999428mm", y: "1.5239556mm"}, {x: "-3.1999428mm", y: "1.524108mm"}, {x: "-3.1999428mm", y: "1.524108mm"}, {x: "-2.8999688mm", y: "1.524108mm"}]} shape="polygon" />
-<smtpad portHints={["pin14"]} points={[{x: "2.8999942mm", y: "2.8241308mm"}, {x: "2.8999942mm", y: "1.5241588mm"}, {x: "2.8999942mm", y: "1.5241588mm"}, {x: "3.1999936mm", y: "1.5241588mm"}, {x: "3.1999936mm", y: "1.5241588mm"}, {x: "3.200019mm", y: "1.5241588mm"}, {x: "3.200019mm", y: "1.5241588mm"}, {x: "3.5000184mm", y: "1.5241588mm"}, {x: "3.5000184mm", y: "1.5241588mm"}, {x: "3.5000184mm", y: "2.8241308mm"}, {x: "3.5000184mm", y: "2.8241308mm"}, {x: "3.200019mm", y: "2.8241308mm"}, {x: "3.200019mm", y: "2.8241308mm"}, {x: "3.1999936mm", y: "2.8241308mm"}, {x: "3.1999936mm", y: "2.8241308mm"}, {x: "2.8999942mm", y: "2.8241308mm"}]} shape="polygon" />
-<smtpad portHints={["pin15"]} points={[{x: "2.7001724mm", y: "1.5241588mm"}, {x: "2.7001724mm", y: "2.8241308mm"}, {x: "2.7001724mm", y: "2.8241308mm"}, {x: "2.400173mm", y: "2.8241308mm"}, {x: "2.400173mm", y: "2.8241308mm"}, {x: "2.4001476mm", y: "2.8241308mm"}, {x: "2.4001476mm", y: "2.8241308mm"}, {x: "2.1001482mm", y: "2.8241308mm"}, {x: "2.1001482mm", y: "2.8241308mm"}, {x: "2.1001482mm", y: "1.5241588mm"}, {x: "2.1001482mm", y: "1.5241588mm"}, {x: "2.4001476mm", y: "1.5241588mm"}, {x: "2.4001476mm", y: "1.5241588mm"}, {x: "2.400173mm", y: "1.5241588mm"}, {x: "2.400173mm", y: "1.5241588mm"}, {x: "2.7001724mm", y: "1.5241588mm"}]} shape="polygon" />
-<smtpad portHints={["pin16"]} points={[{x: "-2.0999704mm", y: "1.5240064mm"}, {x: "-2.0999704mm", y: "2.8239784mm"}, {x: "-2.0999704mm", y: "2.8239784mm"}, {x: "-2.3999952mm", y: "2.8239784mm"}, {x: "-2.3999952mm", y: "2.8239784mm"}, {x: "-2.3999952mm", y: "2.823953mm"}, {x: "-2.3999952mm", y: "2.823953mm"}, {x: "-2.6999438mm", y: "2.823953mm"}, {x: "-2.6999438mm", y: "2.823953mm"}, {x: "-2.6999438mm", y: "1.523981mm"}, {x: "-2.6999438mm", y: "1.523981mm"}, {x: "-2.399919mm", y: "1.523981mm"}, {x: "-2.399919mm", y: "1.523981mm"}, {x: "-2.399919mm", y: "1.5240064mm"}, {x: "-2.399919mm", y: "1.5240064mm"}, {x: "-2.0999704mm", y: "1.5240064mm"}]} shape="polygon" />
-<silkscreenpath route={[{"x":-4.4689776000000165,"y":-1.6757585999999947},{"x":-4.4689776000000165,"y":0.18715359999987413}]} />
-<silkscreenpath route={[{"x":4.471009600000116,"y":-5.394140800000059},{"x":-4.4689776000000165,"y":-5.394140800000059},{"x":-4.4689776000000165,"y":-3.91283820000001}]} />
-<silkscreenpath route={[{"x":4.471009600000116,"y":-1.676114200000029},{"x":4.471009600000116,"y":0.18750920000002225}]} />
-<silkscreenpath route={[{"x":4.471009600000116,"y":-5.394140800000059},{"x":4.471009600000116,"y":-3.912482600000203}]} />
-<silkscreentext text="{NAME}" pcbX="0.002794mm" pcbY="3.8286012mm" anchorAlignment="center" fontSize="1mm" />
-<courtyardoutline outline={[{"x":-5.17511079999997,"y":3.074130799999921},{"x":5.17511079999997,"y":3.074130799999921},{"x":5.17511079999997,"y":-5.60002099999997},{"x":-5.17511079999997,"y":-5.60002099999997},{"x":-5.17511079999997,"y":3.074130799999921}]} />
+        <hole pcbX="-5.149977mm" pcbY="-1.2062968mm" diameter="0.700024mm" />
+<hole pcbX="5.149977mm" pcbY="-1.2062968mm" diameter="0.700024mm" />
+<smtpad portHints={["pin14"]} pcbX="-3.209925mm" pcbY="2.0238212mm" width="0.5999988mm" height="0.999998mm" shape="rect" />
+<smtpad portHints={["pin15"]} pcbX="-2.410079mm" pcbY="2.0238212mm" width="0.5999988mm" height="0.999998mm" shape="rect" />
+<smtpad portHints={["pin16"]} pcbX="3.209925mm" pcbY="2.0235672mm" width="0.5999988mm" height="0.999998mm" shape="rect" />
+<smtpad portHints={["pin17"]} pcbX="2.410079mm" pcbY="2.0235672mm" width="0.5999988mm" height="0.999998mm" shape="rect" />
+<smtpad portHints={["pin18"]} pcbX="1.749933mm" pcbY="2.0235672mm" width="0.2999994mm" height="0.999998mm" shape="rect" />
+<smtpad portHints={["pin19"]} pcbX="1.250061mm" pcbY="2.0235672mm" width="0.2999994mm" height="0.999998mm" shape="rect" />
+<smtpad portHints={["pin20"]} pcbX="0.749935mm" pcbY="2.0235672mm" width="0.2999994mm" height="0.999998mm" shape="rect" />
+<smtpad portHints={["pin21"]} pcbX="0.250063mm" pcbY="2.0220432mm" width="0.2999994mm" height="0.999998mm" shape="rect" />
+<smtpad portHints={["pin22"]} pcbX="-0.250063mm" pcbY="2.0235672mm" width="0.2999994mm" height="0.999998mm" shape="rect" />
+<smtpad portHints={["pin23"]} pcbX="-0.749935mm" pcbY="2.0220432mm" width="0.2999994mm" height="0.999998mm" shape="rect" />
+<smtpad portHints={["pin24"]} pcbX="-1.250061mm" pcbY="2.0235672mm" width="0.2999994mm" height="0.999998mm" shape="rect" />
+<smtpad portHints={["pin25"]} pcbX="-1.749933mm" pcbY="2.0235672mm" width="0.2999994mm" height="0.999998mm" shape="rect" />
+<smtpad portHints={["pin13"]} pcbX="-5.624957mm" pcbY="-1.2238228mm" width="1.5500096mm" height="2.5999948mm" shape="rect" />
+<smtpad portHints={["pin13"]} pcbX="5.624957mm" pcbY="-1.1938508mm" width="1.5500096mm" height="2.5999948mm" shape="rect" />
+<silkscreenpath route={[{"x":-5.139944000000014,"y":-1.481226399999855},{"x":-5.344999168268487,"y":-1.3962897682685025},{"x":-5.429935800000067,"y":-1.1912346000000298}]} />
+<silkscreenpath route={[{"x":-5.429935799999839,"y":-1.1712448000000677},{"x":-5.359640080175836,"y":-1.0015359198240503},{"x":-5.189931200000046,"y":-0.9312402000000475}]} />
+<silkscreenpath route={[{"x":5.140096399999948,"y":-1.482191599999851},{"x":5.345142588534941,"y":-1.3972639487211609},{"x":5.430088200000114,"y":-1.192225199999939}]} />
+<silkscreenpath route={[{"x":5.430088200000114,"y":-1.1722353999998631},{"x":5.359801460669814,"y":-1.002535499448868},{"x":5.190109000000007,"y":-0.9322307999999566}]} />
+<silkscreenpath route={[{"x":4.474184599999944,"y":-3.8062662000000955},{"x":4.474184599999944,"y":1.2937490000001617}]} />
+<silkscreenpath route={[{"x":-4.506518799999981,"y":-3.8062662000000955},{"x":-4.506518799999981,"y":1.2937490000001617}]} />
+<silkscreenpath route={[{"x":-4.506518799999981,"y":1.2937490000001617},{"x":4.474184599999944,"y":1.2937490000001617}]} />
+<silkscreenpath route={[{"x":-5.219928600000003,"y":-3.8062662000000955},{"x":-4.506518799999981,"y":-3.8062662000000955}]} />
+<silkscreenpath route={[{"x":4.5020483999999215,"y":-5.206263400000012},{"x":4.5020483999999215,"y":-4.206265399999893}]} />
+<silkscreenpath route={[{"x":-4.501946799999928,"y":-5.206263400000012},{"x":-4.501946799999928,"y":-4.206265399999893}]} />
+<silkscreenpath route={[{"x":-4.199940799999922,"y":-6.156274199999984},{"x":4.200042400000029,"y":-6.156274199999984}]} />
+<silkscreenpath route={[{"x":-4.199940799999922,"y":-5.206263400000012},{"x":-4.199940799999922,"y":-6.156274199999984}]} />
+<silkscreenpath route={[{"x":4.200042400000029,"y":-5.206263400000012},{"x":4.200042400000029,"y":-6.156274199999984}]} />
+<silkscreenpath route={[{"x":-4.501946799999928,"y":-5.206263400000012},{"x":4.5020483999999215,"y":-5.206263400000012}]} />
+<silkscreenpath route={[{"x":-5.219928600000003,"y":-3.8062662000000955},{"x":5.207050799999934,"y":-3.8062662000000955}]} />
+<silkscreenpath route={[{"x":5.2200301999999965,"y":-4.206265399999893},{"x":5.220055600000137,"y":-3.8062662000000955}]} />
+<silkscreenpath route={[{"x":-5.219928600000003,"y":-4.206265399999893},{"x":-5.219928600000003,"y":-3.8062662000000955}]} />
+<silkscreenpath route={[{"x":-5.219928600000003,"y":-4.206265399999893},{"x":5.2200301999999965,"y":-4.206265399999893}]} />
+<silkscreentext text="{NAME}" pcbX="0.005207mm" pcbY="3.5226772mm" anchorAlignment="center" fontSize="1mm" />
+<courtyardoutline outline={[{"x":-6.6499617999999145,"y":2.7738202000000456},{"x":6.649961800000028,"y":2.7738202000000456},{"x":6.649961800000028,"y":-6.388214800000014},{"x":-6.6499617999999145,"y":-6.388214800000014},{"x":-6.6499617999999145,"y":2.7738202000000456}]} />
       </footprint>
 )
 
 export const usbC = {
   supplierPartNumbers: {
-    jlcpcb: ["C165948"],
+    jlcpcb: ["C3020046"],
   },
-  manufacturerPartNumber: "TYPE-C-31-M-12",
+  manufacturerPartNumber: "TYPE-C 16PFS 2JCB1.2-H6.5 IPX8",
   pinLabels,
   pinAttributes,
   footprint,

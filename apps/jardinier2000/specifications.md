@@ -55,6 +55,7 @@ The power budget should be split as follow (assuming 25C operating temperature):
 - Everything connected to the ports are slaves.
 - It should accept short or long cables at each ports.
 - Ports should handle hot plugging.
+- Ports will be rarely hot plugged, only few times during setup.
 
 ### USB C
 
@@ -75,7 +76,11 @@ The power budget should be split as follow (assuming 25C operating temperature):
 - The 2A limit per port is a PTC which is not a limit but a hard cut off. Also the limit is loose, it depends on temperature, etc.
   - This is ok for now.
 
-- A port hard short may reset the board only when the board is powered from the ports; with a healthy USB-C supply present, the board keeps running.
+- The 3.3V rail is trimmed to ~3.18V to keep the GDEY0397T81P VCI within its 3.3V maximum over component tolerance; this is accepted.
+
+- A port hard short, or a near-2A port source powering the board, may reset the board; with a healthy USB-C supply present, the board keeps running.
+
+- Port 5V inputs are protected against ESD and short-circuit, but not against a miswired source above ~6V; this is accepted.
 
 - The HUSB238 I2C bus is shared without an isolator.
   - Unclear if unpower the I2C lines are open drain or not, this is accepted for this revision.

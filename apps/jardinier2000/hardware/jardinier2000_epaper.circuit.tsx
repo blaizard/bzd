@@ -1,6 +1,6 @@
 // E-paper schematic sheet.
 import { Description } from "./schematic_description";
-import { mosfetAo3400 } from "./parts/mosfet_ao3400";
+import { mosfetSi1308edl } from "./parts/mosfet_si1308edl";
 import { cap1u50v } from "./parts/cap_1u_50v";
 import { cap4u7_50v } from "./parts/cap_4u7_50v";
 import { fpc24 } from "./parts/fpc_24";
@@ -51,7 +51,7 @@ export const EpaperSheet = () => (
 			<Description text="Panel high-voltage rails from 3.3 V; active only during refreshes." box={boostBox} />
 			{/* BOOST POWER STAGE */}
 			<inductor {...ind47u_20pct_1a} layer="bottom" name="L2" connections={{ pin1: "net.P3V3", pin2: "net.D9_SW" }} />
-			<mosfet {...mosfetAo3400} layer="bottom" name="Q1" channelType="n" mosfetMode="enhancement" pinLabels={{ pin1: "gate", pin2: "source", pin3: "drain" }} connections={{ gate: "net.GDR", source: "net.RESE", drain: "net.D9_SW" }} />
+			<mosfet {...mosfetSi1308edl} layer="bottom" name="Q1" channelType="n" mosfetMode="enhancement" pinLabels={{ pin1: "gate", pin2: "source", pin3: "drain" }} connections={{ gate: "net.GDR", source: "net.RESE", drain: "net.D9_SW" }} />
 			<resistor {...res2r2_1pct} layer="bottom" name="R23" connections={{ pin1: "net.RESE", pin2: "net.GND" }} />
 			<resistor {...res1m_1pct} layer="bottom" name="R24" connections={{ pin1: "net.GDR", pin2: "net.GND" }} />
 			<diode {...diodeMbr0530} layer="bottom" name="D9" variant="schottky" pinLabels={{ pin1: "anode", pin2: "cathode" }} connections={{ cathode: "net.VGH", anode: "net.D9_SW" }} />
