@@ -145,7 +145,7 @@ export const McuSheet = () => (
 					IO38: "net.VBUS_PRESENT",
 					GND_40: "net.GND",
 					GND_41: "net.GND",
-				}} noConnect={["IO13", "IO35", "IO36", "IO37", "IO41", "IO42", "RXD0", "TXD0"]} />
+				}} noConnect={["IO13", "IO35", "IO36", "IO37", "IO39", "IO40", "IO41", "IO42", "RXD0", "TXD0"]} />
 			<capacitor {...cap10u25v} layer="bottom" name="C6" connections={{ pin1: "net.P3V3", pin2: "net.GND" }} />
 			<capacitor {...cap100n50v} layer="bottom" name="C7" connections={{ pin1: "net.P3V3", pin2: "net.GND" }} />
 			<capacitor {...cap1u50v} layer="bottom" name="C8" connections={{ pin1: "net.EN", pin2: "net.GND" }} />
@@ -166,8 +166,8 @@ export const McuSheet = () => (
 			schX="-10"
 			schY="-4"
 			schSheetName={SHEET}
-			pcbX={14}
-			pcbY={2}
+			pcbX={18}
+			pcbY={-8}
 			pcbPositionMode="relative_to_board_anchor"
 			exposedNets={["GND", "I2C_SCL", "I2C_SDA", "P3V3"]}
 		>
@@ -211,7 +211,7 @@ export const McuSheet = () => (
 			schY="6"
 			schSheetName={SHEET}
 			pcbX={15}
-			pcbY={-22}
+			pcbY={-23}
 			pcbPositionMode="relative_to_board_anchor"
 			exposedNets={["GND", "P3V3", "SD_CLK", "SD_CMD", "SD_D0"]}
 		>
