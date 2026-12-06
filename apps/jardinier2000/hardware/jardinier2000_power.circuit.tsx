@@ -8,7 +8,7 @@ import { cap22u25v } from "./parts/cap_22u_25v";
 import { ch217 } from "./parts/ch217";
 import { fuse4a } from "./parts/fuse_4a";
 import { husb238 } from "./parts/husb238";
-import { ind1u } from "./parts/ind_1u";
+import { ind1u_20pct_5a } from "./parts/ind_1u_20pct_5a";
 import { lm66100 } from "./parts/lm66100";
 import { res100k_1pct } from "./parts/res_100k_1pct";
 import { res150k_1pct } from "./parts/res_150k_1pct";
@@ -158,7 +158,7 @@ export const PowerSheet = () => (
 					GND: "net.GND",
 					FB: "net.FB",
 				}} />
-			<inductor {...ind1u} layer="bottom" name="L1" inductance="1uH" connections={{ pin1: "net.LX2", pin2: "net.LX1" }} />
+			<inductor {...ind1u_20pct_5a} layer="bottom" name="L1" connections={{ pin1: "net.LX2", pin2: "net.LX1" }} />
 			<resistor {...res510k_1pct} layer="bottom" name="R1" connections={{ pin1: "net.P3V3", pin2: "net.FB" }} />
 			<resistor {...res91k_1pct} layer="bottom" name="R2" connections={{ pin1: "net.FB", pin2: "net.GND" }} />
 			<capacitor {...cap22u25v} layer="bottom" name="C3" connections={{ pin1: "net.P3V3", pin2: "net.GND" }} />

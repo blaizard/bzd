@@ -9,10 +9,13 @@ const footprint = (
       </footprint>
 )
 
-export const ind47u = {
+export const ind47u_20pct_1a = {
   supplierPartNumbers: {
     jlcpcb: ["C49234215"],
   },
   manufacturerPartNumber: "NR5040-470M",
+  inductance: "47uH",
+  tolerance: "20%",
+  maxCurrentRating: "1A",
   footprint,
 } as const;

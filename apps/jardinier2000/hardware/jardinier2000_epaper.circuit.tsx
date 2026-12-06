@@ -4,7 +4,7 @@ import { mosfetAo3400 } from "./parts/mosfet_ao3400";
 import { cap1u50v } from "./parts/cap_1u_50v";
 import { cap4u7_50v } from "./parts/cap_4u7_50v";
 import { fpc24 } from "./parts/fpc_24";
-import { ind47u } from "./parts/ind_47u";
+import { ind47u_20pct_1a } from "./parts/ind_47u_20pct_1a";
 import { diodeMbr0530 } from "./parts/diode_mbr0530";
 import { res1m_1pct } from "./parts/res_1m_1pct";
 import { res2r2_1pct } from "./parts/res_2r2_1pct";
@@ -50,7 +50,7 @@ export const EpaperSheet = () => (
 			/>
 			<Description text="Panel high-voltage rails from 3.3 V; active only during refreshes." box={boostBox} />
 			{/* BOOST POWER STAGE */}
-			<inductor {...ind47u} layer="bottom" name="L2" inductance="47uH" connections={{ pin1: "net.P3V3", pin2: "net.D9_SW" }} />
+			<inductor {...ind47u_20pct_1a} layer="bottom" name="L2" connections={{ pin1: "net.P3V3", pin2: "net.D9_SW" }} />
 			<mosfet {...mosfetAo3400} layer="bottom" name="Q1" channelType="n" mosfetMode="enhancement" pinLabels={{ pin1: "gate", pin2: "source", pin3: "drain" }} connections={{ gate: "net.GDR", source: "net.RESE", drain: "net.D9_SW" }} />
 			<resistor {...res2r2_1pct} layer="bottom" name="R23" connections={{ pin1: "net.RESE", pin2: "net.GND" }} />
 			<resistor {...res1m_1pct} layer="bottom" name="R24" connections={{ pin1: "net.GDR", pin2: "net.GND" }} />
