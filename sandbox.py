@@ -53,27 +53,37 @@ class Feature:
 
 
 class FeatureDisplay(Feature):
-	"""Feature: Forward the host Wayland display server for clipboard support."""
+	"""Feature: Forward the host display server (Wayland and X11) for clipboard support."""
 
 	def process(self, context: "SandboxContainer") -> None:
-		if os.getenv("XDG_SESSION_TYPE") != "wayland":
-			return
+		environment: list[str] = []
 
-		waylandDisplay = os.getenv("WAYLAND_DISPLAY", "")
-		xdgRuntimeDir = os.getenv("XDG_RUNTIME_DIR", "")
-		if not waylandDisplay or not xdgRuntimeDir:
-			return
+		if os.getenv("XDG_SESSION_TYPE") == "wayland":
+			waylandDisplay = os.getenv("WAYLAND_DISPLAY", "")
+			xdgRuntimeDir = os.getenv("XDG_RUNTIME_DIR", "")
+			if waylandDisplay and xdgRuntimeDir:
+				waylandSocket = pathlib.Path(xdgRuntimeDir) / waylandDisplay
+				self.dockerFile += ["RUN sudo apt install -y wl-clipboard"]
+				self.volumes += [f"{waylandSocket}:{waylandSocket}"]
+				environment += [
+					f"  - WAYLAND_DISPLAY={waylandDisplay}",
+					f"  - XDG_RUNTIME_DIR={xdgRuntimeDir}",
+				]
 
-		waylandSocket = pathlib.Path(xdgRuntimeDir) / waylandDisplay
-		self.dockerFile += ["RUN sudo apt install -y wl-clipboard"]
-		self.volumes += [f"{waylandSocket}:{waylandSocket}"]
-		self.dockerCompose = {
-			"service": [
-				"environment:",
-				f"  - WAYLAND_DISPLAY={waylandDisplay}",
-				f"  - XDG_RUNTIME_DIR={xdgRuntimeDir}",
-			]
-		}
+		display = os.getenv("DISPLAY", "")
+		x11Socket = pathlib.Path("/tmp/.X11-unix")
+		if display and x11Socket.is_dir():
+			self.dockerFile += ["RUN sudo apt install -y xclip"]
+			self.volumes += [f"{x11Socket}:{x11Socket}"]
+			environment += [f"  - DISPLAY={display}"]
+
+			xauthority = pathlib.Path(os.getenv("XAUTHORITY") or pathlib.Path.home() / ".Xauthority")
+			if xauthority.exists():
+				self.volumes += [f"{xauthority}:{xauthority}"]
+				environment += [f"  - XAUTHORITY={xauthority}"]
+
+		if environment:
+			self.dockerCompose = {"service": ["environment:", *environment]}
 
 
 class FeatureVolume(Feature):
