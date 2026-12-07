@@ -1,26 +1,26 @@
 {
     "packages": {
-        "@babel/helper-string-parser@7.29.15": {
-            "integrity": "sha512-C2FuapQ2Kh1OnVHAoLi5rD3GBJ8COb9Q609T6HEpLqaBAo560PDP5OxBE5dCI/h951MBO/+bCUYU5SZ+8ZlV+w=="
+        "@babel/helper-string-parser@7.29.17": {
+            "integrity": "sha512-iY5lvqFhfgMXp4o4zWads4NvQZXizBxzCoADPOgFMcMwk1XefAdBJbc9i1y94aflY57lokjOjRTa3AOOW9R7BQ=="
         },
-        "@babel/helper-validator-identifier@7.29.7": {
-            "integrity": "sha512-qehxGkRj55h/ff8EMaJ+cYhyaKlHIxqYDn682wQD7RNp9UujOQsHog2uS0r2vzr4pW+sXf90NeeayjcNaX3fFg=="
+        "@babel/helper-validator-identifier@7.29.17": {
+            "integrity": "sha512-AG+olLB+teKhkQ2WYJeaZqJwNLjtWTz1waQIP/tEYITzVzpdHLP7IXx2c/bH2JTsNCgvWlkqdCv91xcb8lul8Q=="
         },
-        "@babel/parser@7.29.15": {
+        "@babel/parser@7.29.17": {
             "dependencies": [
-                "@babel/types@7.29.15"
+                "@babel/types@7.29.17"
             ],
-            "integrity": "sha512-RpKWyisHoP81twtSCgmE02iU0RnPcq1DN5bBEbpUePrjA9Q3wXhufnCJrrayPpoZieqFh3zyZQqwtSK0gGccRA=="
+            "integrity": "sha512-I+0olVqWMm9bimQJc/5B3jn1nivNDXtnMtDVs07XdHzZLcWa2N/mlCTPmAsQg95QcKoXSuFD2Yz4fwdtoyk7DQ=="
         },
-        "@babel/runtime@7.29.16": {
-            "integrity": "sha512-LKBjGopxrQE0aFucNL69OyyyF143MOWUULEOftU3oCgyD35Sy84UUpVnt/sNvTb7ZmCyALSt7om+fojlW35zYQ=="
+        "@babel/runtime@7.29.17": {
+            "integrity": "sha512-CvlZdpED5dsu21yK0DfpXksJWt1zeW09lY49hp7P9cA5Qedx/QkwEs1PfluSJjijH9i94oT9LmtgGWlPY8ISzw=="
         },
-        "@babel/types@7.29.15": {
+        "@babel/types@7.29.17": {
             "dependencies": [
-                "@babel/helper-string-parser@7.29.15",
-                "@babel/helper-validator-identifier@7.29.7"
+                "@babel/helper-string-parser@7.29.17",
+                "@babel/helper-validator-identifier@7.29.17"
             ],
-            "integrity": "sha512-/XKpKDakL//LZ66bq1XsZOswuqeI5MZqPLDu18o3XdkU1fNJ7bdPtzgnc4ZNS+bBGHV0FJG8jjb8SwcC3nNVQQ=="
+            "integrity": "sha512-kzo3lZUbI0gARA4QvhmOTH/aws2SrZ880ECQRIjPPSrdfBM0bZCkj1U7UN2fB0GNeXayqCiLVXa2+1jAhn377Q=="
         },
         "@borewit/text-codec@0.2.3": {
             "integrity": "sha512-49CycTz1aAZmvFcwkeFyhud1HUmRIB5Tabf7ALV+VA4Iu85MTfz2cUwzPagMFAdVBvrWdkCxG67I30tUwwpKsw=="
@@ -50,7 +50,7 @@
         },
         "@jimp/bmp@0.16.13": {
             "dependencies": [
-                "@babel/runtime@7.29.16",
+                "@babel/runtime@7.29.17",
                 "@jimp/custom@0.16.13",
                 "@jimp/utils@0.16.13",
                 "bmp-js@0.1.0"
@@ -59,7 +59,7 @@
         },
         "@jimp/core@0.16.13": {
             "dependencies": [
-                "@babel/runtime@7.29.16",
+                "@babel/runtime@7.29.17",
                 "@jimp/utils@0.16.13",
                 "any-base@1.1.0",
                 "buffer@5.7.1",
@@ -73,11 +73,11 @@
             ],
             "integrity": "sha512-qXpA1tzTnlkTku9yqtuRtS/wVntvE6f3m3GNxdTdtmc+O+Wcg9Xo2ABPMh7Nc0AHbMKzwvwgB2JnjZmlmJEObg=="
         },
-        "@jimp/core@2.2.2": {
+        "@jimp/core@2.3.0": {
             "dependencies": [
-                "@jimp/file-ops@2.2.2",
-                "@jimp/types@2.2.2",
-                "@jimp/utils@2.2.2",
+                "@jimp/file-ops@2.3.0",
+                "@jimp/types@2.3.0",
+                "@jimp/utils@2.3.0",
                 "await-to-js@3.0.0",
                 "buffer@6.0.3",
                 "exif-parser@0.1.12",
@@ -85,31 +85,31 @@
                 "file-type@22.3.0",
                 "mime@3.0.0"
             ],
-            "integrity": "sha512-d5rtXvuDEwQspEsMGd1SwutMKEaTSiwPLE/2w5k1tFDjPUHmW0eIlLu3PxJG5itaoai/HqwvcpH7nI4QnKxiAg=="
+            "integrity": "sha512-UyoqDzK4Oc4KN4eTDwZda2gPr+dohsduuPScllU+Uvc7+mfsHq+Eh/QtsiWzfvDjImCPAniebI/Z0TLg3cCP6Q=="
         },
         "@jimp/custom@0.16.13": {
             "dependencies": [
-                "@babel/runtime@7.29.16",
+                "@babel/runtime@7.29.17",
                 "@jimp/core@0.16.13"
             ],
             "integrity": "sha512-LTATglVUPGkPf15zX1wTMlZ0+AU7cGEGF6ekVF1crA8eHUWsGjrYTB+Ht4E3HTrCok8weQG+K01rJndCp/l4XA=="
         },
-        "@jimp/diff@2.2.2": {
+        "@jimp/diff@2.3.0": {
             "dependencies": [
-                "@jimp/plugin-resize@2.2.2",
-                "@jimp/types@2.2.2",
-                "@jimp/utils@2.2.2",
+                "@jimp/plugin-resize@2.3.0",
+                "@jimp/types@2.3.0",
+                "@jimp/utils@2.3.0",
                 "pixelmatch@5.3.0",
                 "zod@4.6.7"
             ],
-            "integrity": "sha512-TY9CW5oQ05GuKJSrflQbROL9t+/1pfMC4SmVr9C0PzfOXuz9DjhxAatQsIdWBEJZ5XQx2FXuCiZ+FpWHccxRMA=="
+            "integrity": "sha512-i/eb31CmShkwm4R7ZzxrQUEONNCwfyRr29TjivZds7niaRQk9AfYg7CFISvozJWGXaMN9LvE/eO2lqVnyvNFZA=="
         },
-        "@jimp/file-ops@2.2.2": {
-            "integrity": "sha512-PRlGWj7ho3HiJFNVYuLyUW/7x5Y/zV2h72UqmopbXKMofaPhxKW5fnGjjLaPCTrzVe6P/2FMzD2/Ng+TiN8jxw=="
+        "@jimp/file-ops@2.3.0": {
+            "integrity": "sha512-H8Uwc+yRWz+7C73br/6nogDQJdsv1n9TTD5lw89MsXUCrAVv1iXVrroo7rEj+R5OkyaiAcB3CHDfctDWhlxnOA=="
         },
         "@jimp/gif@0.16.13": {
             "dependencies": [
-                "@babel/runtime@7.29.16",
+                "@babel/runtime@7.29.17",
                 "@jimp/custom@0.16.13",
                 "@jimp/utils@0.16.13",
                 "gifwrap@0.9.4",
@@ -117,342 +117,342 @@
             ],
             "integrity": "sha512-yFAMZGv3o+YcjXilMWWwS/bv1iSqykFahFMSO169uVMtfQVfa90kt4/kDwrXNR6Q9i6VHpFiGZMlF2UnHClBvg=="
         },
-        "@jimp/jpeg-js@2.2.2": {
-            "integrity": "sha512-Or3jEUQuX4XnEDHuVXDuk3P5W2dViyuwPJHPDnj8SSGPhzPDcEzggRSOYzkXy2rac1Ahex/22YapuYRoxM6npA=="
+        "@jimp/jpeg-js@2.3.0": {
+            "integrity": "sha512-XCOh0OX9ggqrLoFMgRkVPK3jWLTB9+O17Uz4Opz+utyFO0XE/7pzzDHpY639hHaP4wLEeu+I0ZXMoeRyQkmB1Q=="
         },
         "@jimp/jpeg@0.16.13": {
             "dependencies": [
-                "@babel/runtime@7.29.16",
+                "@babel/runtime@7.29.17",
                 "@jimp/custom@0.16.13",
                 "@jimp/utils@0.16.13",
                 "jpeg-js@0.4.4"
             ],
             "integrity": "sha512-BJHlDxzTlCqP2ThqP8J0eDrbBfod7npWCbJAcfkKqdQuFk0zBPaZ6KKaQKyKxmWJ87Z6ohANZoMKEbtvrwz1AA=="
         },
-        "@jimp/js-bmp@2.2.2": {
+        "@jimp/js-bmp@2.3.0": {
             "dependencies": [
-                "@jimp/core@2.2.2",
-                "@jimp/types@2.2.2",
-                "@jimp/utils@2.2.2",
+                "@jimp/core@2.3.0",
+                "@jimp/types@2.3.0",
+                "@jimp/utils@2.3.0",
                 "bmp-ts@1.2.0",
                 "image-q@4.0.0"
             ],
-            "integrity": "sha512-P/6ZRBcZR3RIHrq3Vdy5PNxxtRzF99FAFsNXZKwkRuj1FqGoGUDk45Enjolc/Pfwp/8KXyEn11kOTdT9NScimA=="
+            "integrity": "sha512-ElypmwFBVUKt9BF7yNFD+T7RW+8BFwxLo9h4T1zVZfB8zbhEwzi17pRRHnIwyElj6svYqGFRgnXVqDZvlB9naQ=="
         },
-        "@jimp/js-gif@2.2.2": {
+        "@jimp/js-gif@2.3.0": {
             "dependencies": [
-                "@jimp/core@2.2.2",
-                "@jimp/types@2.2.2",
+                "@jimp/core@2.3.0",
+                "@jimp/types@2.3.0",
                 "buffer@6.0.3"
             ],
-            "integrity": "sha512-0boOGqPTns0Led6uM6CaO8AsjzKA4Ja42urhAUQ53FtQAp7nWsOQXJY3OIsG0VhAq683pmwteKfQVkfl/S79hA=="
+            "integrity": "sha512-2VM1SmL6wfe65j7TCdGJVWUKBJRzh2MoeY6CFJbEbhVgtsW97689H38tMXk59gX9LCIQqzqMEp/5Be/n2Z+Sxg=="
         },
-        "@jimp/js-ico@2.2.2": {
+        "@jimp/js-ico@2.3.0": {
             "dependencies": [
-                "@jimp/js-png@2.2.2",
-                "@jimp/plugin-resize@2.2.2",
-                "@jimp/types@2.2.2",
+                "@jimp/js-png@2.3.0",
+                "@jimp/plugin-resize@2.3.0",
+                "@jimp/types@2.3.0",
                 "bmp-ts@1.2.0",
                 "buffer@6.0.3"
             ],
-            "integrity": "sha512-A8BEwHNPEQFGUmFWnCMVJH+zGIXTZbpUc6E6RbBHt1Yu+JC1bBCbi6RVZ/WTzFcN82+ZpgGxujg0Yz6ok9ZTYw=="
+            "integrity": "sha512-Jx1e9QO414FRiXix38C1LoYuEmps4OPbXRw+861ChwIu47DR74q+HX/Z6LmgqrrqchVfsJPRdmYhSIQmdTU6Tg=="
         },
-        "@jimp/js-jpeg@2.2.2": {
+        "@jimp/js-jpeg@2.3.0": {
             "dependencies": [
-                "@jimp/core@2.2.2",
-                "@jimp/jpeg-js@2.2.2",
-                "@jimp/types@2.2.2"
+                "@jimp/core@2.3.0",
+                "@jimp/jpeg-js@2.3.0",
+                "@jimp/types@2.3.0"
             ],
-            "integrity": "sha512-NqflYsSiLNe7H7dfYn5I9OHxZ+cxgDP/fPG03+hehwmzTfB5y9z6DevPjBi1W6vLa+VJZmXzg9HFjOstV3MaXA=="
+            "integrity": "sha512-wfXChUlYQDxrvJzETN4pcE0W42h502YiStVyubO0dgLmKZ5zPHwqm9vd6I++gqhNHjkdvUNEAAccrEJ5fh0U5g=="
         },
-        "@jimp/js-png@2.2.2": {
+        "@jimp/js-png@2.3.0": {
             "dependencies": [
-                "@jimp/core@2.2.2",
-                "@jimp/pngjs@2.2.2",
-                "@jimp/types@2.2.2"
+                "@jimp/core@2.3.0",
+                "@jimp/pngjs@2.3.0",
+                "@jimp/types@2.3.0"
             ],
-            "integrity": "sha512-bsPfsGYuelzqmHWRCIgo/VkAo29fhDzha1m2FmQsVUIldN531/EN7j6dMAbcOeTZ233CHrxT38N1r4JDjnZ70A=="
+            "integrity": "sha512-ConPTOd7wxKqfo0Wm2eaEed9wAl+SqIQy8J4Q3T0pSCsNmBk78Gqdl0TnuPRtYY3H0kJ6yAEYWwwyatl1EA80w=="
         },
-        "@jimp/js-tiff@2.2.2": {
+        "@jimp/js-tiff@2.3.0": {
             "dependencies": [
-                "@jimp/core@2.2.2",
-                "@jimp/types@2.2.2",
+                "@jimp/core@2.3.0",
+                "@jimp/types@2.3.0",
                 "buffer@6.0.3",
                 "utif2@4.1.0"
             ],
-            "integrity": "sha512-VZw9qYxok+xEzg4+Vfhpn0lwyPptm/8oJZHg/zSTRQBuFPpjBnQ8VLTv29q7K2sRmMvP1m8XfPs4WA4OskiXWg=="
+            "integrity": "sha512-jTbs3/mjrace258gyfb+7dbH07V+h4CFKFpBOfA3NwIkBOqcjWHyVMcTEY78kKLzpI8LPrB7aqA4t3iXiAvtLQ=="
         },
         "@jimp/plugin-blit@0.16.13": {
             "dependencies": [
-                "@babel/runtime@7.29.16",
+                "@babel/runtime@7.29.17",
                 "@jimp/custom@0.16.13",
                 "@jimp/utils@0.16.13"
             ],
             "integrity": "sha512-8Z1k96ZFxlhK2bgrY1JNWNwvaBeI/bciLM0yDOni2+aZwfIIiC7Y6PeWHTAvjHNjphz+XCt01WQmOYWCn0ML6g=="
         },
-        "@jimp/plugin-blit@2.2.2": {
+        "@jimp/plugin-blit@2.3.0": {
             "dependencies": [
-                "@jimp/types@2.2.2",
-                "@jimp/utils@2.2.2",
+                "@jimp/types@2.3.0",
+                "@jimp/utils@2.3.0",
                 "zod@4.6.7"
             ],
-            "integrity": "sha512-AnKHiD9D/ldisorcrRBEcjPsq6BAz3hqScEL1tF86OwuCu+7kTWsdJBsUGD6TbCLPdqXUgAM7uFq3bRtgfikWQ=="
+            "integrity": "sha512-WpnptJ4SO6o9YQj3DguwM0fjBwwIjN6xgi0EfIuuiQKANDH7pKDmiyAn7jR89x29+BEksYf5yG6XC2qYkYKRVw=="
         },
         "@jimp/plugin-blur@0.16.13": {
             "dependencies": [
-                "@babel/runtime@7.29.16",
+                "@babel/runtime@7.29.17",
                 "@jimp/custom@0.16.13",
                 "@jimp/utils@0.16.13"
             ],
             "integrity": "sha512-PvLrfa8vkej3qinlebyhLpksJgCF5aiysDMSVhOZqwH5nQLLtDE9WYbnsofGw4r0VVpyw3H/ANCIzYTyCtP9Cg=="
         },
-        "@jimp/plugin-blur@2.2.2": {
+        "@jimp/plugin-blur@2.3.0": {
             "dependencies": [
-                "@jimp/core@2.2.2",
-                "@jimp/utils@2.2.2",
+                "@jimp/core@2.3.0",
+                "@jimp/utils@2.3.0",
                 "zod@4.6.7"
             ],
-            "integrity": "sha512-xXDUoBP+CdGvOJs4xOdw0uDboDowSa6DJ4hdRg1Uw0UGoDpFiM+CrvuFvgmH1njCkaXnEYkhG6TzYpgSNlTw7A=="
+            "integrity": "sha512-qm1ueO4txUeR37qdJG+2Lp8QRtFOs1QQ3LA0GMErGbBJrPRSxPnpIHJbgy0i8AIytyE+2bmW60uzT6wnK7wZjA=="
         },
-        "@jimp/plugin-border@2.2.2": {
+        "@jimp/plugin-border@2.3.0": {
             "dependencies": [
-                "@jimp/types@2.2.2",
-                "@jimp/utils@2.2.2",
+                "@jimp/types@2.3.0",
+                "@jimp/utils@2.3.0",
                 "buffer@6.0.3",
                 "zod@4.6.7"
             ],
-            "integrity": "sha512-B9MH8xTHUmyUIqS/+2CJNJ/g/V10tT+PThWGS2AVY/MTnf3x3pDGE4q1WBq66fo6NlqdqE/BkPRJuStCdpW1uw=="
+            "integrity": "sha512-nvKq4Er1RrGMo6KjgVGAWTtgm7YknIA2bunOy/06dgXl0cetOwgi9i+mZ1cIASJ8aB0gYnhbS0cSwgQRiKJj9w=="
         },
         "@jimp/plugin-circle@0.16.13": {
             "dependencies": [
-                "@babel/runtime@7.29.16",
+                "@babel/runtime@7.29.17",
                 "@jimp/custom@0.16.13",
                 "@jimp/utils@0.16.13"
             ],
             "integrity": "sha512-RNave7EFgZrb5V5EpdvJGAEHMnDAJuwv05hKscNfIYxf0kR3KhViBTDy+MoTnMlIvaKFULfwIgaZWzyhuINMzA=="
         },
-        "@jimp/plugin-circle@2.2.2": {
+        "@jimp/plugin-circle@2.3.0": {
             "dependencies": [
-                "@jimp/types@2.2.2",
+                "@jimp/types@2.3.0",
                 "zod@4.6.7"
             ],
-            "integrity": "sha512-qp/rLKpFx8W72uaHFze+u/ws0a6hpamlVeO4gv8mN5abZFT2/kS7pSBBk5fccu+9Chvys0uDayKUvVDy5WxvsQ=="
+            "integrity": "sha512-ZkVFyp/8eDwYx6Ssqs/Kwi5GyypOWSZ31DjAMum2yePFlqhpn86chgSe2gkb5Zm4/AXM2o0WaEhP14+lQCprug=="
         },
         "@jimp/plugin-color@0.16.13": {
             "dependencies": [
-                "@babel/runtime@7.29.16",
+                "@babel/runtime@7.29.17",
                 "@jimp/custom@0.16.13",
                 "@jimp/utils@0.16.13",
                 "tinycolor2@1.6.0"
             ],
             "integrity": "sha512-xW+9BtEvoIkkH/Wde9ql4nAFbYLkVINhpgAE7VcBUsuuB34WUbcBl/taOuUYQrPEFQJ4jfXiAJZ2H/rvKjCVnQ=="
         },
-        "@jimp/plugin-color@2.2.2": {
+        "@jimp/plugin-color@2.3.0": {
             "dependencies": [
-                "@jimp/core@2.2.2",
-                "@jimp/types@2.2.2",
-                "@jimp/utils@2.2.2",
+                "@jimp/core@2.3.0",
+                "@jimp/types@2.3.0",
+                "@jimp/utils@2.3.0",
                 "buffer@6.0.3",
                 "zod@4.6.7"
             ],
-            "integrity": "sha512-Sq0BRqtTi857A4b1u6BLhRGpy/sZoPXsUh6lPeePh5Tbiim/VvnD6dwmlXbjIyooyb/Bt07PY6u7BHf2B1KuIQ=="
+            "integrity": "sha512-6YchKNmI6tkZDNpTpx1UggBvcmT6NMo1pi52zw7xPuIXn4ecLKb/oQJoPCR7072BqFJXAc8i/rPN129AFPwuQw=="
         },
         "@jimp/plugin-contain@0.16.13": {
             "dependencies": [
-                "@babel/runtime@7.29.16",
+                "@babel/runtime@7.29.17",
                 "@jimp/custom@0.16.13",
-                "@jimp/plugin-blit@2.2.2",
-                "@jimp/plugin-resize@2.2.2",
+                "@jimp/plugin-blit@2.3.0",
+                "@jimp/plugin-resize@2.3.0",
                 "@jimp/plugin-scale@0.16.13",
                 "@jimp/utils@0.16.13"
             ],
             "integrity": "sha512-QayTXw4tXMwU6q6acNTQrTTFTXpNRBe+MgTGMDU0lk+23PjlFCO/9sacflelG8lsp7vNHhAxFeHptDMAksEYzg=="
         },
-        "@jimp/plugin-contain@2.2.2": {
+        "@jimp/plugin-contain@2.3.0": {
             "dependencies": [
-                "@jimp/core@2.2.2",
-                "@jimp/plugin-blit@2.2.2",
-                "@jimp/plugin-resize@2.2.2",
-                "@jimp/types@2.2.2",
-                "@jimp/utils@2.2.2",
+                "@jimp/core@2.3.0",
+                "@jimp/plugin-blit@2.3.0",
+                "@jimp/plugin-resize@2.3.0",
+                "@jimp/types@2.3.0",
+                "@jimp/utils@2.3.0",
                 "zod@4.6.7"
             ],
-            "integrity": "sha512-Bi+kvAo5rl0O4wkpEHi/3QlQnu3yHIKOCfJiDBtnyjpg3yPY9o4oUK7dKWmEsdvtccOlcOLB3Wryjge6+1gCYg=="
+            "integrity": "sha512-e+0Rhdu/nw1U6bc2RPyaA3S6o0syFH2c/b+VFmw9qLR8e6u5CAkXantq7kNVcTKLpmi5R79a0YaYPZXOapkkig=="
         },
         "@jimp/plugin-cover@0.16.13": {
             "dependencies": [
-                "@babel/runtime@7.29.16",
+                "@babel/runtime@7.29.17",
                 "@jimp/custom@0.16.13",
-                "@jimp/plugin-crop@2.2.2",
-                "@jimp/plugin-resize@2.2.2",
+                "@jimp/plugin-crop@2.3.0",
+                "@jimp/plugin-resize@2.3.0",
                 "@jimp/plugin-scale@0.16.13",
                 "@jimp/utils@0.16.13"
             ],
             "integrity": "sha512-BSsP71GTNaqWRcvkbWuIVH+zK7b3TSNebbhDkFK0fVaUTzHuKMS/mgY4hDZIEVt7Rf5FjadAYtsujHN9w0iSYA=="
         },
-        "@jimp/plugin-cover@2.2.2": {
+        "@jimp/plugin-cover@2.3.0": {
             "dependencies": [
-                "@jimp/core@2.2.2",
-                "@jimp/plugin-crop@2.2.2",
-                "@jimp/plugin-resize@2.2.2",
-                "@jimp/types@2.2.2",
+                "@jimp/core@2.3.0",
+                "@jimp/plugin-crop@2.3.0",
+                "@jimp/plugin-resize@2.3.0",
+                "@jimp/types@2.3.0",
                 "zod@4.6.7"
             ],
-            "integrity": "sha512-jkgy0Y+URUx0l2SAhjbxgZ1qw+a+Wx95E3k3UqSLfjMBxPVCQmzS1d/63BhfCamaGx4TEzeIXEAp0W5Yp2gstA=="
+            "integrity": "sha512-GNyLmri6YNeYbyFKX1fdFl18pGn13RdLtreTl86kn7OKuE8wWi6WWKKwtesNGHVFQ3T/Z5jO67b/uA1E2KCfSw=="
         },
         "@jimp/plugin-crop@0.16.13": {
             "dependencies": [
-                "@babel/runtime@7.29.16",
+                "@babel/runtime@7.29.17",
                 "@jimp/custom@0.16.13",
                 "@jimp/utils@0.16.13"
             ],
             "integrity": "sha512-WEl2tPVYwzYL8OKme6Go2xqiWgKsgxlMwyHabdAU4tXaRwOCnOI7v4021gCcBb9zn/oWwguHuKHmK30Fw2Z/PA=="
         },
-        "@jimp/plugin-crop@2.2.2": {
+        "@jimp/plugin-crop@2.3.0": {
             "dependencies": [
-                "@jimp/core@2.2.2",
-                "@jimp/types@2.2.2",
-                "@jimp/utils@2.2.2",
+                "@jimp/core@2.3.0",
+                "@jimp/types@2.3.0",
+                "@jimp/utils@2.3.0",
                 "buffer@6.0.3",
                 "zod@4.6.7"
             ],
-            "integrity": "sha512-v7G3YkHgHkjlZlvFVU8Iva7iGZhqLeCpWg61EqmegSLGnPAjQWKhJky1X1ZbCXxKiIZ8TqkFpV4gQ7hF3+2QxA=="
+            "integrity": "sha512-o2siSc+Ita56lEqfgRgnqDYnQcCk9+E7R5shxbHRlXjUdHFqOAWRB6UAjUP/w3+Vxbw+vmO2K5QDbLa/U+zuPA=="
         },
         "@jimp/plugin-displace@0.16.13": {
             "dependencies": [
-                "@babel/runtime@7.29.16",
+                "@babel/runtime@7.29.17",
                 "@jimp/custom@0.16.13",
                 "@jimp/utils@0.16.13"
             ],
             "integrity": "sha512-qt9WKq8vWrcjySa9DyQ0x/RBMHQeiVjdVSY1SJsMjssPUf0pS74qorcuAkGi89biN3YoGUgPkpqECnAWnYwgGA=="
         },
-        "@jimp/plugin-displace@2.2.2": {
+        "@jimp/plugin-displace@2.3.0": {
             "dependencies": [
-                "@jimp/types@2.2.2",
-                "@jimp/utils@2.2.2",
+                "@jimp/types@2.3.0",
+                "@jimp/utils@2.3.0",
                 "zod@4.6.7"
             ],
-            "integrity": "sha512-3CI6jWvwmrl/cfGprbrI19Rkncjh1dJnP6xJMQREa9VoTZeWzek6LYugJw/i2bhnvN+p8Ok/VuwYHkFK9Mpg0g=="
+            "integrity": "sha512-lBEzjVMONuKBzf+ZLc7N2fqSOG+D/hUr6cAvMOq5a+ixK29foh21lmq46wcrphOqkRRpt7bZjgTbiLcvkAE8lg=="
         },
         "@jimp/plugin-dither@0.16.13": {
             "dependencies": [
-                "@babel/runtime@7.29.16",
+                "@babel/runtime@7.29.17",
                 "@jimp/custom@0.16.13",
                 "@jimp/utils@0.16.13"
             ],
             "integrity": "sha512-5/N3yJggbWQTlGZHQYJPmQXEwR52qaXjEzkp1yRBbtdaekXE3BG/suo0fqeoV/csf8ooI78sJzYmIrxNoWVtgQ=="
         },
-        "@jimp/plugin-dither@2.2.2": {
+        "@jimp/plugin-dither@2.3.0": {
             "dependencies": [
-                "@jimp/types@2.2.2",
+                "@jimp/types@2.3.0",
                 "zod@4.6.7"
             ],
-            "integrity": "sha512-mOzIiT7Oj2tzJDhqLDioV7seEvO943G5+8MHTyJG2YtiPNNbVpP7TuptuxP/EU232tJUGwlyOBcemtot8KLcag=="
+            "integrity": "sha512-mIdveJileCRaxzb6ASfjDQ68krr2qm0dYYPTqXA5qbDbBe2YDALjV6P7HiPAgY2X5Ls2WfRB/ZeWFMRWTx1H7g=="
         },
-        "@jimp/plugin-draw@2.2.2": {
+        "@jimp/plugin-draw@2.3.0": {
             "dependencies": [
-                "@jimp/types@2.2.2",
-                "@jimp/utils@2.2.2",
+                "@jimp/types@2.3.0",
+                "@jimp/utils@2.3.0",
                 "zod@4.6.7"
             ],
-            "integrity": "sha512-PehLHrikPDgIMmFFERDJSZShmx3jRpugpw9JXfsdANWMj7CHLHA5vgtvp2EYxlyr7GHPy0UZZ9gkva7nWkQeBg=="
+            "integrity": "sha512-UGHU5owKgVMVnvPd9b8TWTVhFmQ+O2GGmcuhxLFUx8Zdup7FXqBD0wNApfAbhkJ4M+8UBP5t1QJxB99e9pBscA=="
         },
         "@jimp/plugin-fisheye@0.16.13": {
             "dependencies": [
-                "@babel/runtime@7.29.16",
+                "@babel/runtime@7.29.17",
                 "@jimp/custom@0.16.13",
                 "@jimp/utils@0.16.13"
             ],
             "integrity": "sha512-2rZmTdFbT/cF9lEZIkXCYO0TsT114Q27AX5IAo0Sju6jVQbvIk1dFUTnwLDadTo8wkJlFzGqMQ24Cs8cHWOliA=="
         },
-        "@jimp/plugin-fisheye@2.2.2": {
+        "@jimp/plugin-fisheye@2.3.0": {
             "dependencies": [
-                "@jimp/types@2.2.2",
-                "@jimp/utils@2.2.2",
+                "@jimp/types@2.3.0",
+                "@jimp/utils@2.3.0",
                 "zod@4.6.7"
             ],
-            "integrity": "sha512-icdWSD1Zwy2BpMHChRHYEx2mIhPINoBshW1n7dO9e3uEkqX5vxGX+r6UKRGF1PDLb0n97qII5MzA0x4rxS1apA=="
+            "integrity": "sha512-+dY2AYOo6FFabjkLZYtnHp5wv+VLBdJySpjsa/O2W6sWETAY77dQzKiVXfjt9Uy1gS6vSbllBMePdAMBPKd5qw=="
         },
         "@jimp/plugin-flip@0.16.13": {
             "dependencies": [
-                "@babel/runtime@7.29.16",
+                "@babel/runtime@7.29.17",
                 "@jimp/custom@0.16.13",
-                "@jimp/plugin-rotate@2.2.2",
+                "@jimp/plugin-rotate@2.3.0",
                 "@jimp/utils@0.16.13"
             ],
             "integrity": "sha512-EmcgAA74FTc5u7Z+hUO/sRjWwfPPLuOQP5O64x5g4j0T12Bd29IgsYZxoutZo/rb3579+JNa/3wsSEmyVv1EpA=="
         },
-        "@jimp/plugin-flip@2.2.2": {
+        "@jimp/plugin-flip@2.3.0": {
             "dependencies": [
-                "@jimp/types@2.2.2",
+                "@jimp/types@2.3.0",
                 "buffer@6.0.3",
                 "zod@4.6.7"
             ],
-            "integrity": "sha512-TxWbTOHgOJjLipbvRjawkrDUd6Lz/gIc8HOTg+BzsiGIwKEjq7nuTZQUjf0UUBfu1pm5dF9kMxnOmnb20GALpQ=="
+            "integrity": "sha512-0ehCLb0ZluxHcyJYjeiQrD4iP/jBmww7HGJdSkVGmOZ3t5vAKRJb3NX8hWit5QyOKZmQISTPmZYOYjAXNPvDqw=="
         },
         "@jimp/plugin-gaussian@0.16.13": {
             "dependencies": [
-                "@babel/runtime@7.29.16",
+                "@babel/runtime@7.29.17",
                 "@jimp/custom@0.16.13",
                 "@jimp/utils@0.16.13"
             ],
             "integrity": "sha512-A1XKfGQD0iDdIiKqFYi8nZMv4dDVYdxbrmgR7y/CzUHhSYdcmoljLIIsZZM3Iks/Wa353W3vtvkWLuDbQbch1w=="
         },
-        "@jimp/plugin-hash@2.2.2": {
+        "@jimp/plugin-hash@2.3.0": {
             "dependencies": [
-                "@jimp/core@2.2.2",
-                "@jimp/js-bmp@2.2.2",
-                "@jimp/js-jpeg@2.2.2",
-                "@jimp/js-png@2.2.2",
-                "@jimp/js-tiff@2.2.2",
-                "@jimp/plugin-resize@2.2.2",
-                "@jimp/types@2.2.2",
-                "@jimp/utils@2.2.2",
+                "@jimp/core@2.3.0",
+                "@jimp/js-bmp@2.3.0",
+                "@jimp/js-jpeg@2.3.0",
+                "@jimp/js-png@2.3.0",
+                "@jimp/js-tiff@2.3.0",
+                "@jimp/plugin-resize@2.3.0",
+                "@jimp/types@2.3.0",
+                "@jimp/utils@2.3.0",
                 "any-base@1.1.0",
                 "zod@4.6.7"
             ],
-            "integrity": "sha512-2fI4PzlU/GGwQNMdKx9it2DaumRuqo84Ug4O8S0XeUg7FPtqCsYBHXh8WoZzkZW0kn9+nvmgfri9fCAZ+bKOlA=="
+            "integrity": "sha512-clILGpqu01u1cgySMRf5lVmQ9CKxE0nLo2tENWbo+bCJu/DsYf5R613vNfesMDRkZqknW/QT5ik4QOhbTMgQiw=="
         },
         "@jimp/plugin-invert@0.16.13": {
             "dependencies": [
-                "@babel/runtime@7.29.16",
+                "@babel/runtime@7.29.17",
                 "@jimp/custom@0.16.13",
                 "@jimp/utils@0.16.13"
             ],
             "integrity": "sha512-xFMrIn7czEZbdbMzZWuaZFnlLGJDVJ82y5vlsKsXRTG2kcxRsMPXvZRWHV57nSs1YFsNqXSbrC8B98n0E32njQ=="
         },
-        "@jimp/plugin-lut@2.2.2": {
+        "@jimp/plugin-lut@2.3.0": {
             "dependencies": [
-                "@jimp/types@2.2.2",
+                "@jimp/types@2.3.0",
                 "zod@4.6.7"
             ],
-            "integrity": "sha512-5C1BE/T2YR0jNseyofYy8EQLK9HY+Krtw7Io8kX4dSMgROggs6foT3Mqu97QG6EUOnK+fsY++HLDZb7OSu92+w=="
+            "integrity": "sha512-52YgaQFbeXhRGMg9pGHWub6VJ1erEWKLLggnpVuDcHHz9WrZIRfTZmiEnO7ypuHEtM0mjIfjGdJnUW13x5LE+A=="
         },
         "@jimp/plugin-mask@0.16.13": {
             "dependencies": [
-                "@babel/runtime@7.29.16",
+                "@babel/runtime@7.29.17",
                 "@jimp/custom@0.16.13",
                 "@jimp/utils@0.16.13"
             ],
             "integrity": "sha512-wLRYKVBXql2GAYgt6FkTnCfE+q5NomM7Dlh0oIPGAoMBWDyTx0eYutRK6PlUrRK2yMHuroAJCglICTbxqGzowQ=="
         },
-        "@jimp/plugin-mask@2.2.2": {
+        "@jimp/plugin-mask@2.3.0": {
             "dependencies": [
-                "@jimp/types@2.2.2",
+                "@jimp/types@2.3.0",
                 "zod@4.6.7"
             ],
-            "integrity": "sha512-IH27Vyexq73eor/IMRXU0IQHcHszxF/Mrr/mqU8bd8spzCwNQpqjQ/dCJxIXasRRqWgVuhTNFjbqDj+UA8AVOg=="
+            "integrity": "sha512-42NKsNYME/WxFsCKbl8gzdDFPPIK6yc/RAPoENeqXKqP9dhQP3WUTtSA2ibcYXEnmiOiaeIrpr8wXM7gYqI9sg=="
         },
-        "@jimp/plugin-morphology@2.2.2": {
+        "@jimp/plugin-morphology@2.3.0": {
             "dependencies": [
-                "@jimp/types@2.2.2",
+                "@jimp/types@2.3.0",
                 "zod@4.6.7"
             ],
-            "integrity": "sha512-xgSVPBUzD2zwlntgWHGPJUxXCmFbVxgoDMrCHQgVCVxvUwTpXC70vZmCmsbEt7Jdi1r5Pthjxvdf5ckTZvphSA=="
+            "integrity": "sha512-bkpgDWi4R34nRZQ9kDplD0E95yEMXmMyFys3iupGzsmjkyGsx0vtGkYGaGqaNxGSVMPgHombuIaCoqjsCNDdZg=="
         },
         "@jimp/plugin-normalize@0.16.13": {
             "dependencies": [
-                "@babel/runtime@7.29.16",
+                "@babel/runtime@7.29.17",
                 "@jimp/custom@0.16.13",
                 "@jimp/utils@0.16.13"
             ],
@@ -460,22 +460,22 @@
         },
         "@jimp/plugin-print@0.16.13": {
             "dependencies": [
-                "@babel/runtime@7.29.16",
+                "@babel/runtime@7.29.17",
                 "@jimp/custom@0.16.13",
-                "@jimp/plugin-blit@2.2.2",
+                "@jimp/plugin-blit@2.3.0",
                 "@jimp/utils@0.16.13",
                 "load-bmfont@1.4.2"
             ],
             "integrity": "sha512-0m6i3p01PGRkGAK9r53hDYrkyMq+tlhLOIbsSTmZyh6HLshUKlTB7eXskF5OpVd5ZUHoltlNc6R+ggvKIzxRFw=="
         },
-        "@jimp/plugin-print@2.2.2": {
+        "@jimp/plugin-print@2.3.0": {
             "dependencies": [
-                "@jimp/core@2.2.2",
-                "@jimp/js-jpeg@2.2.2",
-                "@jimp/js-png@2.2.2",
-                "@jimp/plugin-blit@2.2.2",
-                "@jimp/plugin-draw@2.2.2",
-                "@jimp/types@2.2.2",
+                "@jimp/core@2.3.0",
+                "@jimp/js-jpeg@2.3.0",
+                "@jimp/js-png@2.3.0",
+                "@jimp/plugin-blit@2.3.0",
+                "@jimp/plugin-draw@2.3.0",
+                "@jimp/types@2.3.0",
                 "buffer@6.0.3",
                 "opentype.js@2.0.0",
                 "parse-bmfont-ascii@1.0.6",
@@ -484,98 +484,98 @@
                 "simple-xml-to-json@1.2.7",
                 "zod@4.6.7"
             ],
-            "integrity": "sha512-dI1S6hqs2ZgHsiuRhj+7JfrzPhz4l6P67m+6k7wjMaXdcMpek+WvV40/7aibz8DIhPBoNuxH7AHGgKYMvX6yLQ=="
+            "integrity": "sha512-o4BkzP2eKlGyU1oH7JP0XAMBC78qgL1LrQq99R13AFDcYMJOEEWDVbahiV/KoK+AB7KwV3jeb356wPcmh4oT8g=="
         },
-        "@jimp/plugin-quantize@2.2.2": {
+        "@jimp/plugin-quantize@2.3.0": {
             "dependencies": [
                 "buffer@6.0.3",
                 "image-q@4.0.0",
                 "zod@4.6.7"
             ],
-            "integrity": "sha512-5+zIIYtOZfqrvUwC0lH9yACj9+YkxjwdSn115OpictruCWhwRMYBBdN27dwy4yeXQZ1p2b9lk8Hp03eF/TsYbQ=="
+            "integrity": "sha512-+eZ8FVmz30oTiBhjKUxhM62wCp0b7zZ6hbTV4MkruGtzXLICdejrzAvfpBbxGQCEejgfifQz3pmGLfKB848VpA=="
         },
         "@jimp/plugin-resize@0.16.13": {
             "dependencies": [
-                "@babel/runtime@7.29.16",
+                "@babel/runtime@7.29.17",
                 "@jimp/custom@0.16.13",
                 "@jimp/utils@0.16.13"
             ],
             "integrity": "sha512-qoqtN8LDknm3fJm9nuPygJv30O3vGhSBD2TxrsCnhtOsxKAqVPJtFVdGd/qVuZ8nqQANQmTlfqTiK9mVWQ7MiQ=="
         },
-        "@jimp/plugin-resize@2.2.2": {
+        "@jimp/plugin-resize@2.3.0": {
             "dependencies": [
-                "@jimp/core@2.2.2",
-                "@jimp/types@2.2.2",
+                "@jimp/core@2.3.0",
+                "@jimp/types@2.3.0",
                 "buffer@6.0.3",
                 "zod@4.6.7"
             ],
-            "integrity": "sha512-ZCb48zhciQ4Hh0saZTmMSEEIuVmQdqyDOFhkQVIhb7r8QMcSOeNLnaNfpaEbE14U4YcWw8Slu8thYSZLVyz+5Q=="
+            "integrity": "sha512-2Jo8paDklTHNCkZhFe+qG+4hg5auaaDUhm+j/RV8vn0X3dHF7VdCngGSfDxaCFajwMXZAqiJM0ATXxJ6hRcprQ=="
         },
         "@jimp/plugin-rotate@0.16.13": {
             "dependencies": [
-                "@babel/runtime@7.29.16",
+                "@babel/runtime@7.29.17",
                 "@jimp/custom@0.16.13",
-                "@jimp/plugin-blit@2.2.2",
-                "@jimp/plugin-crop@2.2.2",
-                "@jimp/plugin-resize@2.2.2",
+                "@jimp/plugin-blit@2.3.0",
+                "@jimp/plugin-crop@2.3.0",
+                "@jimp/plugin-resize@2.3.0",
                 "@jimp/utils@0.16.13"
             ],
             "integrity": "sha512-Ev+Jjmj1nHYw897z9C3R9dYsPv7S2/nxdgfFb/h8hOwK0Ovd1k/+yYS46A0uj/JCKK0pQk8wOslYBkPwdnLorw=="
         },
-        "@jimp/plugin-rotate@2.2.2": {
+        "@jimp/plugin-rotate@2.3.0": {
             "dependencies": [
-                "@jimp/core@2.2.2",
-                "@jimp/plugin-resize@2.2.2",
-                "@jimp/types@2.2.2",
-                "@jimp/utils@2.2.2",
+                "@jimp/core@2.3.0",
+                "@jimp/plugin-resize@2.3.0",
+                "@jimp/types@2.3.0",
+                "@jimp/utils@2.3.0",
                 "buffer@6.0.3",
                 "zod@4.6.7"
             ],
-            "integrity": "sha512-Ew+TJBEHeb3kDlK7TALkI0hb+YEOwF1myL0eP4lRUK2us81qNZsCGPkM8GWFHPy44gJhAI6uLg8xX4jSUJQPOg=="
+            "integrity": "sha512-r0Ie0ZVmSdt8cv/38UXKX7vGZhrTdnUatWstBpbMRPBeP386K7h1JKCr4ZFQV5Gy71e/PfyqZNNJfq7rAFFD1A=="
         },
         "@jimp/plugin-scale@0.16.13": {
             "dependencies": [
-                "@babel/runtime@7.29.16",
+                "@babel/runtime@7.29.17",
                 "@jimp/custom@0.16.13",
-                "@jimp/plugin-resize@2.2.2",
+                "@jimp/plugin-resize@2.3.0",
                 "@jimp/utils@0.16.13"
             ],
             "integrity": "sha512-05POQaEJVucjTiSGMoH68ZiELc7QqpIpuQlZ2JBbhCV+WCbPFUBcGSmE7w4Jd0E2GvCho/NoMODLwgcVGQA97A=="
         },
         "@jimp/plugin-shadow@0.16.13": {
             "dependencies": [
-                "@babel/runtime@7.29.16",
+                "@babel/runtime@7.29.17",
                 "@jimp/custom@0.16.13",
-                "@jimp/plugin-blur@2.2.2",
-                "@jimp/plugin-resize@2.2.2",
+                "@jimp/plugin-blur@2.3.0",
+                "@jimp/plugin-resize@2.3.0",
                 "@jimp/utils@0.16.13"
             ],
             "integrity": "sha512-nmu5VSZ9hsB1JchTKhnnCY+paRBnwzSyK5fhkhtQHHoFD5ArBQ/5wU8y6tCr7k/GQhhGq1OrixsECeMjPoc8Zw=="
         },
         "@jimp/plugin-threshold@0.16.13": {
             "dependencies": [
-                "@babel/runtime@7.29.16",
+                "@babel/runtime@7.29.17",
                 "@jimp/custom@0.16.13",
-                "@jimp/plugin-color@2.2.2",
-                "@jimp/plugin-resize@2.2.2",
+                "@jimp/plugin-color@2.3.0",
+                "@jimp/plugin-resize@2.3.0",
                 "@jimp/utils@0.16.13"
             ],
             "integrity": "sha512-+3zArBH0OE3Rhjm4HyAokMsZlIq5gpQec33CncyoSwxtRBM2WAhUVmCUKuBo+Lr/2/4ISoY4BWpHKhMLDix6cA=="
         },
-        "@jimp/plugin-threshold@2.2.2": {
+        "@jimp/plugin-threshold@2.3.0": {
             "dependencies": [
-                "@jimp/core@2.2.2",
-                "@jimp/plugin-color@2.2.2",
-                "@jimp/plugin-hash@2.2.2",
-                "@jimp/types@2.2.2",
-                "@jimp/utils@2.2.2",
+                "@jimp/core@2.3.0",
+                "@jimp/plugin-color@2.3.0",
+                "@jimp/plugin-hash@2.3.0",
+                "@jimp/types@2.3.0",
+                "@jimp/utils@2.3.0",
                 "zod@4.6.7"
             ],
-            "integrity": "sha512-E+4L5Jk3UcnNGiiXbPR4kOVPjkwJGN8CsZGpvWHV4Hze7BIWY2TGfXO2ofa6biXn5hMzHLEd4EeT4FfdQA5R7g=="
+            "integrity": "sha512-8oZ8pyGUHEH9kwQtcGPOZQ7uBU5CQ0XlkRq6sZc14lHIjmZ7ffjZ/7uRy2373fn+fRrOAufACFKbxioHuY06bQ=="
         },
         "@jimp/plugins@0.16.13": {
             "dependencies": [
-                "@babel/runtime@7.29.16",
+                "@babel/runtime@7.29.17",
                 "@jimp/custom@0.16.13",
                 "@jimp/plugin-blit@0.16.13",
                 "@jimp/plugin-blur@0.16.13",
@@ -604,22 +604,22 @@
         },
         "@jimp/png@0.16.13": {
             "dependencies": [
-                "@babel/runtime@7.29.16",
+                "@babel/runtime@7.29.17",
                 "@jimp/custom@0.16.13",
                 "@jimp/utils@0.16.13",
                 "pngjs@3.4.0"
             ],
             "integrity": "sha512-8cGqINvbWJf1G0Her9zbq9I80roEX0A+U45xFby3tDWfzn+Zz8XKDF1Nv9VUwVx0N3zpcG1RPs9hfheG4Cq2kg=="
         },
-        "@jimp/pngjs@2.2.2": {
+        "@jimp/pngjs@2.3.0": {
             "dependencies": [
                 "pako@3.0.3"
             ],
-            "integrity": "sha512-sbDmSbOV9rkxSzhM8X+aPJXuN1h8B/IV4aQUdFVGhCWTXel6jVDE/RajWDEyRgi0XDOJkXBEVJLLDmaN4KRpvQ=="
+            "integrity": "sha512-UnUwwjRS/xMGhp5rHi/ehb31HrlCjQjvbvlNbzI35l7UKzxq3e4Z4LpzUguLUKhB+D1NkVCrmThRV2bT537Pow=="
         },
         "@jimp/tiff@0.16.13": {
             "dependencies": [
-                "@babel/runtime@7.29.16",
+                "@babel/runtime@7.29.17",
                 "@jimp/custom@0.16.13",
                 "utif@2.0.1"
             ],
@@ -627,7 +627,7 @@
         },
         "@jimp/types@0.16.13": {
             "dependencies": [
-                "@babel/runtime@7.29.16",
+                "@babel/runtime@7.29.17",
                 "@jimp/bmp@0.16.13",
                 "@jimp/custom@0.16.13",
                 "@jimp/gif@0.16.13",
@@ -638,27 +638,27 @@
             ],
             "integrity": "sha512-mC0yVNUobFDjoYLg4hoUwzMKgNlxynzwt3cDXzumGvRJ7Kb8qQGOWJQjQFo5OxmGExqzPphkirdbBF88RVLBCg=="
         },
-        "@jimp/types@2.2.2": {
+        "@jimp/types@2.3.0": {
             "dependencies": [
                 "zod@4.6.7"
             ],
-            "integrity": "sha512-4O9a7AkAN8DlMLHzBOMdaKfGjhbvHDLCa0zT+ykKu3+gr4ZPCR5J2RUE7NFFaRkukxj9UKhQCGca6A1BAejrJg=="
+            "integrity": "sha512-GGjauMDpa+GrXzEyLQx3WrEHjOWyQV1zJPq5HWlaamE9O2SDrD72MOBUL2cbhldNtSYlWvvuxBdsjbotgbB4Eg=="
         },
         "@jimp/utils@0.16.13": {
             "dependencies": [
-                "@babel/runtime@7.29.16",
+                "@babel/runtime@7.29.17",
                 "regenerator-runtime@0.13.11"
             ],
             "integrity": "sha512-VyCpkZzFTHXtKgVO35iKN0sYR10psGpV6SkcSeV4oF7eSYlR8Bl6aQLCzVeFjvESF7mxTmIiI3/XrMobVrtxDA=="
         },
-        "@jimp/utils@2.2.2": {
+        "@jimp/utils@2.3.0": {
             "dependencies": [
-                "@jimp/types@2.2.2",
+                "@jimp/types@2.3.0",
                 "buffer@6.0.3",
                 "tinycolor2@1.6.0",
                 "zod@4.6.7"
             ],
-            "integrity": "sha512-GvCMfcliEzCLJvkhNsZz535zGBj4I1gGhQ2mcYOzw2bD17ZNkMIHrIQe8kU1kzTTxue2hbLBkZa+cxvdIm/0vg=="
+            "integrity": "sha512-VcU0CakABcAoPFbnw6jNOlMIPvZMYqNXreHqdmTvuHCyW2sT5Jjmqr9upQWRMgtyBRnJyf2jPJ1xkN2XwPD3KQ=="
         },
         "@jridgewell/sourcemap-codec@1.6.0": {
             "integrity": "sha512-T7jf+5zgsZHwNJ4lvQ7/aezbyk0nNX+zJVWpmHA7VYsEx7a7qr5Rg5IbtJFqkgze5Y2sruq1RUY8Q837Od7iFw=="
@@ -711,12 +711,12 @@
         "@protobufjs/utf8@1.1.2": {
             "integrity": "sha512-b1UQwcEZ4yCnMCD8DAL1VlbvBJE9/IX4FTIp7BG1xYpf29SLazLSrqUkj4w7Y5y7cCVP6E5tcqqcI0xemPkHug=="
         },
-        "@puppeteer/browsers@3.3.0": {
+        "@puppeteer/browsers@3.3.1": {
             "dependencies": [
                 "modern-tar@0.8.7",
                 "yargs@18.2.0"
             ],
-            "integrity": "sha512-ZiOVHQ5KmsinwZJMwRc/a3xsGHbi9dRuAyf2gq4i9J5vRaI4r7SSIaJUniF1JVClG+qNoVdtBBWfL08N9Oib6g=="
+            "integrity": "sha512-uPUGYSnpCmCbCgY+eGXeneCDeLmNOjNxeyyXhxPyYRg/E6ZKQqsNDB+njfrtFqRuv3I/n/Gt1xNc+yeqatR3Xw=="
         },
         "@resvg/resvg-js-android-arm-eabi@2.6.2": {
             "cpu": [
@@ -871,7 +871,7 @@
         },
         "@vue/compiler-core@3.3.8": {
             "dependencies": [
-                "@babel/parser@7.29.15",
+                "@babel/parser@7.29.17",
                 "@vue/shared@3.3.8",
                 "estree-walker@2.0.2",
                 "source-map-js@1.3.0"
@@ -887,7 +887,7 @@
         },
         "@vue/compiler-sfc@3.3.8": {
             "dependencies": [
-                "@babel/parser@7.29.15",
+                "@babel/parser@7.29.17",
                 "@vue/compiler-core@3.3.8",
                 "@vue/compiler-dom@3.3.8",
                 "@vue/compiler-ssr@3.3.8",
@@ -909,7 +909,7 @@
         },
         "@vue/reactivity-transform@3.3.8": {
             "dependencies": [
-                "@babel/parser@7.29.15",
+                "@babel/parser@7.29.17",
                 "@vue/compiler-core@3.3.8",
                 "@vue/shared@3.3.8",
                 "estree-walker@2.0.2",
@@ -999,14 +999,13 @@
         "await-to-js@3.0.0": {
             "integrity": "sha512-zJAaP9zxTcvTHRlejau3ZOY4V7SRpiByf3/dxx2uyKxxor19tpmpV2QRsTKikckwhaPmr2dVpxxMr7jOCYVp5g=="
         },
-        "axios@1.21.1": {
+        "axios@1.22.0": {
             "dependencies": [
                 "follow-redirects@1.16.3",
                 "form-data@4.0.6",
-                "https-proxy-agent@5.0.1",
-                "proxy-from-env@2.1.0"
+                "https-proxy-agent@5.0.1"
             ],
-            "integrity": "sha512-6eI5Q/Y4u/Um9dDlsRoq5pY2rxnUTv+L4PpLitnbk/i4jb3MxLZ5CsN5Ih3IysbeRYK4pR+P7qfMsOQl9fwwFQ=="
+            "integrity": "sha512-lVasoE0YvI6ep7jo1dAsukB7lV6VO7uqQZv03ylIc4g7Y2Vamnl0Fim+EBPgp24gUPgqbDXRAMvynAW4KK119g=="
         },
         "base64-js@1.5.1": {
             "integrity": "sha512-AKpaYlHn8t4SVbOHCy+b5+KKgvR4vrsD8vbvrbiQJps7fKDTkjkDry6ji0rUJjC0kzbNePLwzxq8iypo41qeWA=="
@@ -1509,7 +1508,7 @@
         "gcp-metadata@9.2.3": {
             "dependencies": [
                 "gaxios@8.3.3",
-                "google-logging-utils@2.2.0",
+                "google-logging-utils@2.3.0",
                 "json-bigint@1.0.0"
             ],
             "integrity": "sha512-d2OI/dJJ3IIaeOz3c9jvr5j5G5beI5fQzbgilNiWhDKGwvJN9o10Qub70NkbF6PNJSUoNKZ77JKYGz0Fs4+9Lg=="
@@ -1562,7 +1561,7 @@
                 "ecdsa-sig-formatter@1.0.11",
                 "gaxios@8.3.3",
                 "gcp-metadata@9.2.3",
-                "google-logging-utils@2.2.0",
+                "google-logging-utils@2.3.0",
                 "jws@4.0.1"
             ],
             "integrity": "sha512-RaYCDoeYIIFTRgH8hesSxqLrmtC2l+DB3cSCS/SN1TPGjI2VpPdJmF3bfRLUn8VvP/4I2Af9fsktw2f9SvVSVg=="
@@ -1581,8 +1580,8 @@
         "google-logging-utils@0.0.2": {
             "integrity": "sha512-NEgUnEcBiP5HrPzufUkBzJOD/Sxsco3rLNo1F1TNf7ieU8ryUzBhqba8r756CjLX7rn3fHl6iLEwPYuqpoKgQQ=="
         },
-        "google-logging-utils@2.2.0": {
-            "integrity": "sha512-Q6HuSEyoaxi0AgqUrOYb2gc77fDl4QugRoHpreI8VpW/VzPsoKyxjL8tGKLmZpWlvC1uVBXM85tykoQpCGBF5g=="
+        "google-logging-utils@2.3.0": {
+            "integrity": "sha512-LddFcBQB6H6RQKWRuhMSxLZ1SjWe/TkzN128IMBJhDRczZeQLLCZ4sqUbrAeXhcLhosVErU/j2Ba+oi3Snw7zA=="
         },
         "googleapis-common@7.2.0": {
             "dependencies": [
@@ -1704,7 +1703,7 @@
         },
         "jimp@0.16.13": {
             "dependencies": [
-                "@babel/runtime@7.29.16",
+                "@babel/runtime@7.29.17",
                 "@jimp/custom@0.16.13",
                 "@jimp/plugins@0.16.13",
                 "@jimp/types@0.16.13",
@@ -1712,42 +1711,42 @@
             ],
             "integrity": "sha512-Bxz8q7V4rnCky9A0ktTNGA9SkNFVWRHodddI/DaAWZJzF7sVUlFYKQ60y9JGqrKpi48ECA/TnfMzzc5C70VByA=="
         },
-        "jimp@2.2.2": {
+        "jimp@2.3.0": {
             "dependencies": [
-                "@jimp/core@2.2.2",
-                "@jimp/diff@2.2.2",
-                "@jimp/js-bmp@2.2.2",
-                "@jimp/js-gif@2.2.2",
-                "@jimp/js-ico@2.2.2",
-                "@jimp/js-jpeg@2.2.2",
-                "@jimp/js-png@2.2.2",
-                "@jimp/js-tiff@2.2.2",
-                "@jimp/plugin-blit@2.2.2",
-                "@jimp/plugin-blur@2.2.2",
-                "@jimp/plugin-border@2.2.2",
-                "@jimp/plugin-circle@2.2.2",
-                "@jimp/plugin-color@2.2.2",
-                "@jimp/plugin-contain@2.2.2",
-                "@jimp/plugin-cover@2.2.2",
-                "@jimp/plugin-crop@2.2.2",
-                "@jimp/plugin-displace@2.2.2",
-                "@jimp/plugin-dither@2.2.2",
-                "@jimp/plugin-draw@2.2.2",
-                "@jimp/plugin-fisheye@2.2.2",
-                "@jimp/plugin-flip@2.2.2",
-                "@jimp/plugin-hash@2.2.2",
-                "@jimp/plugin-lut@2.2.2",
-                "@jimp/plugin-mask@2.2.2",
-                "@jimp/plugin-morphology@2.2.2",
-                "@jimp/plugin-print@2.2.2",
-                "@jimp/plugin-quantize@2.2.2",
-                "@jimp/plugin-resize@2.2.2",
-                "@jimp/plugin-rotate@2.2.2",
-                "@jimp/plugin-threshold@2.2.2",
-                "@jimp/types@2.2.2",
-                "@jimp/utils@2.2.2"
+                "@jimp/core@2.3.0",
+                "@jimp/diff@2.3.0",
+                "@jimp/js-bmp@2.3.0",
+                "@jimp/js-gif@2.3.0",
+                "@jimp/js-ico@2.3.0",
+                "@jimp/js-jpeg@2.3.0",
+                "@jimp/js-png@2.3.0",
+                "@jimp/js-tiff@2.3.0",
+                "@jimp/plugin-blit@2.3.0",
+                "@jimp/plugin-blur@2.3.0",
+                "@jimp/plugin-border@2.3.0",
+                "@jimp/plugin-circle@2.3.0",
+                "@jimp/plugin-color@2.3.0",
+                "@jimp/plugin-contain@2.3.0",
+                "@jimp/plugin-cover@2.3.0",
+                "@jimp/plugin-crop@2.3.0",
+                "@jimp/plugin-displace@2.3.0",
+                "@jimp/plugin-dither@2.3.0",
+                "@jimp/plugin-draw@2.3.0",
+                "@jimp/plugin-fisheye@2.3.0",
+                "@jimp/plugin-flip@2.3.0",
+                "@jimp/plugin-hash@2.3.0",
+                "@jimp/plugin-lut@2.3.0",
+                "@jimp/plugin-mask@2.3.0",
+                "@jimp/plugin-morphology@2.3.0",
+                "@jimp/plugin-print@2.3.0",
+                "@jimp/plugin-quantize@2.3.0",
+                "@jimp/plugin-resize@2.3.0",
+                "@jimp/plugin-rotate@2.3.0",
+                "@jimp/plugin-threshold@2.3.0",
+                "@jimp/types@2.3.0",
+                "@jimp/utils@2.3.0"
             ],
-            "integrity": "sha512-FhZB3FHuQyyuAcB8WTp1T/k3uF1EKCO2gYod7Z1e7ME3JPNgrgMELciXeYqLHcNQlUCN2hYjX5Y2V7mna+a4ug=="
+            "integrity": "sha512-lkhbg2SnkwwvCXT3HW5WbG1D4GKpK7tVrG852mnLvEuNcPDZ5DEDqK8N7UofDZ61ITR1uRlRmOwDIu6WIlShmw=="
         },
         "jpeg-js@0.4.4": {
             "integrity": "sha512-WZzeDOEtTOBK4Mdsar0IqEU5sMr3vSV2RqkAIzUEV2BHnUfKGyswWFPFwK5EeDo93K3FohSHbLAjj0s1Wzd+dg=="
@@ -1979,8 +1978,8 @@
             ],
             "integrity": "sha512-uJXkLZVuyaMg1qNbMbGQ6YzNzyOD+NLxYyxIJocPTKTVECPDokOiCZA686jTLXHMUnV34uY/lcUSJ+/5fhY43A=="
         },
-        "nodemailer@10.6.2": {
-            "integrity": "sha512-YZFYjE+wUnu1/lCmB/maoHrU2S1WEsHX+1+91CBX4YCEuvr+Gh/ZJ0GWlaaUJ0iMfzKwYEBXfOK4YO5QLEbRMw=="
+        "nodemailer@10.6.3": {
+            "integrity": "sha512-Dv3Q5hYfKOhVzrs6NeJDJm29wurE9pgoVLu7u/o7yvyRQxh1TFTVMPmBtgAZA7SS3SP2nC3RcwMf7vgxlyc21g=="
         },
         "object-inspect@1.14.0": {
             "integrity": "sha512-IVgHNlp/jwQX271+Xzoq9LZNTWXxZK+cEOrGBOBxXNbn7fapnZ+Ts6TVMgNOuAezwG2wdtnMX97tTPK6VEnuOQ=="
@@ -2112,33 +2111,30 @@
             ],
             "integrity": "sha512-5nnx0yGyVUcY6t9RnWcARWtwT9F1D8O9rt08htPvnd49W1IgZtmLkhu9WfMzQj1cFxjHIO6connUNVW5k7AVyQ=="
         },
-        "proxy-from-env@2.1.0": {
-            "integrity": "sha512-cJ+oHTW1VAEa8cJslgmUZrc+sjRKgAKl3Zyse6+PV38hZe/V6Z14TbCuXcan9F9ghlz4QrFr2c92TNF82UkYHA=="
-        },
         "punycode@2.3.1": {
             "integrity": "sha512-vYt7UD1U9Wg6138shLtLOvdAu+8DsC/ilFtEVHcH+wydcSpNE20AfSOduf6MkRFahL5FY7X1oU7nKVZFtfq8Fg=="
         },
-        "puppeteer-core@25.19.0": {
+        "puppeteer-core@26.0.0": {
             "dependencies": [
-                "@puppeteer/browsers@3.3.0",
+                "@puppeteer/browsers@3.3.1",
                 "chromium-bidi@157.0.8090-0",
                 "devtools-protocol@0.0.1724436",
                 "typed-query-selector@2.12.4",
                 "webdriver-bidi-protocol@1.0.2",
                 "ws@8.23.1"
             ],
-            "integrity": "sha512-F4pw8kpSczJS3TCHBw7/qskDxv4cMj09oOv7BwhHGYOerxLF1Sk2t4tpWlLvy6Vx/mM6TuqkDj4j0j3PRN1FiA=="
+            "integrity": "sha512-GNnGKv4g7uXepoXMsQGt8ghgongs9MKF/lzN5RDlbpEY0IOY9G46NfHZmw1IcEUyB9ufeAZh+PZ6NdvJkHzvBQ=="
         },
-        "puppeteer@25.19.0": {
+        "puppeteer@26.0.0": {
             "dependencies": [
-                "@puppeteer/browsers@3.3.0",
+                "@puppeteer/browsers@3.3.1",
                 "chromium-bidi@157.0.8090-0",
                 "devtools-protocol@0.0.1724436",
                 "lilconfig@3.1.5",
-                "puppeteer-core@25.19.0",
+                "puppeteer-core@26.0.0",
                 "typed-query-selector@2.12.4"
             ],
-            "integrity": "sha512-38yJg6bAi6TOfQr/UTKllIVfm5zMWxBzURETCF3mzSylKQr9yUMyLz7YMl2yJCgfkJfhRl+j0qeKtm++X4J68w=="
+            "integrity": "sha512-68uLqSYpk1DZ2sSjmlrmnPIACEbyRYSyuKOhl0pCFXcR49wZ5YzaAHBdBnUMwOGj4JBQZcuzWg0+Xz9MLy5F0w=="
         },
         "qs@6.17.1": {
             "dependencies": [
@@ -2283,7 +2279,7 @@
         },
         "sonos@1.14.4": {
             "dependencies": [
-                "axios@1.21.1",
+                "axios@1.22.0",
                 "debug@4.4.3",
                 "xml2js@0.5.0"
             ],
@@ -2590,14 +2586,14 @@
         "helmet": "helmet@8.3.0",
         "highlight.js": "highlight.js@11.12.0",
         "http": "http@0.0.1-security",
-        "jimp": "jimp@2.2.2",
+        "jimp": "jimp@2.3.0",
         "jsonwebtoken": "jsonwebtoken@9.0.3",
         "mime": "mime@1.6.0",
         "mongodb": "mongodb@6.3.0",
         "mustache": "mustache@4.2.0",
         "net-snmp": "net-snmp@3.29.3",
-        "nodemailer": "nodemailer@10.6.2",
-        "puppeteer": "puppeteer@25.19.0",
+        "nodemailer": "nodemailer@10.6.3",
+        "puppeteer": "puppeteer@26.0.0",
         "sonos": "sonos@1.14.4",
         "stripe": "stripe@14.12.0",
         "svg2img": "svg2img@1.0.0-beta.2",
