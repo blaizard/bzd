@@ -24,7 +24,7 @@ const SHEET = MCU_SHEET_NAME;
 
 export const McuSheet = () => (
 	<>
-		<subcircuit
+		<group
 			name="esp32s3"
 			schTitle="ESP32-S3-WROOM-1-N8R2"
 			schX="5"
@@ -33,35 +33,7 @@ export const McuSheet = () => (
 			pcbX={16}
 			pcbY={5}
 			pcbPositionMode="relative_to_board_anchor"
-			exposedNets={[
-				"EPD_BUSY",
-				"EPD_CS",
-				"EPD_DC",
-				"EPD_DIN",
-				"EPD_RST",
-				"EPD_SCLK",
-				"GND",
-				"I2C_SCL",
-				"I2C_SDA",
-				"P3V3",
-				"PORT_PWR_FLT",
-				"RS485_DE1",
-				"RS485_DE2",
-				"RS485_DE3",
-				"RS485_DE4",
-				"RS485_RE1",
-				"RS485_RE2",
-				"RS485_RE3",
-				"RS485_RE4",
-				"RS485_RX",
-				"RS485_TX",
-				"SD_CLK",
-				"SD_CMD",
-				"SD_D0",
-				"USB_DN",
-				"USB_DP",
-				"VBUS_PRESENT",
-			]}
+			schMaxTraceDistance="0.1"
 		>
 			<schematicbox
 				{...espBox}
@@ -153,9 +125,9 @@ export const McuSheet = () => (
 					GND_40: "net.GND",
 					GND_41: "net.GND",
 				}} noConnect={["IO3", "IO35", "IO36", "IO37", "RXD0", "TXD0"]} />
-			<capacitor {...cap10u25v} layer="bottom" name="C6" schX={-4.62} schY={3.6} schRotation={-90} connections={{ pin1: "net.P3V3", pin2: "net.GND" }} />
-			<capacitor {...cap100n50v} layer="bottom" name="C7" schX={-3.97} schY={2.2} schRotation={-90} connections={{ pin1: "net.P3V3", pin2: "net.GND" }} />
-			<capacitor {...cap1u50v} layer="bottom" name="C8" schX={-4.62} schY={0.8} schRotation={-90} connections={{ pin1: "net.EN", pin2: "net.GND" }} />
+			<capacitor {...cap10u25v} layer="bottom" name="C6" schX={-4.62} schY={2.9} schRotation={-90} connections={{ pin1: "net.P3V3", pin2: "net.GND" }} />
+			<capacitor {...cap100n50v} layer="bottom" name="C7" schX={-3.97} schY={1.7} schRotation={-90} connections={{ pin1: "net.P3V3", pin2: "net.GND" }} />
+			<capacitor {...cap1u50v} layer="bottom" name="C8" schX={-4.62} schY={0.2} schRotation={-90} connections={{ pin1: "net.EN", pin2: "net.GND" }} />
 			<crystal {...crystal32k} layer="bottom" name="Y1" schX={-3.81} schY={-2.8} pcbX={3} pcbY={-5} frequency="32.768kHz" loadCapacitance="12.5pF" pinVariant="two_pin" connections={{ pin1: "net.XTAL_32K_P", pin2: "net.XTAL_32K_N" }} />
 			<capacitor {...cap20p50v} layer="bottom" name="C42" schX={-5.98} schY={-1.6} schRotation={-90} connections={{ pin1: "net.XTAL_32K_P", pin2: "net.GND" }} />
 			<capacitor {...cap20p50v} layer="bottom" name="C43" schX={-5.8} schY={-4} schRotation={-90} connections={{ pin1: "net.XTAL_32K_N", pin2: "net.GND" }} />
@@ -166,8 +138,8 @@ export const McuSheet = () => (
 			<resistor {...res10k_1pct} layer="bottom" name="R13" schX={-2.8} schY={-1.2} schRotation={-90} connections={{ pin1: "net.IO46", pin2: "net.GND" }} />
 			<pushbutton {...switchTs1088} layer="bottom" name="SW1" schX={4.4} schY={0.6} connections={{ pin1: "net.EN", pin2: "net.GND" }} />
 			<pushbutton {...switchTs1088} layer="bottom" name="SW2" schX={4.4} schY={-1} connections={{ pin1: "net.BOOT", pin2: "net.GND" }} />
-		</subcircuit>
-		<subcircuit
+		</group>
+		<group
 			name="temperatureSensor"
 			schTitle="TEMPERATURE SENSOR (TMP1075)"
 			schX="-10"
@@ -176,7 +148,7 @@ export const McuSheet = () => (
 			pcbX={18}
 			pcbY={-8}
 			pcbPositionMode="relative_to_board_anchor"
-			exposedNets={["GND", "I2C_SCL", "I2C_SDA", "P3V3"]}
+			schMaxTraceDistance="0.1"
 		>
 			<schematicbox
 				{...tempBox}
@@ -210,8 +182,8 @@ export const McuSheet = () => (
 			<resistor {...res4k7_1pct} layer="bottom" name="R34" schRotation={-90} schX={0.62} schY={2.44} connections={{ pin1: "net.P3V3", pin2: "net.I2C_SDA" }} />
 			<resistor {...res4k7_1pct} layer="bottom" name="R35" schRotation={-90} schX={-2.44} schY={2.44} connections={{ pin1: "net.P3V3", pin2: "net.I2C_SCL" }} />
 			<capacitor {...cap100n50v} layer="bottom" name="C41" schRotation={-90} schX={-3.21} schY={0.48} connections={{ pin1: "net.P3V3", pin2: "net.GND" }} />
-		</subcircuit>
-		<subcircuit
+		</group>
+		<group
 			name="sdNand"
 			schTitle="SD NAND 128MB (MKDV1GCL-ABF)"
 			schX="-10"
@@ -220,7 +192,7 @@ export const McuSheet = () => (
 			pcbX={15}
 			pcbY={-23}
 			pcbPositionMode="relative_to_board_anchor"
-			exposedNets={["GND", "P3V3", "SD_CLK", "SD_CMD", "SD_D0"]}
+			schMaxTraceDistance="0.1"
 		>
 			<schematicbox
 				{...sdBox}
@@ -252,7 +224,7 @@ export const McuSheet = () => (
 					DAT1: "net.SD_D1",
 					VDD: "net.P3V3",
 				}} />
-			<resistor {...res10k_1pct} layer="bottom" name="R38" pcbX={0} pcbY={-6} schX={-4.4} schY={-1.6} schRotation={-90} connections={{ pin1: "net.P3V3", pin2: "net.SD_CMD" }} />
+			<resistor {...res10k_1pct} layer="bottom" name="R38" pcbX={0} pcbY={-6} schX={1.5} schY={1.0} schRotation={-90} connections={{ pin1: "net.P3V3", pin2: "net.SD_CMD" }} />
 			<resistor {...res10k_1pct} layer="bottom" name="R39" pcbX={3} pcbY={-6} schX={-2.9} schY={-1.6} schRotation={-90} connections={{ pin1: "net.P3V3", pin2: "net.SD_D0" }} />
 			<resistor {...res10k_1pct} layer="bottom" name="R40" schX={-1.4} schY={-1.6} schRotation={-90} connections={{ pin1: "net.P3V3", pin2: "net.SD_D1" }} />
 			<resistor {...res10k_1pct} layer="bottom" name="R41" schX={0.1} schY={-1.6} schRotation={-90} connections={{ pin1: "net.P3V3", pin2: "net.SD_D2" }} />
@@ -260,6 +232,6 @@ export const McuSheet = () => (
 			<resistor {...res22_1pct} layer="bottom" name="R43" schX={4.4} schY={2.6} schRotation={-90} connections={{ pin1: "net.SD_CLK", pin2: "net.SD_CLK_N" }} />
 			<capacitor {...cap4u7_50v} layer="bottom" name="C47" schX={4.0} schY={0.4} schRotation={-90} connections={{ pin1: "net.P3V3", pin2: "net.GND" }} />
 			<capacitor {...cap100n50v} layer="bottom" name="C48" schX={4.65} schY={-0.7} schRotation={-90} connections={{ pin1: "net.P3V3", pin2: "net.GND" }} />
-		</subcircuit>
+		</group>
 	</>
 );

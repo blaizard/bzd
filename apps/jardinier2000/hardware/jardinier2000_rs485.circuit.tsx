@@ -27,7 +27,7 @@ type Rs485PortProps = {
 };
 
 export const Rs485Port = ({ index, name, schX, schY, pcbX, pcbY }: Rs485PortProps) => (
-	<subcircuit
+	<group
 		name={name}
 		schTitle={`PORT ${index}`}
 		schSheetName={SHEET}
@@ -36,18 +36,7 @@ export const Rs485Port = ({ index, name, schX, schY, pcbX, pcbY }: Rs485PortProp
 		pcbX={pcbX}
 		pcbY={pcbY}
 		pcbPositionMode="relative_to_board_anchor"
-		exposedNets={[
-			"GND",
-			"P3V3",
-			"PORT_5V",
-			`PORT_5V_P${index}`,
-			`RS485_A${index}`,
-			`RS485_B${index}`,
-			`RS485_DE${index}`,
-			`RS485_RE${index}`,
-			"RS485_RX",
-			"RS485_TX",
-		]}
+		schMaxTraceDistance="0.1"
 	>
 		<schematicbox
 			{...portBox}
@@ -58,10 +47,10 @@ export const Rs485Port = ({ index, name, schX, schY, pcbX, pcbY }: Rs485PortProp
 			titleColor="#006464"
 			strokeStyle="dashed"
 		/>
-		<Description text="RS-485 slave link + 5 V; one shared receive line, firmware enables one receiver at a time." box={portBox} />
+		<Description text="RS-485 slave link + 5 V; one shared receive line, firmware enables one receiver at a time." box={portBox} position="above" />
 		{/* Resettable fuse on the bidirectional port 5V line. */}
-		<fuse {...ptc2a} layer="bottom" name={`F${1 + index}`} pcbX={0} pcbY={4} schX={0.25} schY={-2.52} currentRating="2A" voltageRating="16V" connections={{ pin1: "net.PORT_5V", pin2: `net.PORT_5V_P${index}` }} />
-		<chip {...sp3485} layer="bottom" name={`U${3 + index}`} pcbX={-5.5} pcbY={0} schX={-0.26} schY={0} pinLabels={{
+		<fuse {...ptc2a} layer="bottom" name={`F${1 + index}`} pcbX={0} pcbY={4} schX={0.10} schY={-2.52} currentRating="2A" voltageRating="16V" connections={{ pin1: "net.PORT_5V", pin2: `net.PORT_5V_P${index}` }} />
+		<chip {...sp3485} layer="bottom" name={`U${3 + index}`} pcbX={-5.5} pcbY={0} schX={-0.50} schY={0} pinLabels={{
 				pin1: "RO",
 				pin2: "RE",
 				pin3: "DE",
@@ -80,7 +69,7 @@ export const Rs485Port = ({ index, name, schX, schY, pcbX, pcbY }: Rs485PortProp
 				B: `net.RS485_B${index}`,
 				VCC: "net.P3V3",
 			}} />
-		<chip {...tvsPsm712} layer="bottom" name={`D${11 + index}`} pcbX={5.5} pcbY={4.2} schX={3.67} schY={-0.1} pinLabels={{
+		<chip {...tvsPsm712} layer="bottom" name={`D${11 + index}`} pcbX={5.5} pcbY={4.2} schX={4.3} schY={0.9} pinLabels={{
 				pin1: "IO1",
 				pin2: "IO2",
 				pin3: "GND",
@@ -89,12 +78,12 @@ export const Rs485Port = ({ index, name, schX, schY, pcbX, pcbY }: Rs485PortProp
 				IO2: `net.RS485_B${index}`,
 				GND: "net.GND",
 			}} />
-		<diode {...tvsSmbj65ca} layer="bottom" name={`D${index}`} schRotation={90} pcbX={5.5} pcbY={-3.5} schX={2.28} schY={-2.44} variant="tvs" pinLabels={{ pin1: "anode", pin2: "cathode" }} connections={{ cathode: `net.PORT_5V_P${index}`, anode: "net.GND" }} />
-		<resistor {...res120_1pct} layer="bottom" name={`R${13 + index}`} pcbX={0} pcbY={0} schX={2.205} schY={2.14} connections={{ pin1: `net.RS485_A${index}`, pin2: `net.RS485_B${index}` }} />
-		<resistor {...res10k_1pct} layer="bottom" name={`R${17 + index}`} schRotation={-90} pcbX={-5.5} pcbY={5.0} schX={-2.61} schY={-0.735} connections={{ pin1: `net.RS485_DE${index}`, pin2: "net.GND" }} />
-		<capacitor {...cap100u16v} layer="bottom" name={`C${16 + index}`} schRotation={-90} pcbX={5.5} pcbY={0.5} schX={5.7} schY={-2.0} connections={{ pin1: `net.PORT_5V_P${index}`, pin2: "net.GND" }} />
-		<capacitor {...cap100n50v} layer="bottom" name={`C${20 + index}`} schRotation={-90} pcbX={0} pcbY={-4.8} schX={0.395} schY={2.52} connections={{ pin1: "net.P3V3", pin2: "net.GND" }} />
-		<capacitor {...cap1u50v} layer="bottom" name={`C${36 + index}`} schRotation={-90} pcbX={-5.5} pcbY={-4.8} schX={4.7} schY={-2.0} connections={{ pin1: `net.PORT_5V_P${index}`, pin2: "net.GND" }} />
+		<diode {...tvsSmbj65ca} layer="bottom" name={`D${index}`} schRotation={90} pcbX={5.5} pcbY={-3.5} schX={2.80} schY={-2.44} variant="tvs" pinLabels={{ pin1: "anode", pin2: "cathode" }} connections={{ cathode: `net.PORT_5V_P${index}`, anode: "net.GND" }} />
+		<resistor {...res120_1pct} layer="bottom" name={`R${13 + index}`} pcbX={0} pcbY={0} schX={2.32} schY={2.14} connections={{ pin1: `net.RS485_A${index}`, pin2: `net.RS485_B${index}` }} />
+		<resistor {...res10k_1pct} layer="bottom" name={`R${17 + index}`} schRotation={-90} pcbX={-5.5} pcbY={5.0} schX={-3.50} schY={-0.735} connections={{ pin1: `net.RS485_DE${index}`, pin2: "net.GND" }} />
+		<capacitor {...cap100u16v} layer="bottom" name={`C${16 + index}`} schRotation={-90} pcbX={5.5} pcbY={0.5} schX={6.20} schY={-2.0} connections={{ pin1: `net.PORT_5V_P${index}`, pin2: "net.GND" }} />
+		<capacitor {...cap100n50v} layer="bottom" name={`C${20 + index}`} schRotation={-90} pcbX={0} pcbY={-4.8} schX={0.285} schY={1.70} connections={{ pin1: "net.P3V3", pin2: "net.GND" }} />
+		<capacitor {...cap1u50v} layer="bottom" name={`C${36 + index}`} schRotation={-90} pcbX={-5.5} pcbY={-4.8} schX={4.40} schY={-2.0} connections={{ pin1: `net.PORT_5V_P${index}`, pin2: "net.GND" }} />
 		{/* Angled M8 socket: the body overhangs the board edge so the barrel reaches the enclosure panel. */}
 		<connector
 			{...m8Connector} layer="bottom"
@@ -115,7 +104,7 @@ export const Rs485Port = ({ index, name, schX, schY, pcbX, pcbY }: Rs485PortProp
 				B: `net.RS485_B${index}`,
 			}}
 		/>
-	</subcircuit>
+	</group>
 );
 
 type RxCombinerProps = {
@@ -124,7 +113,7 @@ type RxCombinerProps = {
 };
 
 export const RxCombiner = ({ schX, schY }: RxCombinerProps) => (
-	<subcircuit
+	<group
 		name="rxCombiner"
 		schTitle="RX COMBINER"
 		schSheetName={SHEET}
@@ -133,7 +122,7 @@ export const RxCombiner = ({ schX, schY }: RxCombinerProps) => (
 		pcbX={12}
 		pcbY={-10}
 		pcbPositionMode="relative_to_board_anchor"
-		exposedNets={["P3V3", "RS485_RE1", "RS485_RE2", "RS485_RE3", "RS485_RE4", "RS485_RX"]}
+		schMaxTraceDistance="0.1"
 	>
 		<schematicbox
 			{...rxBox}
@@ -150,7 +139,7 @@ export const RxCombiner = ({ schX, schY }: RxCombinerProps) => (
 		<resistor {...res10k_1pct} layer="bottom" name="R55" schX={0.8} schY={1.2} schRotation={-90} connections={{ pin1: "net.P3V3", pin2: "net.RS485_RE3" }} />
 		<resistor {...res10k_1pct} layer="bottom" name="R56" schX={2.4} schY={1.2} schRotation={-90} connections={{ pin1: "net.P3V3", pin2: "net.RS485_RE4" }} />
 		<resistor {...res10k_1pct} layer="bottom" name="R22" schX={0} schY={-1.6} schRotation={-90} connections={{ pin1: "net.P3V3", pin2: "net.RS485_RX" }} />
-	</subcircuit>
+	</group>
 );
 
 export const RS485_SHEET_NAME = SHEET;

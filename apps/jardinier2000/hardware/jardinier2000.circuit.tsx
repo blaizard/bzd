@@ -1,6 +1,6 @@
 // Board source of truth (the KiCad sheets are no longer kept in sync).
 // Each schematic sheet lives in its own file, subcircuits mirror the dashed functional boxes.
-// Schematic + PCB placement port: the board is 100 x 60 mm, 2 layers.
+// Schematic + PCB placement port: the board is 96.62 x 56.24 mm (GDEY0397T81P outline), 2 layers.
 // Routing is disabled until the placement is finalized.
 // schX/schY use tscircuit schematic units (1 unit ~= 9.24 mm).
 // PCB coordinates are in mm, relative to the board center (0, 0).
@@ -11,7 +11,7 @@ import { PowerSheet, POWER_SHEET_NAME } from "./jardinier2000_power.circuit";
 import { Rs485Sheet, RS485_SHEET_NAME } from "./jardinier2000_rs485.circuit";
 
 export default () => (
-	<board width="100mm" height="60mm" routingDisabled partsEngineDisabled>
+	<board width="96.62mm" height="56.24mm" routingDisabled partsEngineDisabled>
 		<schematicsheet name={POWER_SHEET_NAME} displayName="Power" sheetSize="ANSI_B" />
 		<schematicsheet name={MCU_SHEET_NAME} displayName="MCU / Storage" sheetSize="ANSI_B" />
 		<schematicsheet name={RS485_SHEET_NAME} displayName="RS-485 HUB (4 PORTS)" sheetSize="ANSI_B" />
@@ -61,8 +61,8 @@ export default () => (
 		<net name="VBUS" isPowerNet />
 		<net name="VBUS_PRESENT" />
 		<net name="VSYS" isPowerNet />
-		<net name="VGH" />
-		<net name="VGL" />
+		<net name="VGH" isPowerNet />
+		<net name="VGL" isPowerNet />
 		<PowerSheet />
 		<McuSheet />
 		<Rs485Sheet />

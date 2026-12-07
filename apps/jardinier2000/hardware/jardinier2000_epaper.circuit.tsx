@@ -16,13 +16,13 @@ import { res2r2_1pct } from "./parts/res_2r2_1pct";
 const SHEET = '3.97" E-PAPER (SSD1677)';
 
 const boostBox = { schX: -0.9, schY: 1.4, width: 10.1, height: 7.0 };
-const panelBox = { schX: -0.1, schY: 0.45, width: 9.25, height: 7.7 };
+const panelBox = { schX: 0.6, schY: 0.45, width: 10.6, height: 7.7 };
 
 export const EPAPER_SHEET_NAME = SHEET;
 
 export const EpaperSheet = () => (
 	<>
-		<subcircuit
+		<group
 			name="boostPowerStage"
 			schTitle="BOOST POWER STAGE"
 			schX="-10"
@@ -31,14 +31,7 @@ export const EpaperSheet = () => (
 			pcbX={-34}
 			pcbY={-18}
 			pcbPositionMode="relative_to_board_anchor"
-			exposedNets={[
-				"GDR",
-				"GND",
-				"P3V3",
-				"RESE",
-				"VGH",
-				"VGL",
-			]}
+			schMaxTraceDistance="0.1"
 		>
 			<schematicbox
 				{...boostBox}
@@ -58,12 +51,10 @@ export const EpaperSheet = () => (
 			<diode {...diodeB5819w} layer="bottom" name="D9" schX={-0.2} schY={2.6} schRotation={90} variant="schottky" pinLabels={{ pin1: "cathode", pin2: "anode" }} connections={{ cathode: "net.VGH", anode: "net.D9_SW" }} />
 			<diode {...diodeB5819w} layer="bottom" name="D10" schX={0.9} schY={-0.8} schRotation={-90} variant="schottky" pinLabels={{ pin1: "cathode", pin2: "anode" }} connections={{ cathode: "net.GND", anode: "net.D10_A" }} />
 			<diode {...diodeB5819w} layer="bottom" name="D11" schX={-1.6} schY={-0.6} schRotation={-90} variant="schottky" pinLabels={{ pin1: "cathode", pin2: "anode" }} connections={{ cathode: "net.D10_A", anode: "net.VGL" }} />
-			<capacitor {...cap4u7_50v} layer="bottom" name="C30" schX={0.9} schY={3.8} schRotation={-90} connections={{ pin1: "net.VGH", pin2: "net.GND" }} />
-			<capacitor {...cap4u7_50v} layer="bottom" name="C31" schX={1.8} schY={1.5} schRotation={-90} connections={{ pin1: "net.VGL", pin2: "net.GND" }} />
 			<capacitor {...cap4u7_50v} layer="bottom" name="C35" schX={-0.1} schY={0.4} schOrientation="vertical" connections={{ pin1: "net.D9_SW", pin2: "net.D10_A" }} />
 			<capacitor {...cap4u7_50v} layer="bottom" name="C54" schX={3} schY={2.8} schRotation={-90} connections={{ pin1: "net.P3V3", pin2: "net.GND" }} />
-		</subcircuit>
-		<subcircuit
+		</group>
+		<group
 			name="panelInterface"
 			schTitle="PANEL INTERFACE (FPC 24P)"
 			schX="4"
@@ -74,20 +65,7 @@ export const EpaperSheet = () => (
 			pcbY={-10}
 			pcbPositionMode="relative_to_board_anchor"
 			layoutMode="none"
-			exposedNets={[
-				"EPD_BUSY",
-				"EPD_CS",
-				"EPD_DC",
-				"EPD_DIN",
-				"EPD_RST",
-				"EPD_SCLK",
-				"GDR",
-				"GND",
-				"P3V3",
-				"RESE",
-				"VGH",
-				"VGL",
-			]}
+			schMaxTraceDistance="0.1"
 		>
 			<schematicbox
 				{...panelBox}
@@ -153,7 +131,9 @@ export const EpaperSheet = () => (
 			<capacitor {...cap4u7_50v} layer="bottom" name="C33" schRotation={-90} schX={-0.2} schY={3.2} pcbX={4.5} pcbY={-8} connections={{ pin1: "net.VDHR", pin2: "net.GND" }} />
 			<capacitor {...cap4u7_50v} layer="bottom" name="C34" schRotation={-90} schX={1.4} schY={3.2} pcbX={13} pcbY={-8} connections={{ pin1: "net.VSL", pin2: "net.GND" }} />
 			<capacitor {...cap1u50v} layer="bottom" name="C36" schRotation={-90} schX={2.8} schY={1.6} pcbX={-8} pcbY={-5} connections={{ pin1: "net.VCOM", pin2: "net.GND" }} />
+			<capacitor {...cap4u7_50v} layer="bottom" name="C30" schX={4.3} schY={0.9} schRotation={-90} connections={{ pin1: "net.VGH", pin2: "net.GND" }} />
+			<capacitor {...cap4u7_50v} layer="bottom" name="C31" schX={4.3} schY={-2.5} schRotation={-90} connections={{ pin1: "net.VGL", pin2: "net.GND" }} />
 			<capacitor {...cap1u50v} layer="bottom" name="C55" schX={-3.25} schY={-0.4} schRotation={-90} pcbX={1} pcbY={-5} connections={{ pin1: "net.P3V3", pin2: "net.GND" }} />
-		</subcircuit>
+		</group>
 	</>
 );
