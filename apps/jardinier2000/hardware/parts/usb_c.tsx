@@ -13,7 +13,8 @@ const pinLabels = {
   pin22: ["DP1","A6"],
   pin23: ["DN2","B7"],
   pin24: ["CC1","A5"],
-  pin25: ["SBU2","B8"]
+  pin25: ["SBU2","B8"],
+  pin26: ["EH2"]
 } as const
 
 const pinAttributes = {
@@ -29,7 +30,8 @@ const pinAttributes = {
   pin22: {isPassive: true},
   pin23: {isPassive: true},
   pin24: {isPassive: true},
-  pin25: {isPassive: true}
+  pin25: {isPassive: true},
+  pin26: {isPassive: true, requiresGround: true}
 } satisfies NonNullable<ChipProps["pinAttributes"]>
 
 const footprint = (
@@ -49,7 +51,7 @@ const footprint = (
 <smtpad portHints={["pin24"]} pcbX="-1.250061mm" pcbY="2.0235672mm" width="0.2999994mm" height="0.999998mm" shape="rect" />
 <smtpad portHints={["pin25"]} pcbX="-1.749933mm" pcbY="2.0235672mm" width="0.2999994mm" height="0.999998mm" shape="rect" />
 <smtpad portHints={["pin13"]} pcbX="-5.624957mm" pcbY="-1.2238228mm" width="1.5500096mm" height="2.5999948mm" shape="rect" />
-<smtpad portHints={["pin13"]} pcbX="5.624957mm" pcbY="-1.1938508mm" width="1.5500096mm" height="2.5999948mm" shape="rect" />
+<smtpad portHints={["pin26"]} pcbX="5.624957mm" pcbY="-1.1938508mm" width="1.5500096mm" height="2.5999948mm" shape="rect" />
 <silkscreenpath route={[{"x":-5.139944000000014,"y":-1.481226399999855},{"x":-5.344999168268487,"y":-1.3962897682685025},{"x":-5.429935800000067,"y":-1.1912346000000298}]} />
 <silkscreenpath route={[{"x":-5.429935799999839,"y":-1.1712448000000677},{"x":-5.359640080175836,"y":-1.0015359198240503},{"x":-5.189931200000046,"y":-0.9312402000000475}]} />
 <silkscreenpath route={[{"x":5.140096399999948,"y":-1.482191599999851},{"x":5.345142588534941,"y":-1.3972639487211609},{"x":5.430088200000114,"y":-1.192225199999939}]} />

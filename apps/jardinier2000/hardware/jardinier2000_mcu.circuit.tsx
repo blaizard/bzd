@@ -1,7 +1,7 @@
 // MCU / storage schematic sheet.
 import { cap100n50v } from "./parts/cap_100n_50v";
 import { cap10u25v } from "./parts/cap_10u_25v";
-import { cap18p50v } from "./parts/cap_18p_50v";
+import { cap20p50v } from "./parts/cap_20p_50v";
 import { cap1u50v } from "./parts/cap_1u_50v";
 import { cap4u7_50v } from "./parts/cap_4u7_50v";
 import { crystal32k } from "./parts/crystal_32k";
@@ -14,7 +14,7 @@ import { switchTs1088 } from "./parts/switch_ts1088";
 import { tmp1075 } from "./parts/tmp1075";
 import { Description } from "./schematic_description";
 
-const espBox = { schX: -0.495, schY: 0.133, width: 14.01, height: 11.372 };
+const espBox = { schX: -0.75, schY: -0.2, width: 12.8, height: 9.8 };
 const tempBox = { schX: -1.105, schY: 1.132, width: 6.41, height: 5.865 };
 const sdBox = { schX: 0.125, schY: 0.6, width: 12.55, height: 7.6 };
 
@@ -72,9 +72,9 @@ export const McuSheet = () => (
 				titleColor="#006464"
 				strokeStyle="dashed"
 			/>
-			<Description text="Master controller for the hub, display, storage and sensors; RTC keeps time in deep sleep." box={espBox} />
+			<Description text="Master controller for the hub, display, storage and sensors; RTC keeps time in deep sleep." box={espBox} position="above" />
 			{/* ESP32-S3-WROOM-1-N8R2 */}
-			<chip {...esp32S3Wroom1} layer="bottom" name="U1" pcbX={17.2} pcbY={0} pcbRotation={270} pcbPositionMode="relative_to_group_anchor" pinLabels={{
+			<chip {...esp32S3Wroom1} layer="bottom" name="U1" schX={0} schY={0} pcbX={17.2} pcbY={0} pcbRotation={270} pcbPositionMode="relative_to_group_anchor" pinLabels={{
 					pin1: "GND_1",
 					pin2: "V3V3",
 					pin3: "EN",
@@ -131,17 +131,18 @@ export const McuSheet = () => (
 					IO13: "net.RS485_RE2",
 					IO39: "net.RS485_RE3",
 					IO40: "net.RS485_RE4",
+					IO41: "net.RS485_DE3",
+					IO42: "net.RS485_DE4",
 					IO8: "net.EPD_RST",
 					USB_DM: "net.USB_DN",
 					USB_DP: "net.USB_DP",
-					IO3: "net.IO3",
-					IO46: "net.RS485_DE4",
 					IO9: "net.EPD_DC",
 					IO10: "net.EPD_CS",
 					IO11: "net.EPD_DIN",
 					IO12: "net.EPD_SCLK",
 					IO14: "net.EPD_BUSY",
-					IO45: "net.RS485_DE3",
+					IO45: "net.IO45",
+					IO46: "net.IO46",
 					IO0: "net.BOOT",
 					IO2: "net.I2C_SCL",
 					IO1: "net.I2C_SDA",
@@ -151,18 +152,20 @@ export const McuSheet = () => (
 					IO38: "net.VBUS_PRESENT",
 					GND_40: "net.GND",
 					GND_41: "net.GND",
-				}} noConnect={["IO35", "IO36", "IO37", "IO41", "IO42", "RXD0", "TXD0"]} />
-			<capacitor {...cap10u25v} layer="bottom" name="C6" connections={{ pin1: "net.P3V3", pin2: "net.GND" }} />
-			<capacitor {...cap100n50v} layer="bottom" name="C7" connections={{ pin1: "net.P3V3", pin2: "net.GND" }} />
-			<capacitor {...cap1u50v} layer="bottom" name="C8" connections={{ pin1: "net.EN", pin2: "net.GND" }} />
-			<crystal {...crystal32k} layer="bottom" name="Y1" pcbX={3} pcbY={-5} frequency="32.768kHz" loadCapacitance="12.5pF" pinVariant="two_pin" connections={{ pin1: "net.XTAL_32K_P", pin2: "net.XTAL_32K_N" }} />
-			<capacitor {...cap18p50v} layer="bottom" name="C42" connections={{ pin1: "net.XTAL_32K_P", pin2: "net.GND" }} />
-			<capacitor {...cap18p50v} layer="bottom" name="C43" connections={{ pin1: "net.XTAL_32K_N", pin2: "net.GND" }} />
-			<resistor {...res10k_1pct} layer="bottom" name="R7" connections={{ pin1: "net.P3V3", pin2: "net.EN" }} />
-			<resistor {...res10k_1pct} layer="bottom" name="R8" connections={{ pin1: "net.P3V3", pin2: "net.BOOT" }} />
-			<resistor {...res10k_1pct} layer="bottom" name="R11" connections={{ pin1: "net.IO3", pin2: "net.GND" }} />
-			<pushbutton {...switchTs1088} layer="bottom" name="SW1" connections={{ pin1: "net.EN", pin2: "net.GND" }} />
-			<pushbutton {...switchTs1088} layer="bottom" name="SW2" connections={{ pin1: "net.BOOT", pin2: "net.GND" }} />
+				}} noConnect={["IO3", "IO35", "IO36", "IO37", "RXD0", "TXD0"]} />
+			<capacitor {...cap10u25v} layer="bottom" name="C6" schX={-4.62} schY={3.6} schRotation={-90} connections={{ pin1: "net.P3V3", pin2: "net.GND" }} />
+			<capacitor {...cap100n50v} layer="bottom" name="C7" schX={-3.97} schY={2.2} schRotation={-90} connections={{ pin1: "net.P3V3", pin2: "net.GND" }} />
+			<capacitor {...cap1u50v} layer="bottom" name="C8" schX={-4.62} schY={0.8} schRotation={-90} connections={{ pin1: "net.EN", pin2: "net.GND" }} />
+			<crystal {...crystal32k} layer="bottom" name="Y1" schX={-3.81} schY={-2.8} pcbX={3} pcbY={-5} frequency="32.768kHz" loadCapacitance="12.5pF" pinVariant="two_pin" connections={{ pin1: "net.XTAL_32K_P", pin2: "net.XTAL_32K_N" }} />
+			<capacitor {...cap20p50v} layer="bottom" name="C42" schX={-5.98} schY={-1.6} schRotation={-90} connections={{ pin1: "net.XTAL_32K_P", pin2: "net.GND" }} />
+			<capacitor {...cap20p50v} layer="bottom" name="C43" schX={-5.8} schY={-4} schRotation={-90} connections={{ pin1: "net.XTAL_32K_N", pin2: "net.GND" }} />
+			<resistor {...res10k_1pct} layer="bottom" name="R7" schX={4.4} schY={3.6} connections={{ pin1: "net.P3V3", pin2: "net.EN" }} />
+			<resistor {...res10k_1pct} layer="bottom" name="R8" schX={4.4} schY={2.2} connections={{ pin1: "net.P3V3", pin2: "net.BOOT" }} />
+			{/* IO45/IO46 keep their strap defaults (VDD_SPI 3.3 V, no ROM-log gating) via external pulldowns. */}
+			<resistor {...res10k_1pct} layer="bottom" name="R12" schX={2.8} schY={-2.6} schRotation={-90} connections={{ pin1: "net.IO45", pin2: "net.GND" }} />
+			<resistor {...res10k_1pct} layer="bottom" name="R13" schX={-2.8} schY={-1.2} schRotation={-90} connections={{ pin1: "net.IO46", pin2: "net.GND" }} />
+			<pushbutton {...switchTs1088} layer="bottom" name="SW1" schX={4.4} schY={0.6} connections={{ pin1: "net.EN", pin2: "net.GND" }} />
+			<pushbutton {...switchTs1088} layer="bottom" name="SW2" schX={4.4} schY={-1} connections={{ pin1: "net.BOOT", pin2: "net.GND" }} />
 		</subcircuit>
 		<subcircuit
 			name="temperatureSensor"
@@ -204,9 +207,9 @@ export const McuSheet = () => (
 					A0: "net.GND",
 					VPLUS: "net.P3V3",
 				}} noConnect={["ALERT"]} />
-			<resistor {...res4k7_1pct} layer="bottom" name="R34" schX={0.62} schY={2.44} connections={{ pin1: "net.P3V3", pin2: "net.I2C_SDA" }} />
-			<resistor {...res4k7_1pct} layer="bottom" name="R35" schX={-2.44} schY={2.44} connections={{ pin1: "net.P3V3", pin2: "net.I2C_SCL" }} />
-			<capacitor {...cap100n50v} layer="bottom" name="C41" schX={-3.21} schY={0.48} connections={{ pin1: "net.P3V3", pin2: "net.GND" }} />
+			<resistor {...res4k7_1pct} layer="bottom" name="R34" schRotation={-90} schX={0.62} schY={2.44} connections={{ pin1: "net.P3V3", pin2: "net.I2C_SDA" }} />
+			<resistor {...res4k7_1pct} layer="bottom" name="R35" schRotation={-90} schX={-2.44} schY={2.44} connections={{ pin1: "net.P3V3", pin2: "net.I2C_SCL" }} />
+			<capacitor {...cap100n50v} layer="bottom" name="C41" schRotation={-90} schX={-3.21} schY={0.48} connections={{ pin1: "net.P3V3", pin2: "net.GND" }} />
 		</subcircuit>
 		<subcircuit
 			name="sdNand"

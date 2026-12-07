@@ -10,6 +10,7 @@ Here is a list of requirements that the jardinier2000 is intended to fulfill. Th
 - Should use 2 layers PCB.
 - The component chosen for the board should meet the following citerias:
   - Low cost.
+  - Prioritize "basic" parts instead of "extended" for assambly. If "extended" please report.
   - High availability.
   - Long term availability.
 

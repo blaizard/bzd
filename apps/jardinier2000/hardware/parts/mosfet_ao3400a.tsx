@@ -11,10 +11,10 @@ const footprint = (
       </footprint>
 )
 
-export const mosfetAo3400 = {
+export const mosfetAo3400a = {
   supplierPartNumbers: {
-    jlcpcb: ["C5296723"],
+    jlcpcb: ["C20917"],
   },
-  manufacturerPartNumber: "AO3400",
+  manufacturerPartNumber: "AO3400A",
   footprint,
 } as const;

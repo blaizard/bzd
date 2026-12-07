@@ -19,9 +19,9 @@ const footprint = (
 
 export const cap10n50v = {
   supplierPartNumbers: {
-    jlcpcb: ["C376920"],
+    jlcpcb: ["C1710"],
   },
-  manufacturerPartNumber: "TCC0805X7R103K500DTS",
+  manufacturerPartNumber: "CL21B103KBANNNC",
   capacitance: "10nF",
   maxVoltageRating: "50V",
   footprint,

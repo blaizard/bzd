@@ -30,11 +30,11 @@ const footprint = (
       </footprint>
 )
 
-export const thvd1420 = {
+export const sp3485 = {
   supplierPartNumbers: {
-    jlcpcb: ["C3235215"],
+    jlcpcb: ["C8963"],
   },
-  manufacturerPartNumber: "THVD1420DR",
+  manufacturerPartNumber: "SP3485EN-L/TR",
   pinAttributes: {
     pin5: {requiresGround: true},
     pin8: {requiresPower: true, requiresVoltage: "3.3V"},
