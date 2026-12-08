@@ -1,0 +1,15 @@
+load("@bzd_rules_nodejs//nodejs:defs.bzl", "bzd_nodejs_test")
+
+test_srcs = glob([
+    "*_test.js",
+])
+
+[bzd_nodejs_test(
+    name = src.replace("_test.js", ""),
+    srcs = [src],
+    main = src,
+    deps = [
+        "//nodejs/core:exception",
+        "//nodejs/db/key_value_store:memory",
+    ],
+) for src in test_srcs]

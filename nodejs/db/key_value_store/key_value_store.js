@@ -115,13 +115,13 @@ export default class KeyValueStore extends AsyncInitialize {
 
 	/// Create a dictionary of all the data from a bucket.
 	async dump(bucket) {
-		let result = {};
+		const entries = [];
 		for await (const [key, value] of CollectionPaging.makeIterator(async (maxOrPaging) => {
 			return await this.list(bucket, maxOrPaging);
 		}, 50)) {
-			result[key] = value;
+			entries.push([key, value]);
 		}
-		return result;
+		return Object.fromEntries(entries);
 	}
 
 	/// Create an accessor for a specific bucket.

@@ -99,7 +99,7 @@ export default class KeyValueStoreDisk extends KeyValueStore {
 	async _getImpl(bucket, key, defaultValue) {
 		let persistence = await this._getPersistence(bucket);
 		const data = await persistence.get();
-		return key in data ? data[key] : defaultValue;
+		return Object.hasOwn(data, key) ? data[key] : defaultValue;
 	}
 
 	async _countImpl(bucket) {
@@ -115,7 +115,7 @@ export default class KeyValueStoreDisk extends KeyValueStore {
 		do {
 			const version = persistence.getVersion();
 			const data = await persistence.get();
-			const modifiedValue = await modifier(key in data ? data[key] : defaultValue);
+			const modifiedValue = await modifier(Object.hasOwn(data, key) ? data[key] : defaultValue);
 			isSuccess = await persistence.writeCompare(version, "set", key, modifiedValue);
 		} while (!isSuccess && maxConflicts--);
 
@@ -141,15 +141,9 @@ export default class KeyValueStoreDisk extends KeyValueStore {
 		let persistence = await this._getPersistence(bucket);
 		const data = await persistence.get();
 		const valueList = Array.isArray(value) ? value : [value];
-		const filteredData = Object.keys(data)
-			.filter((name) => {
-				const entry = data[name];
-				return subKey in entry && valueList.includes(entry[subKey]);
-			})
-			.reduce((obj, name) => {
-				obj[name] = data[name];
-				return obj;
-			}, {});
+		const filteredData = Object.fromEntries(
+			Object.entries(data).filter(([, entry]) => Object.hasOwn(entry, subKey) && valueList.includes(entry[subKey])),
+		);
 		return await CollectionPaging.makeFromObject(filteredData, maxOrPaging);
 	}
 

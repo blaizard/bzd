@@ -34,10 +34,7 @@ export class CollectionPaging {
 	static async makeFromObject(data, maxOrPaging, callback = (item) => item) {
 		const keysList = Object.keys(data).sort();
 		let result = await this.makeFromList(keysList, maxOrPaging, callback);
-		result._data = result._data.reduce((obj, key) => {
-			obj[key] = data[key];
-			return obj;
-		}, {});
+		result._data = Object.fromEntries(result._data.map((key) => [key, data[key]]));
 		return result;
 	}
 
@@ -52,8 +49,8 @@ export class CollectionPaging {
 		do {
 			const results = await generator(maxOrPaging);
 			const data = results.data();
-			for (const name in data) {
-				yield [name, data[name]];
+			for (const [name, value] of Object.entries(data)) {
+				yield [name, value];
 			}
 			maxOrPaging = results.getNextPaging();
 		} while (maxOrPaging !== null);

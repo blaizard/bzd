@@ -48,6 +48,14 @@ describe("Persistence", function () {
 			const data = await persistence.get();
 			Assert.ok(data.hello == undefined, data);
 		}).timeout(10000);
+		it("set __proto__", async function () {
+			await persistence.write("set", "__proto__", { roles: ["admin"] });
+			const data = await persistence.get();
+			Assert.ok(Object.hasOwn(data, "__proto__"), JSON.stringify(data));
+			Assert.deepStrictEqual(data["__proto__"], { roles: ["admin"] });
+			Assert.equal({}.roles, undefined);
+			await persistence.write("delete", "__proto__");
+		}).timeout(10000);
 	});
 
 	describe("savepoint", function () {

@@ -49,7 +49,13 @@ export default class PersistenceDisk {
 					 * \brief Set a specific key and its value to the data.
 					 */
 					set: (data, key, value) => {
-						data[key] = value;
+						// defineProperty makes keys such as "__proto__" regular own properties.
+						Object.defineProperty(data, key, {
+							value: value,
+							writable: true,
+							enumerable: true,
+							configurable: true,
+						});
 					},
 					/**
 					 * \brief Delete a specific key from the data.

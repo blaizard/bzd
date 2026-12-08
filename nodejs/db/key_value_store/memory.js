@@ -12,7 +12,9 @@ export default class KeyValueStoreMemory extends KeyValueStore {
 		super();
 
 		this.name = name;
-		this.buckets = {};
+		// Null-prototype objects make sure inherited names such as "__proto__"
+		// are treated as regular own keys and cannot mutate a prototype.
+		this.buckets = Object.create(null);
 		this.options = options;
 
 		// Initialize asynchronously the rest of the data
@@ -25,7 +27,7 @@ export default class KeyValueStoreMemory extends KeyValueStore {
 	async _setImpl(bucket, key, value) {
 		const uid = key === null ? makeUid() : key;
 		if (!(bucket in this.buckets)) {
-			this.buckets[bucket] = {};
+			this.buckets[bucket] = Object.create(null);
 		}
 		this.buckets[bucket][key] = value;
 		return uid;
@@ -80,15 +82,9 @@ export default class KeyValueStoreMemory extends KeyValueStore {
 		}
 		const data = this.buckets[bucket];
 		const valueList = Array.isArray(value) ? value : [value];
-		const filteredData = Object.keys(data)
-			.filter((name) => {
-				const entry = data[name];
-				return subKey in entry && valueList.includes(entry[subKey]);
-			})
-			.reduce((obj, name) => {
-				obj[name] = data[name];
-				return obj;
-			}, {});
+		const filteredData = Object.fromEntries(
+			Object.entries(data).filter(([, entry]) => Object.hasOwn(entry, subKey) && valueList.includes(entry[subKey])),
+		);
 		return await CollectionPaging.makeFromObject(filteredData, maxOrPaging);
 	}
 
