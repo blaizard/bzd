@@ -1,0 +1,20 @@
+load("@rules_python//python:defs.bzl", "py_library")
+load("//python/bzd_platforms:py_constraints.bzl", "py_constraints")
+
+py_constraints(
+    name = "constraints_data",
+    out = "constraints_data.py",
+)
+
+py_library(
+    name = "constraints",
+    srcs = [
+        "__init__.py",
+        "constraints.py",
+        "constraints_data.py",
+    ],
+    imports = [".."],
+    visibility = [
+        "//visibility:public",
+    ],
+)

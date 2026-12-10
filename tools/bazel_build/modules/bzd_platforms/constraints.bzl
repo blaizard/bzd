@@ -14,6 +14,7 @@ AL_CONSTRAINTS = {
     "osx": {
         "alias": Label("@platforms//os:osx"),
         "isa": ["arm64"],
+        "synonyms": {"darwin": 1, "macos": 1},
     },
     "posix": {
         "children": ["linux", "osx"],
@@ -24,11 +25,11 @@ AL_CONSTRAINTS = {
 ISA_CONSTRAINTS = {
     "arm64": {
         "alias": Label("@platforms//cpu:arm64"),
-        "synonmys": ("aarch64",),
+        "synonyms": {"aarch64": 1},
     },
     "x86_64": {
         "alias": Label("@platforms//cpu:x86_64"),
-        "synonyms": ("x86-64", "x64", "amd64"),
+        "synonyms": {"amd64": 1, "x64": 0.6, "x86-64": 1},
     },
     "xtensa": {
         "children": ["xtensa_lx6", "xtensa_lx7"],
