@@ -1,0 +1,46 @@
+{
+    "esptool": {
+        "tag": "v5.7.0",
+        "version": [
+            5,
+            7,
+            0
+        ],
+        "artifacts": {
+            "linux-arm64": {
+                "url": "https://github.com/espressif/esptool/releases/download/v5.7.0/esptool-v5.7.0-linux-aarch64.tar.gz",
+                "integrity": "sha256-/fyitmKYfXbAwirO6O8PB8tX4uOlTTdM8XQJvBR3jgc="
+            },
+            "linux-x86_64": {
+                "url": "https://github.com/espressif/esptool/releases/download/v5.7.0/esptool-v5.7.0-linux-amd64.tar.gz",
+                "integrity": "sha256-81rHqymbH83PKlg+9EdwXcwkCcSOzzQXi7MFhyU7BCs="
+            },
+            "osx-arm64": {
+                "url": "https://github.com/espressif/esptool/releases/download/v5.7.0/esptool-v5.7.0-macos-arm64.tar.gz",
+                "integrity": "sha256-ke2YMg8fWRupwolb87hb3aGmRUJEf8MUVH29Z81DYjw="
+            }
+        }
+    },
+    "gdb_xtensa": {
+        "tag": "esp-gdb-v17.1_20260402",
+        "version": [
+            17,
+            1,
+            20260402
+        ],
+        "artifacts": {
+            "osx-arm64": {
+                "url": "https://github.com/espressif/binutils-gdb/releases/download/esp-gdb-v17.1_20260402/xtensa-esp-elf-gdb-17.1_20260402-aarch64-apple-darwin24.5.tar.gz",
+                "integrity": "sha256-2pdEDnSp/zY3C9tZjPQhqBg8Ea5vtEQxvllK0W2+d+8="
+            },
+            "linux-arm64": {
+                "url": "https://github.com/espressif/binutils-gdb/releases/download/esp-gdb-v17.1_20260402/xtensa-esp-elf-gdb-17.1_20260402-aarch64-linux-gnu.tar.gz",
+                "integrity": "sha256-ACkP/iGykW/9ND/SisNPyLk+mbmSo2VvoJtPK9xWS+o="
+            },
+            "linux-x86_64": {
+                "url": "https://github.com/espressif/binutils-gdb/releases/download/esp-gdb-v17.1_20260402/xtensa-esp-elf-gdb-17.1_20260402-x86_64-linux-gnu.tar.gz",
+                "integrity": "sha256-c7xsTlCwbc62DpS1Ot7WG3dpvjz1Y1ciadnI1kPbjpU="
+            }
+        }
+    }
+}

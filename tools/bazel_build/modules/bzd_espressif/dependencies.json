@@ -1,0 +1,21 @@
+{
+    "esptool": {
+        "platforms": {
+            "linux-arm64": null,
+            "linux-x86_64": null,
+            "osx-arm64": null
+        },
+        "repository": "espressif/esptool",
+        "type": "github"
+    },
+    "gdb_xtensa": {
+        "match": ".*xtensa.*",
+        "platforms": {
+            "linux-arm64": null,
+            "linux-x86_64": null,
+            "osx-arm64": null
+        },
+        "repository": "espressif/binutils-gdb",
+        "type": "github"
+    }
+}

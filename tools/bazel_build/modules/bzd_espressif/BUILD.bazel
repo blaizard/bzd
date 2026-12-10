@@ -1,3 +1,4 @@
+load("@bzd_dependencies//:defs.bzl", "bzd_dependencies_requirements_compile")
 load("@rules_python//python:pip.bzl", "compile_pip_requirements")
 
 alias(
@@ -33,4 +34,10 @@ compile_pip_requirements(
     requirements_in = ":requirements.in",
     requirements_txt = ":requirements.txt",
     tags = ["manual"],
+)
+
+bzd_dependencies_requirements_compile(
+    name = "dependencies",
+    input = ":dependencies.json",
+    output = ":dependencies.json.lock",
 )
