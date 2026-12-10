@@ -12,7 +12,6 @@ import { fuse4a } from "./parts/fuse_4a";
 import { ind1u_20pct_5a } from "./parts/ind_1u_20pct_5a";
 import { res100k_1pct } from "./parts/res_100k_1pct";
 import { res10k_1pct } from "./parts/res_10k_1pct";
-import { res150k_1pct } from "./parts/res_150k_1pct";
 import { res15k_1pct } from "./parts/res_15k_1pct";
 import { res1k5_1pct } from "./parts/res_1k5_1pct";
 import { res1m_1pct } from "./parts/res_1m_1pct";
@@ -249,18 +248,15 @@ export const PowerSheet = () => (
 				}} />
 			<capacitor {...cap1u50v} layer="bottom" name="C56" schX={-3.92} schY={3.4} schRotation={-90} connections={{ pin1: "net.VBUS", pin2: "net.GND" }} />
 			<capacitor {...cap1u50v} layer="bottom" name="C57" schX={-3.9} schY={-2.8} schRotation={-90} connections={{ pin1: "net.PORT_5V", pin2: "net.GND" }} />
-			<capacitor {...cap22u25v} layer="bottom" name="C61" schX={-2.9} schY={-2.8} schRotation={-90} connections={{ pin1: "net.PORT_5V", pin2: "net.GND" }} />
+			<capacitor {...cap100u16v} layer="bottom" name="C61" schX={-2.9} schY={-2.8} schRotation={-90} connections={{ pin1: "net.PORT_5V", pin2: "net.GND" }} />
 			<resistor {...res100k_1pct} layer="bottom" name="R47" schX={-2.39} schY={3.4} schRotation={-90} connections={{ pin1: "net.VBUS", pin2: "net.PR1_MUX" }} />
 			<resistor {...res33k_1pct} layer="bottom" name="R48" schX={-1.8} schY={2} schRotation={-90} connections={{ pin1: "net.PR1_MUX", pin2: "net.GND" }} />
 			<resistor {...res1m_1pct} layer="bottom" name="R49" schX={-0.48} schY={3.4} connections={{ pin1: "net.PR1_MUX", pin2: "net.PWR_MUX_ST" }} />
 			<capacitor {...cap1n50v} layer="bottom" name="C60" schX={0} schY={2} schRotation={-90} connections={{ pin1: "net.PR1_MUX", pin2: "net.GND" }} />
-			<resistor {...res100k_1pct} layer="bottom" name="R45" schX={1.75} schY={3.4} connections={{ pin1: "net.VBUS", pin2: "net.VBUS_PRESENT" }} />
-			<resistor {...res150k_1pct} layer="bottom" name="R46" schX={3.32} schY={2} schRotation={-90} connections={{ pin1: "net.VBUS_PRESENT", pin2: "net.GND" }} />
 			<capacitor {...cap10u25v} layer="bottom" name="C50" schX={0} schY={-2.8} schRotation={-90} connections={{ pin1: "net.VSYS", pin2: "net.GND" }} />
 			<capacitor {...cap22u25v} layer="bottom" name="C51" schX={1.0} schY={-2.8} schRotation={-90} connections={{ pin1: "net.VSYS", pin2: "net.GND" }} />
-			<capacitor {...cap100n50v} layer="bottom" name="C52" schX={-3.27} schY={2} schRotation={-90} connections={{ pin1: "net.VBUS_PRESENT", pin2: "net.GND" }} />
 			<capacitor {...cap100n50v} layer="bottom" name="C53" schX={2.0} schY={-2.8} schRotation={-90} connections={{ pin1: "net.VSYS", pin2: "net.GND" }} />
-			<capacitor {...cap100u16v} layer="bottom" name="C58" schX={3.0} schY={-2.8} schRotation={-90} connections={{ pin1: "net.VSYS", pin2: "net.GND" }} />
+			<capacitor {...cap100u16v} layer="bottom" name="C58" schX={3.0} schY={-2.8} schRotation={-90} pcbX={13.355} pcbY={-6.237} connections={{ pin1: "net.VSYS", pin2: "net.GND" }} />
 		</group>
 	</>
 );

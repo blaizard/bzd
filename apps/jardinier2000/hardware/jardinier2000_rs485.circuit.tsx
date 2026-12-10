@@ -1,7 +1,5 @@
 // Single reusable port definition; the top-level circuit instantiates it four times.
 import { cap100n50v } from "./parts/cap_100n_50v";
-import { cap100u16v } from "./parts/cap_100u_16v";
-import { cap1u50v } from "./parts/cap_1u_50v";
 import { ptc2a } from "./parts/ptc_2a";
 import { res10k_1pct } from "./parts/res_10k_1pct";
 import { res120_1pct } from "./parts/res_120_1pct";
@@ -81,9 +79,7 @@ export const Rs485Port = ({ index, name, schX, schY, pcbX, pcbY }: Rs485PortProp
 		<diode {...tvsSmbj65ca} layer="bottom" name={`D${index}`} schRotation={90} pcbX={5.5} pcbY={-3.5} schX={2.80} schY={-2.44} variant="tvs" pinLabels={{ pin1: "anode", pin2: "cathode" }} connections={{ cathode: `net.PORT_5V_P${index}`, anode: "net.GND" }} />
 		<resistor {...res120_1pct} layer="bottom" name={`R${13 + index}`} pcbX={0} pcbY={0} schX={2.32} schY={2.14} connections={{ pin1: `net.RS485_A${index}`, pin2: `net.RS485_B${index}` }} />
 		<resistor {...res10k_1pct} layer="bottom" name={`R${17 + index}`} schRotation={-90} pcbX={-5.5} pcbY={5.0} schX={-3.50} schY={-0.735} connections={{ pin1: `net.RS485_DE${index}`, pin2: "net.GND" }} />
-		<capacitor {...cap100u16v} layer="bottom" name={`C${16 + index}`} schRotation={-90} pcbX={5.5} pcbY={0.5} schX={6.20} schY={-2.0} connections={{ pin1: `net.PORT_5V_P${index}`, pin2: "net.GND" }} />
 		<capacitor {...cap100n50v} layer="bottom" name={`C${20 + index}`} schRotation={-90} pcbX={0} pcbY={-4.8} schX={0.285} schY={1.70} connections={{ pin1: "net.P3V3", pin2: "net.GND" }} />
-		<capacitor {...cap1u50v} layer="bottom" name={`C${36 + index}`} schRotation={-90} pcbX={-5.5} pcbY={-4.8} schX={4.40} schY={-2.0} connections={{ pin1: `net.PORT_5V_P${index}`, pin2: "net.GND" }} />
 		{/* Angled M8 socket: the body overhangs the board edge so the barrel reaches the enclosure panel. */}
 		<connector
 			{...m8Connector} layer="bottom"

@@ -8,14 +8,11 @@ import { crystal32k } from "./parts/crystal_32k";
 import { esp32S3Wroom1 } from "./parts/esp32_s3_wroom_1";
 import { res10k_1pct } from "./parts/res_10k_1pct";
 import { res22_1pct } from "./parts/res_22_1pct";
-import { res4k7_1pct } from "./parts/res_4k7_1pct";
 import { sdNand } from "./parts/sd_nand";
 import { switchTs1088 } from "./parts/switch_ts1088";
-import { tmp1075 } from "./parts/tmp1075";
 import { Description } from "./schematic_description";
 
 const espBox = { schX: -0.75, schY: -0.2, width: 12.8, height: 9.8 };
-const tempBox = { schX: -1.105, schY: 1.132, width: 6.41, height: 5.865 };
 const sdBox = { schX: 0.125, schY: 0.6, width: 12.55, height: 7.6 };
 
 export const MCU_SHEET_NAME = "MCU / Storage";
@@ -116,15 +113,12 @@ export const McuSheet = () => (
 					IO45: "net.IO45",
 					IO46: "net.IO46",
 					IO0: "net.BOOT",
-					IO2: "net.I2C_SCL",
-					IO1: "net.I2C_SDA",
 					IO21: "net.SD_CLK",
 					IO47: "net.SD_CMD",
 					IO48: "net.SD_D0",
-					IO38: "net.VBUS_PRESENT",
 					GND_40: "net.GND",
 					GND_41: "net.GND",
-				}} noConnect={["IO3", "IO35", "IO36", "IO37", "RXD0", "TXD0"]} />
+				}} noConnect={["IO1", "IO2", "IO3", "IO35", "IO36", "IO37", "IO38", "RXD0", "TXD0"]} />
 			<capacitor {...cap10u25v} layer="bottom" name="C6" schX={-4.62} schY={2.9} schRotation={-90} connections={{ pin1: "net.P3V3", pin2: "net.GND" }} />
 			<capacitor {...cap100n50v} layer="bottom" name="C7" schX={-3.97} schY={1.7} schRotation={-90} connections={{ pin1: "net.P3V3", pin2: "net.GND" }} />
 			<capacitor {...cap1u50v} layer="bottom" name="C8" schX={-4.62} schY={0.2} schRotation={-90} connections={{ pin1: "net.EN", pin2: "net.GND" }} />
@@ -138,50 +132,6 @@ export const McuSheet = () => (
 			<resistor {...res10k_1pct} layer="bottom" name="R13" schX={-2.8} schY={-1.2} schRotation={-90} connections={{ pin1: "net.IO46", pin2: "net.GND" }} />
 			<pushbutton {...switchTs1088} layer="bottom" name="SW1" schX={4.4} schY={0.6} connections={{ pin1: "net.EN", pin2: "net.GND" }} />
 			<pushbutton {...switchTs1088} layer="bottom" name="SW2" schX={4.4} schY={-1} connections={{ pin1: "net.BOOT", pin2: "net.GND" }} />
-		</group>
-		<group
-			name="temperatureSensor"
-			schTitle="TEMPERATURE SENSOR (TMP1075)"
-			schX="-10"
-			schY="-4"
-			schSheetName={SHEET}
-			pcbX={18}
-			pcbY={-8}
-			pcbPositionMode="relative_to_board_anchor"
-			schMaxTraceDistance="0.1"
-		>
-			<schematicbox
-				{...tempBox}
-				title="TEMPERATURE SENSOR (TMP1075)"
-				titleInside
-				titleAlignment="top_left"
-				titleFontSize={0.22}
-				titleColor="#006464"
-				strokeStyle="dashed"
-			/>
-			<Description text="Local board temperature, not ambient." box={tempBox} />
-			{/* TEMPERATURE SENSOR (TMP1075) */}
-			<chip {...tmp1075} layer="bottom" name="U13" schX={0.51} schY={0} pinLabels={{
-					pin1: "SDA",
-					pin2: "SCL",
-					pin3: "ALERT",
-					pin4: "GND",
-					pin5: "A2",
-					pin6: "A1",
-					pin7: "A0",
-					pin8: "VPLUS",
-				}} connections={{
-					SDA: "net.I2C_SDA",
-					SCL: "net.I2C_SCL",
-					GND: "net.GND",
-					A2: "net.GND",
-					A1: "net.GND",
-					A0: "net.GND",
-					VPLUS: "net.P3V3",
-				}} noConnect={["ALERT"]} />
-			<resistor {...res4k7_1pct} layer="bottom" name="R34" schRotation={-90} schX={0.62} schY={2.44} connections={{ pin1: "net.P3V3", pin2: "net.I2C_SDA" }} />
-			<resistor {...res4k7_1pct} layer="bottom" name="R35" schRotation={-90} schX={-2.44} schY={2.44} connections={{ pin1: "net.P3V3", pin2: "net.I2C_SCL" }} />
-			<capacitor {...cap100n50v} layer="bottom" name="C41" schRotation={-90} schX={-3.21} schY={0.48} connections={{ pin1: "net.P3V3", pin2: "net.GND" }} />
 		</group>
 		<group
 			name="sdNand"
