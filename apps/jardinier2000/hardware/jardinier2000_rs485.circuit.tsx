@@ -1,6 +1,6 @@
 // Single reusable port definition; the top-level circuit instantiates it four times.
 import { cap100n50v } from "./parts/cap_100n_50v";
-import { diodeB5819w } from "./parts/diode_b5819w";
+import { diodeBat54 } from "./parts/diode_bat54";
 import { ptc2a } from "./parts/ptc_2a";
 import { res10k_1pct } from "./parts/res_10k_1pct";
 import { res120_1pct } from "./parts/res_120_1pct";
@@ -77,9 +77,9 @@ export const Rs485Port = ({ index, name, schX, schY, pcbX, pcbY }: Rs485PortProp
 				IO2: `net.RS485_B${index}`,
 				GND: "net.GND",
 			}} />
-		<resistor {...res120_1pct} layer="bottom" name={`R${13 + index}`} pcbX={0} pcbY={0} schX={2.32} schY={2.14} connections={{ pin1: `net.RS485_A${index}`, pin2: `net.RS485_B${index}` }} />
+		<resistor {...res120_1pct} layer="bottom" name={`R${13 + index}`} pcbX={0} pcbY={0.6} schX={2.32} schY={2.14} connections={{ pin1: `net.RS485_A${index}`, pin2: `net.RS485_B${index}` }} />
 		{/* Wired-AND: any receiver driving low pulls the shared RX down; idle receivers are masked. */}
-		<diode {...diodeB5819w} layer="bottom" name={`D${4 + index}`} pcbX={0} pcbY={-2.1} schX={-3.6} schY={1.2} variant="schottky" pinLabels={{ pin1: "cathode", pin2: "anode" }} connections={{ cathode: `net.RS485_RO${index}`, anode: "net.RS485_RX" }} />
+		<diode {...diodeBat54} layer="bottom" name={`D${4 + index}`} pcbX={0} pcbY={-2.1} schX={-3.6} schY={1.2} schRotation={180} variant="schottky" pinLabels={{ pin1: "anode", pin2: "cathode" }} connections={{ anode: "net.RS485_RX", cathode: `net.RS485_RO${index}` }} />
 		<capacitor {...cap100n50v} layer="bottom" name={`C${20 + index}`} schRotation={-90} pcbX={0} pcbY={-4.8} schX={0.285} schY={1.70} connections={{ pin1: "net.P3V3", pin2: "net.GND" }} />
 		{/* Angled M8 socket: the body overhangs the board edge so the barrel reaches the enclosure panel. */}
 		<connector

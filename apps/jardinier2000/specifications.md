@@ -41,8 +41,7 @@ The power budget should be split as follow (assuming 25C operating temperature):
 - Reserve 1A @ 3.3V for all non-port loads combined, the rest is shared between the ports.
 - The 5V port rail is a shared bus whose total available current is the USB-C path (3A max) plus any sourcing ports.
 - Each port supports up to 2A nominal (source/sink).
-- If one or multiple ports combined exceed the power budget:
-  - The rest of the board should work properly.
+- In any cases, the board should be protected from any condition that could damage the components.
 - The 3.3V stage must be protected against overvoltage from the 5V input, including a port source above the 5V range.
 
 ## Connectivity
@@ -50,6 +49,7 @@ The power budget should be split as follow (assuming 25C operating temperature):
 ### Ports
 
 - 4 ports available.
+- The 4 ports are seen as a single one from the point of view of the esp32s3.
 - Each port provides:
   - 2-way communication via one half-duplex RS-485 channel.
   - 5V power supply.
