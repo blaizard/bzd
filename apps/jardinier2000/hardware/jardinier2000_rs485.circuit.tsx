@@ -6,7 +6,7 @@ import { res10k_1pct } from "./parts/res_10k_1pct";
 import { res120_1pct } from "./parts/res_120_1pct";
 import { res1k5_1pct } from "./parts/res_1k5_1pct";
 import { tvsPsm712 } from "./parts/tvs_psm712";
-import { sp3485 } from "./parts/sp3485";
+import { sn65hvd75 } from "./parts/sn65hvd75";
 import { m8Connector } from "./parts/m8_connector";
 import { Description } from "./schematic_description";
 // schX/schY use tscircuit schematic units (1 unit ~= 9.24 mm).
@@ -49,7 +49,7 @@ export const Rs485Port = ({ index, name, schX, schY, pcbX, pcbY }: Rs485PortProp
 		<Description text="RS-485 + 5 V" box={portBox} position={schY > 0 ? "above" : "below"} />
 		{/* Resettable fuse on the bidirectional port 5V line. */}
 		<fuse {...ptc2a} layer="bottom" name={`F${1 + index}`} pcbX={0} pcbY={4.5} schX={0.10} schY={-2.52} currentRating="2A" voltageRating="16V" connections={{ pin1: "net.VSYS", pin2: `net.PORT_5V_P${index}` }} />
-		<chip {...sp3485} layer="bottom" name={`U${3 + index}`} pcbX={-6.0} pcbY={0} schX={-0.50} schY={0} pinLabels={{
+		<chip {...sn65hvd75} layer="bottom" name={`U${3 + index}`} pcbX={-6.0} pcbY={0} schX={-0.50} schY={0} pinLabels={{
 				pin1: "RO",
 				pin2: "RE",
 				pin3: "DE",
