@@ -26,6 +26,7 @@ export const switchTs1088 = {
     jlcpcb: ["C720477"],
   },
   manufacturerPartNumber: "TS-1088-AR02016",
+  cadModel: { jscad: { type: "cuboid", size: [4.05, 3.08, 1.5] }, positionOffset: { x: 0, y: 0, z: -0.75 } },
   pinAttributes,
   footprint,
 } as const;

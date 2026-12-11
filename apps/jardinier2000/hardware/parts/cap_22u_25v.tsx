@@ -22,6 +22,7 @@ export const cap22u25v = {
     jlcpcb: ["C45783"],
   },
   manufacturerPartNumber: "CL21A226MAQNNNE",
+  cadModel: "0805",
   capacitance: "22uF",
   maxVoltageRating: "25V",
   footprint,

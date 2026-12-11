@@ -22,6 +22,7 @@ export const cap1u50v = {
     jlcpcb: ["C28323"],
   },
   manufacturerPartNumber: "CL21B105KBFNNNE",
+  cadModel: "0805",
   capacitance: "1uF",
   maxVoltageRating: "50V",
   footprint,

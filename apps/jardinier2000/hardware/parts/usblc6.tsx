@@ -19,6 +19,7 @@ export const usblc6 = {
     jlcpcb: ["C7519"],
   },
   manufacturerPartNumber: "USBLC6-2SC6",
+  cadModel: { jscad: { type: "cuboid", size: [3.08, 1.78, 1] }, positionOffset: { x: 0, y: 0, z: -0.5 } },
   pinAttributes: {
     pin2: {requiresGround: true},
     pin5: {requiresPower: true, requiresVoltage: "5V"},

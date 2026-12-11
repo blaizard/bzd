@@ -22,6 +22,7 @@ export const cap100u16v = {
     jlcpcb: ["C7432790"],
   },
   manufacturerPartNumber: "HGC1210R5107M160NSVK",
+  cadModel: "1210",
   capacitance: "100uF",
   maxVoltageRating: "16V",
   footprint,

@@ -25,5 +25,6 @@ export const tvsSmbj65ca = {
     jlcpcb: ["C7420377"],
   },
   manufacturerPartNumber: "SMBJ6.5CA",
+  cadModel: "smb",
   footprint,
 } as const;

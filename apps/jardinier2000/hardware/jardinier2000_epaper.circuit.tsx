@@ -28,8 +28,8 @@ export const EpaperSheet = () => (
 			schX="-10"
 			schY="-3"
 			schSheetName={SHEET}
-			pcbX={-34}
-			pcbY={-18}
+			pcbX={26.02}
+			pcbY={-20.27}
 			pcbPositionMode="relative_to_board_anchor"
 			schMaxTraceDistance="0.1"
 		>
@@ -61,8 +61,8 @@ export const EpaperSheet = () => (
 			schY="-3"
 			pcbRotation={0}
 			schSheetName={SHEET}
-			pcbX={0}
-			pcbY={-10}
+			pcbX={-1.4}
+			pcbY={-10.4}
 			pcbPositionMode="relative_to_board_anchor"
 			layoutMode="none"
 			schMaxTraceDistance="0.1"
@@ -125,15 +125,15 @@ export const EpaperSheet = () => (
 					VCOM: "net.VCOM",
 				}} noConnect={["NC1", "NC4", "TSCL", "TSDA", "VPP"]} />
 			<resistor {...res10k_1pct} layer="bottom" name="R25" schX={3.4} schY={3.2} schRotation={-90} pcbX={18} pcbY={-8} connections={{ pin1: "net.P3V3", pin2: "net.EPD_RST" }} />
-			<resistor {...res10k_1pct} layer="bottom" name="R26" schX={3.6} schY={-0.8} schRotation={-90} connections={{ pin1: "net.P3V3", pin2: "net.EPD_CS" }} />
+			<resistor {...res10k_1pct} layer="bottom" name="R26" pcbX={-9} pcbY={-3} schX={3.6} schY={-0.8} schRotation={-90} connections={{ pin1: "net.P3V3", pin2: "net.EPD_CS" }} />
 			<capacitor {...cap1u50v} layer="bottom" name="C29" schX={-3.55} schY={1.6} schRotation={-90} pcbX={-13} pcbY={-8} connections={{ pin1: "net.VDD_CORE", pin2: "net.GND" }} />
-			<capacitor {...cap4u7_50v} layer="bottom" name="C32" schRotation={-90} schX={-1.8} schY={3.2} pcbX={-4.5} pcbY={-8} connections={{ pin1: "net.VSH1", pin2: "net.GND" }} />
-			<capacitor {...cap4u7_50v} layer="bottom" name="C33" schRotation={-90} schX={-0.2} schY={3.2} pcbX={4.5} pcbY={-8} connections={{ pin1: "net.VDHR", pin2: "net.GND" }} />
+			<capacitor {...cap4u7_50v} layer="bottom" name="C32" schRotation={-90} schX={-1.8} schY={3.2} pcbX={-7.5} pcbY={-8} connections={{ pin1: "net.VSH1", pin2: "net.GND" }} />
+			<capacitor {...cap4u7_50v} layer="bottom" name="C33" schRotation={-90} schX={-0.2} schY={3.2} pcbX={5.5} pcbY={-8} connections={{ pin1: "net.VDHR", pin2: "net.GND" }} />
 			<capacitor {...cap4u7_50v} layer="bottom" name="C34" schRotation={-90} schX={1.4} schY={3.2} pcbX={13} pcbY={-8} connections={{ pin1: "net.VSL", pin2: "net.GND" }} />
-			<capacitor {...cap1u50v} layer="bottom" name="C36" schRotation={-90} schX={2.8} schY={1.6} pcbX={-8} pcbY={-5} connections={{ pin1: "net.VCOM", pin2: "net.GND" }} />
-			<capacitor {...cap4u7_50v} layer="bottom" name="C30" schX={4.3} schY={0.9} schRotation={-90} connections={{ pin1: "net.VGH", pin2: "net.GND" }} />
-			<capacitor {...cap4u7_50v} layer="bottom" name="C31" schX={4.3} schY={-2.5} schRotation={-90} connections={{ pin1: "net.VGL", pin2: "net.GND" }} />
-			<capacitor {...cap1u50v} layer="bottom" name="C55" schX={-3.25} schY={-0.4} schRotation={-90} pcbX={1} pcbY={-5} connections={{ pin1: "net.P3V3", pin2: "net.GND" }} />
+			<capacitor {...cap1u50v} layer="bottom" name="C36" schRotation={-90} schX={2.8} schY={1.6} pcbX={-12} pcbY={-5} connections={{ pin1: "net.VCOM", pin2: "net.GND" }} />
+			<capacitor {...cap4u7_50v} layer="bottom" name="C30" pcbX={-8} pcbY={-12} schX={4.3} schY={0.9} schRotation={-90} connections={{ pin1: "net.VGH", pin2: "net.GND" }} />
+			<capacitor {...cap4u7_50v} layer="bottom" name="C31" pcbX={8} pcbY={-12} schX={4.3} schY={-2.5} schRotation={-90} connections={{ pin1: "net.VGL", pin2: "net.GND" }} />
+			<capacitor {...cap1u50v} layer="bottom" name="C55" pcbX={-7.5} pcbY={-5} schX={-3.25} schY={-0.4} schRotation={-90} connections={{ pin1: "net.P3V3", pin2: "net.GND" }} />
 		</group>
 	</>
 );

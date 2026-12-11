@@ -22,6 +22,7 @@ export const cap100n50v = {
     jlcpcb: ["C49678"],
   },
   manufacturerPartNumber: "CC0805KRX7R9BB104",
+  cadModel: "0805",
   capacitance: "100nF",
   maxVoltageRating: "50V",
   footprint,

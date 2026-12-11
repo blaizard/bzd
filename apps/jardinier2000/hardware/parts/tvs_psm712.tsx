@@ -16,6 +16,7 @@ export const tvsPsm712 = {
     jlcpcb: ["C32677"],
   },
   manufacturerPartNumber: "PSM712-LF-T7",
+  cadModel: "sot23",
   pinAttributes: {
     pin1: {isPassive: true},
     pin2: {isPassive: true},

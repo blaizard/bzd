@@ -14,6 +14,7 @@ export const res120_1pct = {
     jlcpcb: ["C17437"],
   },
   manufacturerPartNumber: "0805W8F1200T5E",
+  cadModel: "0805",
   resistance: "120R",
   tolerance: "1%",
   footprint,

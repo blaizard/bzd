@@ -33,5 +33,6 @@ export const m8Connector = {
     jlcpcb: ["C19108970"],
   },
   manufacturerPartNumber: "M8-S4A-GPL M10-JD",
+  cadModel: { jscad: { type: "cuboid", size: [13.5, 13.5, 10] }, positionOffset: { x: 0, y: 0, z: -5 } },
   footprint,
 } as const;

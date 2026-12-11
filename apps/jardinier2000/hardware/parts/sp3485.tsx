@@ -35,6 +35,7 @@ export const sp3485 = {
     jlcpcb: ["C8963"],
   },
   manufacturerPartNumber: "SP3485EN-L/TR",
+  cadModel: { jscad: { type: "cuboid", size: [5.05, 3.04, 1.5] }, positionOffset: { x: 0, y: 0, z: -0.75 } },
   pinAttributes: {
     pin5: {requiresGround: true},
     pin8: {requiresPower: true, requiresVoltage: "3.3V"},

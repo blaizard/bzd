@@ -14,5 +14,6 @@ export const crystal32k = {
     jlcpcb: ["C32346"],
   },
   manufacturerPartNumber: "Q13FC13500004",
+  cadModel: { jscad: { type: "cuboid", size: [3.2, 1.5, 0.8] }, positionOffset: { x: 0, y: 0, z: -0.4 } },
   footprint,
 } as const;

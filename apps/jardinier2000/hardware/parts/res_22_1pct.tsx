@@ -14,6 +14,7 @@ export const res22_1pct = {
     jlcpcb: ["C17561"],
   },
   manufacturerPartNumber: "0805W8F220JT5E",
+  cadModel: "0805",
   resistance: "22R",
   tolerance: "1%",
   footprint,

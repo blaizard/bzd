@@ -11,11 +11,12 @@ const footprint = (
 
 export const ind47u_20pct_1a = {
   supplierPartNumbers: {
-    jlcpcb: ["C49234215"],
+    jlcpcb: ["C86617"],
   },
-  manufacturerPartNumber: "NR5040-470M",
+  manufacturerPartNumber: "SWPA5040S470MT",
+  cadModel: { jscad: { type: "cuboid", size: [5.2, 4.7, 2] }, positionOffset: { x: 0, y: 0, z: -1 } },
   inductance: "47uH",
   tolerance: "20%",
-  maxCurrentRating: "1A",
+  maxCurrentRating: "1.1A",
   footprint,
 } as const;

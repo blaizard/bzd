@@ -68,6 +68,7 @@ export const esp32S3Wroom1 = {
     jlcpcb: ["C2913204"],
   },
   manufacturerPartNumber: "ESP32-S3-WROOM-1-N8R2",
+  cadModel: { jscad: { type: "cuboid", size: [18.99, 19, 3.2] }, positionOffset: { x: 0, y: 0, z: -1.6 } },
   pinAttributes: {
     pin1: {requiresGround: true},
     pin2: {requiresPower: true, requiresVoltage: "3.3V"},

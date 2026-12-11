@@ -22,6 +22,7 @@ export const cap4u7_50v = {
     jlcpcb: ["C29823"],
   },
   manufacturerPartNumber: "1206B475K500NT",
+  cadModel: "1206",
   capacitance: "4.7uF",
   maxVoltageRating: "50V",
   footprint,

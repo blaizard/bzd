@@ -43,6 +43,7 @@ The power budget should be split as follow (assuming 25C operating temperature):
 - Each port supports up to 2A nominal (source/sink).
 - If one or multiple ports combined exceed the power budget:
   - The rest of the board should work properly.
+- The 3.3V stage must be protected against overvoltage from the 5V input, including a port source above the 5V range.
 
 ## Connectivity
 
@@ -73,9 +74,10 @@ The power budget should be split as follow (assuming 25C operating temperature):
 # Accepted Limitations
 
 - The 2A limit per port is a PTC which is not a limit but a hard cut off; it is loose, derates with temperature, and at 2A continuous it is at its hold limit. This is ok for now.
-- The 3.3V rail is trimmed to ~3.18V to keep the GDEY0397T81P VCI within its 3.3V maximum over component tolerance; this is accepted.
+- The 3.3V rail is trimmed slightly below 3.3V to keep the GDEY0397T81P VCI within its maximum over component tolerance; this is accepted.
 - A port hard short, or a near-2A port source powering the board, may reset the board; with a healthy USB-C supply present, the board keeps running.
-- Port 5V inputs are protected against ESD and short-circuit, but not against a miswired source above ~6V; this is accepted.
+- Ports and board share one 5V budget, so a large port load (or several ports combined) can reset the board even with a good USB-C supply; this is accepted for now.
+- Port 5V inputs are protected against ESD and short-circuit but not against a miswired source above ~6V; this is accepted. The 3.3V stage remains protected against such a source.
 
 # Use Cases
 

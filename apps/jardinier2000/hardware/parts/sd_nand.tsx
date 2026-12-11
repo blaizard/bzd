@@ -22,6 +22,7 @@ export const sdNand = {
     jlcpcb: ["C51966230"],
   },
   manufacturerPartNumber: "MKDV1GCL-ABF",
+  cadModel: { jscad: { type: "cuboid", size: [8, 6, 0.8] }, positionOffset: { x: 0, y: 0, z: -0.4 } },
   pinAttributes: {
     pin4: {requiresGround: true},
     pin8: {requiresPower: true, requiresVoltage: "3.3V"},

@@ -1,10 +1,11 @@
 // Single reusable port definition; the top-level circuit instantiates it four times.
 import { cap100n50v } from "./parts/cap_100n_50v";
+import { diodeB5819w } from "./parts/diode_b5819w";
 import { ptc2a } from "./parts/ptc_2a";
 import { res10k_1pct } from "./parts/res_10k_1pct";
 import { res120_1pct } from "./parts/res_120_1pct";
+import { res1k5_1pct } from "./parts/res_1k5_1pct";
 import { tvsPsm712 } from "./parts/tvs_psm712";
-import { tvsSmbj65ca } from "./parts/tvs_smbj65ca";
 import { sp3485 } from "./parts/sp3485";
 import { m8Connector } from "./parts/m8_connector";
 import { Description } from "./schematic_description";
@@ -45,10 +46,10 @@ export const Rs485Port = ({ index, name, schX, schY, pcbX, pcbY }: Rs485PortProp
 			titleColor="#006464"
 			strokeStyle="dashed"
 		/>
-		<Description text="RS-485 slave link + 5 V; one shared receive line, firmware enables one receiver at a time." box={portBox} position="above" />
+		<Description text="RS-485 + 5 V" box={portBox} position={schY > 0 ? "above" : "below"} />
 		{/* Resettable fuse on the bidirectional port 5V line. */}
-		<fuse {...ptc2a} layer="bottom" name={`F${1 + index}`} pcbX={0} pcbY={4} schX={0.10} schY={-2.52} currentRating="2A" voltageRating="16V" connections={{ pin1: "net.PORT_5V", pin2: `net.PORT_5V_P${index}` }} />
-		<chip {...sp3485} layer="bottom" name={`U${3 + index}`} pcbX={-5.5} pcbY={0} schX={-0.50} schY={0} pinLabels={{
+		<fuse {...ptc2a} layer="bottom" name={`F${1 + index}`} pcbX={0} pcbY={4.5} schX={0.10} schY={-2.52} currentRating="2A" voltageRating="16V" connections={{ pin1: "net.VSYS", pin2: `net.PORT_5V_P${index}` }} />
+		<chip {...sp3485} layer="bottom" name={`U${3 + index}`} pcbX={-6.0} pcbY={0} schX={-0.50} schY={0} pinLabels={{
 				pin1: "RO",
 				pin2: "RE",
 				pin3: "DE",
@@ -58,9 +59,9 @@ export const Rs485Port = ({ index, name, schX, schY, pcbX, pcbY }: Rs485PortProp
 				pin7: "B",
 				pin8: "VCC",
 			}} connections={{
-				RO: "net.RS485_RX",
-				RE: `net.RS485_RE${index}`,
-				DE: `net.RS485_DE${index}`,
+				RO: `net.RS485_RO${index}`,
+				RE: "net.RS485_RE",
+				DE: "net.RS485_DE",
 				DI: "net.RS485_TX",
 				GND: "net.GND",
 				A: `net.RS485_A${index}`,
@@ -76,9 +77,9 @@ export const Rs485Port = ({ index, name, schX, schY, pcbX, pcbY }: Rs485PortProp
 				IO2: `net.RS485_B${index}`,
 				GND: "net.GND",
 			}} />
-		<diode {...tvsSmbj65ca} layer="bottom" name={`D${index}`} schRotation={90} pcbX={5.5} pcbY={-3.5} schX={2.80} schY={-2.44} variant="tvs" pinLabels={{ pin1: "anode", pin2: "cathode" }} connections={{ cathode: `net.PORT_5V_P${index}`, anode: "net.GND" }} />
 		<resistor {...res120_1pct} layer="bottom" name={`R${13 + index}`} pcbX={0} pcbY={0} schX={2.32} schY={2.14} connections={{ pin1: `net.RS485_A${index}`, pin2: `net.RS485_B${index}` }} />
-		<resistor {...res10k_1pct} layer="bottom" name={`R${17 + index}`} schRotation={-90} pcbX={-5.5} pcbY={5.0} schX={-3.50} schY={-0.735} connections={{ pin1: `net.RS485_DE${index}`, pin2: "net.GND" }} />
+		{/* Wired-AND: any receiver driving low pulls the shared RX down; idle receivers are masked. */}
+		<diode {...diodeB5819w} layer="bottom" name={`D${4 + index}`} pcbX={0} pcbY={-2.1} schX={-3.6} schY={1.2} variant="schottky" pinLabels={{ pin1: "cathode", pin2: "anode" }} connections={{ cathode: `net.RS485_RO${index}`, anode: "net.RS485_RX" }} />
 		<capacitor {...cap100n50v} layer="bottom" name={`C${20 + index}`} schRotation={-90} pcbX={0} pcbY={-4.8} schX={0.285} schY={1.70} connections={{ pin1: "net.P3V3", pin2: "net.GND" }} />
 		{/* Angled M8 socket: the body overhangs the board edge so the barrel reaches the enclosure panel. */}
 		<connector
@@ -111,30 +112,28 @@ type RxCombinerProps = {
 export const RxCombiner = ({ schX, schY }: RxCombinerProps) => (
 	<group
 		name="rxCombiner"
-		schTitle="RX COMBINER"
+		schTitle="BUS CONTROL"
 		schSheetName={SHEET}
 		schX={schX}
 		schY={schY}
-		pcbX={12}
-		pcbY={-10}
+		pcbX={-12.04}
+		pcbY={-27.13}
 		pcbPositionMode="relative_to_board_anchor"
 		schMaxTraceDistance="0.1"
 	>
 		<schematicbox
 			{...rxBox}
-			title="RX COMBINER"
+			title="BUS CONTROL"
 			titleInside
 			titleAlignment="top_left"
 			titleFontSize={0.22}
 			titleColor="#006464"
 			strokeStyle="dashed"
 		/>
-		<Description text="Four receivers share one MCU RX; firmware enables one RE at a time." box={rxBox} position="above" />
-		<resistor {...res10k_1pct} layer="bottom" name="R30" schX={-2.4} schY={1.2} schRotation={-90} connections={{ pin1: "net.P3V3", pin2: "net.RS485_RE1" }} />
-		<resistor {...res10k_1pct} layer="bottom" name="R54" schX={-0.8} schY={1.2} schRotation={-90} connections={{ pin1: "net.P3V3", pin2: "net.RS485_RE2" }} />
-		<resistor {...res10k_1pct} layer="bottom" name="R55" schX={0.8} schY={1.2} schRotation={-90} connections={{ pin1: "net.P3V3", pin2: "net.RS485_RE3" }} />
-		<resistor {...res10k_1pct} layer="bottom" name="R56" schX={2.4} schY={1.2} schRotation={-90} connections={{ pin1: "net.P3V3", pin2: "net.RS485_RE4" }} />
-		<resistor {...res10k_1pct} layer="bottom" name="R22" schX={0} schY={-1.6} schRotation={-90} connections={{ pin1: "net.P3V3", pin2: "net.RS485_RX" }} />
+		<Description text="Shared DE/RE + diode-AND" box={rxBox} position="below" />
+		<resistor {...res10k_1pct} layer="bottom" name="R30" pcbX={-4} pcbY={0} schX={-1.2} schY={0.4} schRotation={-90} connections={{ pin1: "net.P3V3", pin2: "net.RS485_RE" }} />
+		<resistor {...res10k_1pct} layer="bottom" name="R54" pcbX={0} pcbY={0} schX={1.2} schY={0.4} schRotation={-90} connections={{ pin1: "net.RS485_DE", pin2: "net.GND" }} />
+		<resistor {...res1k5_1pct} layer="bottom" name="R22" pcbX={4} pcbY={0} schX={0} schY={-2.0} schRotation={-90} connections={{ pin1: "net.P3V3", pin2: "net.RS485_RX" }} />
 	</group>
 );
 
@@ -146,6 +145,6 @@ export const Rs485Sheet = () => (
 		<Rs485Port index={2} name="port2" schX={3} schY={7.5} pcbX={-10} pcbY={6} />
 		<Rs485Port index={3} name="port3" schX={-10} schY={-4.5} pcbX={10} pcbY={6} />
 		<Rs485Port index={4} name="port4" schX={3} schY={-4.5} pcbX={30} pcbY={6} />
-		<RxCombiner schX={14.6} schY={2} />
+		<RxCombiner schX={18} schY={1} />
 	</>
 );

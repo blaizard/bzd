@@ -1,7 +1,7 @@
 // Board source of truth (the KiCad sheets are no longer kept in sync).
 // Each schematic sheet lives in its own file, subcircuits mirror the dashed functional boxes.
 // Schematic + PCB placement port: the board is 96.62 x 56.24 mm (GDEY0397T81P outline), 2 layers.
-// Routing is disabled until the placement is finalized.
+// Components are grouped per schematic block on the bottom layer; routing is disabled until the floorplan is approved.
 // schX/schY use tscircuit schematic units (1 unit ~= 9.24 mm).
 // PCB coordinates are in mm, relative to the board center (0, 0).
 
@@ -26,12 +26,10 @@ export default () => (
 		<net name="GDR" />
 		<net name="GND" isGroundNet />
 		<net name="P3V3" isPowerNet />
-		<net name="PORT_5V" isPowerNet />
 		<net name="PORT_5V_P1" isPowerNet />
 		<net name="PORT_5V_P2" isPowerNet />
 		<net name="PORT_5V_P3" isPowerNet />
 		<net name="PORT_5V_P4" isPowerNet />
-		<net name="PORT_PWR_FLT" />
 		<net name="RESE" />
 		<net name="RS485_A1" />
 		<net name="RS485_A2" />
@@ -41,14 +39,8 @@ export default () => (
 		<net name="RS485_B2" />
 		<net name="RS485_B3" />
 		<net name="RS485_B4" />
-		<net name="RS485_DE1" />
-		<net name="RS485_DE2" />
-		<net name="RS485_DE3" />
-		<net name="RS485_DE4" />
-		<net name="RS485_RE1" />
-		<net name="RS485_RE2" />
-		<net name="RS485_RE3" />
-		<net name="RS485_RE4" />
+		<net name="RS485_DE" />
+		<net name="RS485_RE" />
 		<net name="RS485_RX" />
 		<net name="RS485_TX" />
 		<net name="SD_CLK" />
@@ -56,7 +48,6 @@ export default () => (
 		<net name="SD_D0" />
 		<net name="USB_DN" />
 		<net name="USB_DP" />
-		<net name="VBUS" isPowerNet />
 		<net name="VSYS" isPowerNet />
 		<net name="VGH" isPowerNet />
 		<net name="VGL" isPowerNet />

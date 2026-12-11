@@ -14,6 +14,7 @@ export const res1m_1pct = {
     jlcpcb: ["C17514"],
   },
   manufacturerPartNumber: "0805W8F1004T5E",
+  cadModel: "0805",
   resistance: "1M",
   tolerance: "1%",
   footprint,

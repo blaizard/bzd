@@ -14,6 +14,7 @@ export const ind1u_20pct_5a = {
     jlcpcb: ["C3002557"],
   },
   manufacturerPartNumber: "CKST322512-1uH/M",
+  cadModel: { jscad: { type: "cuboid", size: [3.7, 2.7, 1.2] }, positionOffset: { x: 0, y: 0, z: -0.6 } },
   inductance: "1uH",
   tolerance: "20%",
   maxCurrentRating: "5A",

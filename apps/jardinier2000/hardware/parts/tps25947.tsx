@@ -54,6 +54,7 @@ export const tps25947 = {
     jlcpcb: ["C3662799"],
   },
   manufacturerPartNumber: "TPS259470ARPWR",
+  cadModel: { jscad: { type: "cuboid", size: [3, 3, 0.8] }, positionOffset: { x: 0, y: 0, z: -0.4 } },
   pinLabels,
   pinAttributes,
   footprint,

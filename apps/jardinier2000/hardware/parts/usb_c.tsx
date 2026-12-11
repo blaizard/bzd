@@ -80,6 +80,7 @@ export const usbC = {
     jlcpcb: ["C3020046"],
   },
   manufacturerPartNumber: "TYPE-C 16PFS 2JCB1.2-H6.5 IPX8",
+  cadModel: { jscad: { type: "cuboid", size: [9, 7.3, 3.3] }, positionOffset: { x: 0, y: 0, z: -1.65 } },
   pinLabels,
   pinAttributes,
   footprint,

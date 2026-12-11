@@ -20,5 +20,6 @@ export const ptc2a = {
     jlcpcb: ["C18198340"],
   },
   manufacturerPartNumber: "1812L200/16GR",
+  cadModel: { jscad: { type: "cuboid", size: [4.5, 3.2, 1] }, positionOffset: { x: 0, y: 0, z: -0.5 } },
   footprint,
 } as const;

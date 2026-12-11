@@ -28,5 +28,6 @@ export const diodeB5819w = {
     jlcpcb: ["C8598"],
   },
   manufacturerPartNumber: "B5819W SL",
+  cadModel: "sod123",
   footprint,
 } as const;

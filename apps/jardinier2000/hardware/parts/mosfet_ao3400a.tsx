@@ -16,5 +16,6 @@ export const mosfetAo3400a = {
     jlcpcb: ["C20917"],
   },
   manufacturerPartNumber: "AO3400A",
+  cadModel: "sot23",
   footprint,
 } as const;

@@ -22,6 +22,7 @@ export const cap20p50v = {
     jlcpcb: ["C1798"],
   },
   manufacturerPartNumber: "CL21C200JBANNNC",
+  cadModel: "0805",
   capacitance: "20pF",
   maxVoltageRating: "50V",
   footprint,

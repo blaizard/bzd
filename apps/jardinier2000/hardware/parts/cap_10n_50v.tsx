@@ -22,6 +22,7 @@ export const cap10n50v = {
     jlcpcb: ["C1710"],
   },
   manufacturerPartNumber: "CL21B103KBANNNC",
+  cadModel: "0805",
   capacitance: "10nF",
   maxVoltageRating: "50V",
   footprint,

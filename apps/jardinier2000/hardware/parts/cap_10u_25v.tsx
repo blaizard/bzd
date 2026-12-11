@@ -22,6 +22,7 @@ export const cap10u25v = {
     jlcpcb: ["C15850"],
   },
   manufacturerPartNumber: "CL21A106KAYNNNE",
+  cadModel: "0805",
   capacitance: "10uF",
   maxVoltageRating: "25V",
   footprint,
