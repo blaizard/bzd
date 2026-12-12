@@ -5,6 +5,7 @@ import typing
 
 from context.context import Context
 from dependencies.interface import Dependencies
+from dependencies.targets import findMacroTargets
 
 _LOCATION = re.compile(r"^(.*):\d+:\d+$")
 _OUTPUT = re.compile(r"^\$\(rootpath .*:([^:]+)\)$")
@@ -61,24 +62,8 @@ class NodejsRequirements:
 	def _targets(self) -> typing.Iterator[tuple[str, pathlib.Path]]:
 		"""Discover the compile targets and their requirement locks."""
 
-		repos = self.context.getLocalBzlmod()
-		expression = " + ".join(["//...", *(f"@{repo}//..." for repo in repos)])
-		result = self.context.localBazel(
-			[
-				"query",
-				f'kind(py_binary, attr(generator_function, "bzd_nodejs_requirements_compile", {expression}))',
-				"--output=streamed_jsonproto",
-			],
-			timeoutS=None,
-		)
 		targets = []
-		for line in result.getStdout().splitlines():
-			if not line.strip():
-				continue
-			entry = json.loads(line)
-			if entry.get("type") != "RULE":
-				continue
-			rule = entry["rule"]
+		for rule in findMacroTargets(self.context, "bzd_nodejs_requirements_compile"):
 			attributes = {attribute["name"]: attribute for attribute in rule["attribute"]}
 			args = attributes.get("args", {}).get("stringListValue", [])
 			try:

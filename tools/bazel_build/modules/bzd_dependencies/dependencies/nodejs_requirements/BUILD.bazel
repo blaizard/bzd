@@ -10,5 +10,6 @@ py_library(
     deps = [
         "//context",
         "//dependencies:interface",
+        "//dependencies:targets",
     ],
 )

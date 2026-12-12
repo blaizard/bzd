@@ -9,3 +9,13 @@ py_library(
     visibility = ["//:__subpackages__"],
     deps = ["//context"],
 )
+
+py_library(
+    name = "targets",
+    srcs = [
+        "__init__.py",
+        "targets.py",
+    ],
+    visibility = ["//:__subpackages__"],
+    deps = ["//context"],
+)

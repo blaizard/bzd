@@ -53,7 +53,10 @@ def github(requirement: dict[str, typing.Any]) -> dict[str, typing.Any]:
 				logs.append(f" - Skipping {name} (does not match {requirement['match']}).")
 				continue
 
+			# Auto discover the platform from the file name only if pattern is None
 			platform = "-".join([constraint for constraint in getConstraintsFromString(name) if constraint is not None])
+			if requirementPlatforms.get(platform) is not None:
+				continue
 
 		if platform in requirementPlatforms:
 			logs.append(f" - Adding {name} for {platform}.")
