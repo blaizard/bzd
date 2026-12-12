@@ -2,6 +2,7 @@
 
 load("@bazel_tools//tools/build_defs/repo:http.bzl", "http_archive")
 load("@bzd_lib//:defs.bzl", "bzd_http_archive", "bzd_repository_multiplatform_maker")
+load("@dependencies//:dependencies.bzl", "esptool")
 
 def _load_cc_sdks(_module_ctx):
     http_archive(
@@ -30,16 +31,15 @@ def _load_tools(_module_ctx):
         repositories = [{
             "build_file": "//tools/esptool:esptool.BUILD.bazel",
             "compatible_with": [
-                Label("@bzd_platforms//al_isa:linux-x86_64"),
+                Label("@bzd_platforms//al_isa:{}".format(platform)),
             ],
             "http": [
                 bzd_http_archive(
-                    sha256 = "b317ce2a532c15eb55a70e290169b9bf25a514fbdb52dce43a3bd5c86fd4a49c",
-                    strip_prefix = "esptool-4.3",
-                    url = "https://data.blaizard.com/file/bzd/esptool/esptool-4.3.zip",
+                    strip_components = 1,
+                    **esptool[platform]
                 ),
             ],
-        }],
+        } for platform in esptool.keys()],
         expose = {
             "esptool": "esptool_binary",
         },

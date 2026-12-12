@@ -100,7 +100,7 @@ sh_binary_wrapper(
                 --device_vid_pid 0x10C4 0xEA60 \
                 --size "$FLASH_SIZE" --chunk {bootloader},0x1000 --chunk "$PARTITION_TABLE",0x8000 --chunk ./image,"$APP_OFFSET","$APP_MAX_SIZE" \
                 -- \
-                --chip esp32 --baud 460800 --before default_reset --after hard_reset write_flash --flash_mode dio --flash_freq 40m --flash_size "$FLASH_SIZE"
+                --chip esp32 --baud 460800 --before default-reset --after hard-reset write-flash --flash-mode dio --flash-freq 40m --flash-size "$FLASH_SIZE"
     """,
     locations = {
         "//tools/esptool:executor_uart": "executor_uart",

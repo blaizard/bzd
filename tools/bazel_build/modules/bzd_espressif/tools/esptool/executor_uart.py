@@ -4,7 +4,7 @@ import sys
 
 from bzd.logging import Logger
 from bzd.utils.binary_builder import makeBinary
-from bzd.utils.run import localPython
+from bzd.utils.run import localCommand
 from bzd.utils.uart import Device, Devices, Uart
 
 logger = Logger("uart")
@@ -63,7 +63,7 @@ if __name__ == "__main__":
 		default="none",
 		help="Flow control.",
 	)
-	parser.add_argument("--esptool", default="esptool.py", help="Path of the esptool.")
+	parser.add_argument("--esptool", default="esptool", help="Path of the esptool.")
 	parser.add_argument("--size", default=None, help="The total size of the binary in bytes.")
 	parser.add_argument(
 		"--chunk",
@@ -97,9 +97,8 @@ if __name__ == "__main__":
 	for chunk in binary.chunks:
 		esptoolArgs += [f"0x{chunk.address:x}", str(chunk.path)]
 
-	result = localPython(
-		script=args.esptool,
-		args=esptoolArgs,
+	result = localCommand(
+		[args.esptool] + esptoolArgs,
 		ignoreFailure=True,
 		stdout=True,
 		stderr=True,
