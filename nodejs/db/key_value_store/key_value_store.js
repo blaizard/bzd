@@ -58,7 +58,7 @@ class KeyValueStoreBucketAccessor {
 	}
 }
 
-/// Key value store for low demanding application, that persists on the local disk.
+/// Base class for key value store implementations.
 export default class KeyValueStore extends AsyncInitialize {
 	constructor() {
 		super();

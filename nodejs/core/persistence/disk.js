@@ -120,7 +120,7 @@ export default class PersistenceDisk {
 	 */
 	async _initialize(ignoreErrors) {
 		// Lock the mutex to make sure no data is accessed while
-		// initializing both the deltas and the data.
+		// initializing the deltas.
 		await this.mutex.lock();
 
 		Exception.assert(!this.savepointTaskId, "A task ID of the periodic task is already created.");
