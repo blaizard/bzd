@@ -1,0 +1,192 @@
+(kicad_sch
+  (version 20250114)
+  (generator circuit-json-to-kicad)
+  (generator_version 0.0.1)
+  (uuid 25d2cbdf-5046-4eb7-bae0-a56b29d50b00)
+  (paper
+    A4
+  )
+  (lib_symbols)
+  (sheet_instances
+    (path "/"
+      (page "1")
+    )
+  )
+  (embedded_fonts no)
+  (sheet
+    (at 25.4 25.4)
+    (size 40 25)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (stroke
+      (width 0.1524)
+      (type solid)
+    )
+    (fill
+      (color 0 0 0 0)
+    )
+    (uuid e6d7a076-0a41-4445-9f5a-c814c0d44074)
+    (property "Sheetname" "Power"
+      (id 0)
+      (at 25.4 24.7 0)
+      (effects
+        (font
+          (size 1.524 1.524)
+        )
+        (justify left bottom)
+      )
+    )
+    (property "Sheetfile" "power.kicad_sch"
+      (id 1)
+      (at 25.4 51.1 0)
+      (effects
+        (font
+          (size 1.524 1.524)
+        )
+        (justify left top)
+      )
+    )
+    (instances
+      (project ""
+        (path "/25d2cbdf-5046-4eb7-bae0-a56b29d50b00"
+          (page "2")
+        )
+      )
+    )
+  )
+  (sheet
+    (at 85.4 25.4)
+    (size 40 25)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (stroke
+      (width 0.1524)
+      (type solid)
+    )
+    (fill
+      (color 0 0 0 0)
+    )
+    (uuid c69ff8eb-fb17-43f9-a3e5-d1affeadc0e3)
+    (property "Sheetname" "MCU / Storage"
+      (id 0)
+      (at 85.4 24.7 0)
+      (effects
+        (font
+          (size 1.524 1.524)
+        )
+        (justify left bottom)
+      )
+    )
+    (property "Sheetfile" "mcu_storage.kicad_sch"
+      (id 1)
+      (at 85.4 51.1 0)
+      (effects
+        (font
+          (size 1.524 1.524)
+        )
+        (justify left top)
+      )
+    )
+    (instances
+      (project ""
+        (path "/25d2cbdf-5046-4eb7-bae0-a56b29d50b00"
+          (page "3")
+        )
+      )
+    )
+  )
+  (sheet
+    (at 25.4 80.4)
+    (size 40 25)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (stroke
+      (width 0.1524)
+      (type solid)
+    )
+    (fill
+      (color 0 0 0 0)
+    )
+    (uuid 2b75ecea-e0e8-4261-98e3-bdf9a135f72e)
+    (property "Sheetname" "RS-485 HUB (4 PORTS)"
+      (id 0)
+      (at 25.4 79.7 0)
+      (effects
+        (font
+          (size 1.524 1.524)
+        )
+        (justify left bottom)
+      )
+    )
+    (property "Sheetfile" "rs_485_hub_4_ports.kicad_sch"
+      (id 1)
+      (at 25.4 106.10000000000001 0)
+      (effects
+        (font
+          (size 1.524 1.524)
+        )
+        (justify left top)
+      )
+    )
+    (instances
+      (project ""
+        (path "/25d2cbdf-5046-4eb7-bae0-a56b29d50b00"
+          (page "4")
+        )
+      )
+    )
+  )
+  (sheet
+    (at 85.4 80.4)
+    (size 40 25)
+    (exclude_from_sim no)
+    (in_bom yes)
+    (on_board yes)
+    (dnp no)
+    (fields_autoplaced yes)
+    (stroke
+      (width 0.1524)
+      (type solid)
+    )
+    (fill
+      (color 0 0 0 0)
+    )
+    (uuid 25420ec4-6116-47a0-bdee-57c3ea804a37)
+    (property "Sheetname" "3.97\" E-PAPER (SSD1677)"
+      (id 0)
+      (at 85.4 79.7 0)
+      (effects
+        (font
+          (size 1.524 1.524)
+        )
+        (justify left bottom)
+      )
+    )
+    (property "Sheetfile" "3_97_e_paper_ssd1677.kicad_sch"
+      (id 1)
+      (at 85.4 106.10000000000001 0)
+      (effects
+        (font
+          (size 1.524 1.524)
+        )
+        (justify left top)
+      )
+    )
+    (instances
+      (project ""
+        (path "/25d2cbdf-5046-4eb7-bae0-a56b29d50b00"
+          (page "5")
+        )
+      )
+    )
+  )
+)
