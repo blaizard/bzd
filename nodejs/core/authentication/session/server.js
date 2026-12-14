@@ -91,7 +91,7 @@ export default class SessionAuthenticationServer extends AuthenticationServer {
 		});
 
 		rest.handle("post", "/auth/logout", async function () {
-			authentication.clearSession(this);
+			await authentication.clearSession(this);
 		});
 
 		/// Use a refresh token to create an access token.
@@ -179,15 +179,20 @@ export default class SessionAuthenticationServer extends AuthenticationServer {
 
 		if (maybeAccessToken) {
 			const [uid, hash] = this._readToken(maybeAccessToken);
-			await this.options.kvs.update(this.options.kvsBucket, uid, (data) => {
-				if (!data.sessions) {
-					return { sessions: {} };
-				}
-				if (Object.hasOwn(data.sessions, hash)) {
-					delete data.sessions[hash];
-				}
-				return data;
-			});
+			await this.options.kvs.update(
+				this.options.kvsBucket,
+				uid,
+				(data) => {
+					if (!data.sessions) {
+						return { sessions: {} };
+					}
+					if (Object.hasOwn(data.sessions, hash)) {
+						delete data.sessions[hash];
+					}
+					return data;
+				},
+				{ sessions: {} },
+			);
 		}
 
 		if (maybeRefreshToken && this.options.removeRefreshToken) {

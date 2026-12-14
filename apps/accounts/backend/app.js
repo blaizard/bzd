@@ -4,7 +4,7 @@ import Backend from "#bzd/nodejs/vue/apps/backend.js";
 import APIv1 from "#bzd/api.json" with { type: "json" };
 import kvsMakeFromConfig from "#bzd/nodejs/db/key_value_store/make_from_config.js";
 import emailMakeFromConfig from "#bzd/nodejs/email/make_from_config.js";
-import ExceptionFactory from "#bzd/nodejs/core/exception.js";
+import ExceptionFactory, { ExceptionPrecondition } from "#bzd/nodejs/core/exception.js";
 import LogFactory from "#bzd/nodejs/core/log.js";
 import RateLimiter from "#bzd/nodejs/core/rate_limit.js";
 import Authentication from "#bzd/nodejs/core/authentication/session/server.js";
@@ -178,10 +178,17 @@ const Log = LogFactory("backend");
 			});
 		},
 		removeRefreshToken: async (uid, hash) => {
-			await users.update(uid, (user) => {
-				user.removeToken(hash);
-				return user;
-			});
+			try {
+				await users.update(uid, (user) => {
+					user.removeToken(hash);
+					return user;
+				});
+			} catch (e) {
+				// Logout is unauthenticated, so the token can reference a user that does not exist.
+				if (!(e instanceof ExceptionPrecondition)) {
+					throw e;
+				}
+			}
 		},
 		refreshToken: async (uid, hash, minDuration, hashNext, callerId = null) => {
 			// Per-caller rate limiting applies first, if a caller identifier is available.

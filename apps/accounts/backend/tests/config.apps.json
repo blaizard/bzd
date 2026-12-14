@@ -1180,6 +1180,51 @@
                     }
                 }
             ]
+        },
+        {
+            "doc": "Logout with a refresh token for a non-existent user does not terminate the backend.",
+            "expects": {
+                "status": 200
+            },
+            "request": [
+                "post",
+                "/api/v1/auth/logout",
+                {
+                    "cookies": {
+                        "refresh_token": "invalid_aa"
+                    }
+                }
+            ]
+        },
+        {
+            "doc": "Logout with a malformed refresh token containing multiple underscores does not terminate the backend.",
+            "expects": {
+                "status": 200
+            },
+            "request": [
+                "post",
+                "/api/v1/auth/logout",
+                {
+                    "cookies": {
+                        "refresh_token": "invalid_aa_bb"
+                    }
+                }
+            ]
+        },
+        {
+            "doc": "Logout with an unknown access token does not terminate the backend.",
+            "expects": {
+                "status": 200
+            },
+            "request": [
+                "post",
+                "/api/v1/auth/logout",
+                {
+                    "cookies": {
+                        "access_token": "invalid_aa"
+                    }
+                }
+            ]
         }
     ]
 }

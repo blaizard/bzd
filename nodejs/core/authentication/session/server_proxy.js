@@ -67,7 +67,7 @@ export default class SessionAuthenticationServerProxy extends SessionAuthenticat
 		});
 
 		rest.handle("post", "/auth/logout", async function () {
-			authentication.clearSession(this);
+			await authentication.clearSession(this);
 		});
 	}
 }
