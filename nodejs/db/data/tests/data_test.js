@@ -170,6 +170,22 @@ describe("Nodes", () => {
 			}
 		});
 
+		it("count of zero", async () => {
+			const data = new Data();
+			data.insert("hello", [[["a", "b"], 1]]);
+
+			{
+				const result = await data.get({ uid: "hello", key: ["a", "b"], count: 0 });
+				Exception.assert(result.hasValue());
+				Exception.assertEqual(result.value(), { data: [], continuation: null });
+			}
+
+			{
+				const result = await data.get({ uid: "hello", key: ["a", "unknown"], count: 0 });
+				Exception.assert(result.isEmpty());
+			}
+		});
+
 		it("continuation", async () => {
 			const data = new Data();
 			const timestamp = timestampUs();

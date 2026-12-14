@@ -682,6 +682,12 @@ describe("Plugin", () => {
 			Exception.assertEqual(response.data, { data: "hello" });
 		}).timeout(10000);
 
+		it("read count of zero", async () => {
+			const response = await tester.send("nodes", "get", "/uid01/hello/string?count=0");
+			Exception.assertEqual(response.status, 200);
+			Exception.assertEqual(response.data, { data: [], continuation: null });
+		}).timeout(10000);
+
 		it("write dictionary", async () => {
 			await tester.send("nodes", "post", "/uid01/hello/dict", {
 				headers: { "Content-Type": "application/json" },

@@ -118,6 +118,26 @@
                 "get",
                 "/api/v1/file?path=%3Cimg%20src%3Dx%20onerror%3Dalert(document.domain)%3E"
             ]
+        },
+        {
+            "doc": "Check that count=0 on an existing node entry returns an empty data set.",
+            "expects": {
+                "status": 200
+            },
+            "request": [
+                "get",
+                "/x/nodes/testnode/data/a?count=0"
+            ]
+        },
+        {
+            "doc": "Check that count=0 on an unknown node returns 404.",
+            "expects": {
+                "status": 404
+            },
+            "request": [
+                "get",
+                "/x/nodes/brand-new-uid-xyz/somekey?count=0"
+            ]
         }
     ]
 }

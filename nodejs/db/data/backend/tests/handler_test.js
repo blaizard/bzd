@@ -78,6 +78,13 @@ describe("handleDataGet", () => {
 		Exception.assertEqual(out.data.length, 2);
 	});
 
+	it("rejects a count that is not a non-negative integer", async () => {
+		const data = new Data();
+		await Exception.assertThrowsWithMatch(async () => {
+			await handleDataGet(data, { uid: "u", key: ["a"], count: -1 });
+		}, "non-negative integer");
+	});
+
 	it("calls getChildren (not get) when keys=true", async () => {
 		const data = new Data();
 		data.insert("u", [

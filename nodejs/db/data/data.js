@@ -386,7 +386,7 @@ export default class Data {
 			const result = page.length ? page : value?.length ? [] : null;
 			return {
 				data: result,
-				continuation: count !== null && page.length == pageSize ? getNextCursor(page, cursor) : null,
+				continuation: count !== null && page.length > 0 && page.length == pageSize ? getNextCursor(page, cursor) : null,
 			};
 		};
 

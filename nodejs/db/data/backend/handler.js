@@ -93,6 +93,11 @@ export async function handleDataGet(
 	continuation = continuation ?? null;
 	fresh = fresh ?? false;
 
+	Exception.assertPrecondition(
+		count === null || (Number.isInteger(count) && count >= 0),
+		"'count' must be a non-negative integer.",
+	);
+
 	Log.trace(
 		"Handle data get with key={}, metadata={}, children={}, count={}, after={}, before={}, include={}, sampling={}, continuation={}, keys={}, fresh={}",
 		key,
