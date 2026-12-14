@@ -55,16 +55,13 @@ runs:
 
               BRANCH=$(echo "$RESPONSE" | sed -E 's/.*"head":\{[^}]*"ref":"([^"]+)".*/\1/')
               SHA=$(echo "$RESPONSE" | sed -E 's/.*"head":\{[^}]*"sha":"([^"]+)".*/\1/')
-              REF="refs/pull/${PR_NUMBER}/head"
 
               echo "pr url: ${PR_URL}"
               echo "response: ${RESPONSE}"
               echo "branch: ${BRANCH}"
-              echo "ref: ${REF}"
               echo "sha: ${SHA}"
 
               echo "branch=${BRANCH}" >> $GITHUB_OUTPUT
-              echo "ref=${REF}" >> $GITHUB_OUTPUT
               echo "sha=${SHA}" >> $GITHUB_OUTPUT
 
         - name: "Checkout Repository"
@@ -74,7 +71,6 @@ runs:
               REPOSITORY: ${{ github.repository }}
               SHA: ${{ steps.metadata.outputs.sha || github.sha }}
               BRANCH: ${{ steps.metadata.outputs.branch || github.head_ref || github.ref_name || '' }}
-              REF: ${{ steps.metadata.outputs.ref || github.ref || '' }}
               TOKEN: ${{ inputs.token }}
               DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
           run: |
@@ -99,22 +95,22 @@ runs:
                 echo "No token provided, skipping authentication setup."
               fi
 
-              fetch_target="${REF:-${BRANCH:-${SHA}}}"
               echo "Inputs:"
               echo "  branch=${BRANCH:-<none>}"
-              echo "  ref=${REF:-<none>}"
               echo "  sha=${SHA:-<none>}"
-              echo "  fetch_target=${fetch_target:-<none>}"
 
-              git fetch --no-tags --depth=1 origin "${fetch_target}"
+              if [[ -z "${SHA}" ]]; then
+                echo "::error::No SHA to checkout."
+                exit 1
+              fi
 
-              # Fetch the specific commit or branch
+              # Pin to the commit this run was created from, even if the branch has moved since.
               if [[ -n "${BRANCH}" ]]; then
-                git fetch --no-tags --depth=1 origin "${BRANCH}:refs/remotes/origin/${BRANCH}"
+                git fetch --no-tags --depth=1 origin "${SHA}:refs/remotes/origin/${BRANCH}"
                 git checkout -B "${BRANCH}" "${SHA}"
                 git branch --set-upstream-to="origin/${BRANCH}" "${BRANCH}"
-                git fetch --unshallow || echo "Already complete or unshallow not supported; continuing..."
               else
+                git fetch --no-tags --depth=1 origin "${SHA}"
                 git checkout --detach "${SHA}"
               fi
 
