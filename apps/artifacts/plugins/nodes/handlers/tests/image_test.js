@@ -13,6 +13,18 @@ const createImage = async (width, height, mime = "image/png") => {
 	return await image.getBuffer(mime);
 };
 
+const createPngHeader = (width, height) => {
+	const signature = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+	const header = Buffer.alloc(25);
+	header.writeUInt32BE(13, 0);
+	header.write("IHDR", 4, "ascii");
+	header.writeUInt32BE(width, 8);
+	header.writeUInt32BE(height, 12);
+	header[16] = 8;
+	header[17] = 0;
+	return Buffer.concat([signature, header]);
+};
+
 const processFile = async (file, options = {}) => {
 	const handlers = new Handlers(
 		{ "/image": { image: options } },
@@ -62,6 +74,13 @@ describe("ImageHandler", () => {
 		Exception.assertEqual([output.metadata.width, output.metadata.height], [64, 32]);
 		assertThumbHash(output.metadata);
 		await assertDimensions(output, 64, 32);
+	});
+
+	it("rejects a png decompression bomb from its header", async () => {
+		const png = createPngHeader(8000, 8000);
+		await Exception.assertThrowsWithMatch(async () => {
+			await processFile(new File({ stream: png, mime: "image/png" }));
+		}, "maximum resolution");
 	});
 
 	it("keeps a jpeg within the bounds unchanged", async () => {

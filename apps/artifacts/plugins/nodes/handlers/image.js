@@ -16,6 +16,12 @@ export default class ImageHandler {
 		this.maxWidth_ = maxWidth;
 		this.maxHeight_ = maxHeight;
 		this.quality_ = quality;
+		this.decoderOptions_ = Object.fromEntries(
+			["image/png", "image/jpeg", "image/gif", "image/bmp", "image/x-ms-bmp", "image/tiff"].map((mime) => [
+				mime,
+				{ maxResolutionInMP: 25 },
+			]),
+		);
 	}
 
 	async process(fragments) {
@@ -183,7 +189,7 @@ export default class ImageHandler {
 
 	async decode_(bytes, type) {
 		try {
-			return await Jimp.fromBuffer(bytes);
+			return await Jimp.fromBuffer(bytes, this.decoderOptions_);
 		} catch (e) {
 			Exception.errorPrecondition("Failed to decode image of type '{:?}': {}", type, e.message);
 		}
