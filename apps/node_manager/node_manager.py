@@ -18,7 +18,7 @@ from bzd.utils.scheduler import Scheduler
 
 if __name__ == "__main__":
 	parser = argparse.ArgumentParser(description="Node Manager.")
-	parser.add_argument("--bind", default="0.0.0.0", help="Address to bind.")
+	parser.add_argument("--bind", default="127.0.0.1", help="Address to bind.")
 	parser.add_argument("--port", default=9999, type=int, help="Port to bind.")
 	parser.add_argument(
 		"--report-rate",

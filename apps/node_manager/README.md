@@ -35,6 +35,9 @@ systemctl start bzd.service
 systemctl status bzd.service
 ```
 
+The server binds to `127.0.0.1` by default. To make it reachable from another machine, add `--bind 0.0.0.0` to
+`ExecStart` and restrict access with a firewall.
+
 To check that the service uses Restart feature which is available in systemd version >= 229,
 `systemctl show bzd.service | grep RuntimeMax`
 
