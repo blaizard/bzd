@@ -60,11 +60,11 @@
           "hatch_smoothing_level": 0,
           "hatch_smoothing_value": 0.1,
           "hatch_thickness": 1.0,
-          "min_clearance": 0.0,
+          "min_clearance": 0.2,
           "min_island_area": 10.0,
           "min_thickness": 0.25,
           "pad_connection": 2,
-          "remove_islands": 1,
+          "remove_islands": 0,
           "thermal_relief_gap": 0.5,
           "thermal_relief_spoke_width": 0.5
         }
@@ -76,7 +76,24 @@
           "width": 0.0
         }
       ],
-      "drc_exclusions": [],
+      "drc_exclusions": [
+        [
+          "hole_clearance|53940900|104294559|618f9738-1460-a7e8-75af-18f800412628|78411fcd-6d7d-4166-8797-93096a9302aa",
+          ""
+        ],
+        [
+          "hole_clearance|53940900|93994605|2a8f8d52-1d16-0112-0f9c-74d20222e892|3de93a27-8d30-4260-a6dd-794a08333ae5",
+          ""
+        ],
+        [
+          "solder_mask_bridge|53940900|103994534|78411fcd-6d7d-4166-8797-93096a9302aa|618f9738-1460-a7e8-75af-18f800412628",
+          ""
+        ],
+        [
+          "solder_mask_bridge|53940900|94294630|3de93a27-8d30-4260-a6dd-794a08333ae5|2a8f8d52-1d16-0112-0f9c-74d20222e892",
+          ""
+        ]
+      ],
       "meta": {
         "version": 2
       },
@@ -329,7 +346,7 @@
     "last_paths": {
       "idf": "",
       "netlist": "",
-      "plot": "",
+      "plot": "output/",
       "specctra_dsn": "",
       "vrml": ""
     },

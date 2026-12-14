@@ -40,8 +40,8 @@ export const PowerSheet = () => (
 			schX="-14"
 			schY="8"
 			schSheetName={SHEET}
-			pcbX={40.4}
-			pcbY={-22}
+			pcbX={-39.04}
+			pcbY={0.86}
 			pcbPositionMode="relative_to_board_anchor"
 			schMaxTraceDistance="0.1"
 		>
@@ -58,10 +58,7 @@ export const PowerSheet = () => (
 			<Description text="Source current is the CC advertisement (default/1.5A/3A); VBUS is 5V." box={usbCBox} position="below" />
 			{/* USB-C INPUT / PD / ESD */}
 			<chip {...usbC} layer="bottom"
-				name="J1" schX={-1.4} schY={5.6}
-				pcbX={4.4}
-				pcbY={7}
-				pcbRotation={90}
+				name="J1" pcbX={-5.81} pcbY={0} pcbRotation={-90} schX={-1.4} schY={5.6}
 				allowOffBoard
 				pcbPositionMode="relative_to_board_anchor"
 				connections={{
@@ -80,7 +77,7 @@ export const PowerSheet = () => (
 				}}
 				noConnect={["SBU1", "SBU2"]}
 			/>
-			<chip {...usblc6} layer="bottom" name="U3" schX={2.4} schY={2.6} pcbX={-2.5} pcbY={0} pcbPositionMode="relative_to_board_anchor" pinLabels={{
+			<chip {...usblc6} layer="bottom" name="U3" pcbX={0} pcbY={0} pcbRotation={-90} schX={2.4} schY={2.6} pcbPositionMode="relative_to_board_anchor" pinLabels={{
 					pin1: "IO1_1",
 					pin2: "GND",
 					pin3: "IO2_3",
@@ -95,12 +92,12 @@ export const PowerSheet = () => (
 					VBUS: "net.VBUS_C",
 					IO1_6: "net.USB_DP_ESD",
 				}} />
-			<resistor {...res5k1_1pct} layer="bottom" name="R3" schX={2.1} schY={5.0} schRotation={-90} pcbX={-3} pcbY={10} pcbPositionMode="relative_to_board_anchor" connections={{ pin1: "net.CC1", pin2: "net.GND" }} />
-			<resistor {...res5k1_1pct} layer="bottom" name="R4" schX={-3.6} schY={4.4} schRotation={-90} pcbX={-3} pcbY={8} pcbPositionMode="relative_to_board_anchor" connections={{ pin1: "net.CC2", pin2: "net.GND" }} />
-			<capacitor {...cap100n50v} layer="bottom" name="C59" schRotation={-90} schX={0.2} schY={0.6} pcbX={-3.5} pcbY={-3} pcbPositionMode="relative_to_board_anchor" connections={{ pin1: "net.VBUS_C", pin2: "net.GND" }} />
-			<capacitor {...cap4u7_50v} layer="bottom" name="C44" pcbX={-8.9} pcbY={20} schX={1.4} schY={0.6} schRotation={-90} connections={{ pin1: "net.VBUS_C", pin2: "net.GND" }} />
-			<resistor {...res22_1pct} layer="bottom" name="R5" schX={4.6} schY={0.9} schRotation={-90} pcbX={1.7} pcbY={-5.0} pcbPositionMode="relative_to_board_anchor" connections={{ pin1: "net.USB_DP_ESD", pin2: "net.USB_DP" }} />
-			<resistor {...res22_1pct} layer="bottom" name="R6" schX={6.1} schY={0.9} schRotation={-90} pcbX={5.9} pcbY={-2} pcbPositionMode="relative_to_board_anchor" connections={{ pin1: "net.USB_DN_ESD", pin2: "net.USB_DN" }} />
+			<resistor {...res5k1_1pct} layer="bottom" name="R3" pcbX={0.63} pcbY={-3.05} pcbRotation={180} schX={2.1} schY={5.0} schRotation={-90} pcbPositionMode="relative_to_board_anchor" connections={{ pin1: "net.CC1", pin2: "net.GND" }} />
+			<resistor {...res5k1_1pct} layer="bottom" name="R4" pcbX={0.51} pcbY={3.05} pcbRotation={180} schX={-3.6} schY={4.4} schRotation={-90} pcbPositionMode="relative_to_board_anchor" connections={{ pin1: "net.CC2", pin2: "net.GND" }} />
+			<capacitor {...cap100n50v} layer="bottom" name="C59" pcbX={0.51} pcbY={8.13} pcbRotation={180} schRotation={-90} schX={0.2} schY={0.6} pcbPositionMode="relative_to_board_anchor" connections={{ pin1: "net.VBUS_C", pin2: "net.GND" }} />
+			<capacitor {...cap4u7_50v} layer="bottom" name="C44" pcbX={0.51} pcbY={5.59} pcbRotation={180} schX={1.4} schY={0.6} schRotation={-90} connections={{ pin1: "net.VBUS_C", pin2: "net.GND" }} />
+			<resistor {...res22_1pct} layer="bottom" name="R5" pcbX={4.57} pcbY={-1.19} pcbRotation={180} schX={4.6} schY={0.9} schRotation={-90} pcbPositionMode="relative_to_board_anchor" connections={{ pin1: "net.USB_DP_ESD", pin2: "net.USB_DP" }} />
+			<resistor {...res22_1pct} layer="bottom" name="R6" pcbX={4.57} pcbY={1.52} pcbRotation={180} schX={6.1} schY={0.9} schRotation={-90} pcbPositionMode="relative_to_board_anchor" connections={{ pin1: "net.USB_DN_ESD", pin2: "net.USB_DN" }} />
 		</group>
 		<group
 			name="buck"
@@ -108,8 +105,8 @@ export const PowerSheet = () => (
 			schX="0"
 			schY="8"
 			schSheetName={SHEET}
-			pcbX={12.72}
-			pcbY={-10.74}
+			pcbX={38.3}
+			pcbY={3.99}
 			pcbPositionMode="relative_to_board_anchor"
 			schMaxTraceDistance="0.1"
 		>
@@ -124,7 +121,7 @@ export const PowerSheet = () => (
 			/>
 			<Description text="3.3 V logic rail from the 5 V bus; 30 V-rated input." box={buckBox} />
 			{/* 3.3V BUCK (TPS62933): the 30 V input rating covers a miswired 5 V source. */}
-			<chip {...tps62933} layer="bottom" name="U2" schX={-0.38} schY={0} connections={{
+			<chip {...tps62933} layer="bottom" name="U2" pcbX={0} pcbY={0} pcbRotation={90} schX={-0.38} schY={0} connections={{
 					RT: "net.GND",
 					VIN: "net.VSYS",
 					GND: "net.GND",
@@ -133,17 +130,17 @@ export const PowerSheet = () => (
 					SS: "net.SS",
 					FB: "net.FB",
 				}} noConnect={["EN"]} />
-			<inductor {...ind1u_20pct_5a} layer="bottom" name="L1" schX={-3.22} schY={0} connections={{ pin1: "net.SW", pin2: "net.P3V3" }} />
-			<resistor {...res220k_1pct} layer="bottom" name="R1" schX={2.2} schY={1.6} schRotation={-90} connections={{ pin1: "net.P3V3", pin2: "net.FB" }} />
-			<resistor {...res75k_1pct} layer="bottom" name="R2" schX={3.8} schY={1.6} schRotation={-90} connections={{ pin1: "net.FB", pin2: "net.GND" }} />
-			<capacitor {...cap10p50v} layer="bottom" name="C9" schX={4.2} schY={-0.6} schRotation={-90} connections={{ pin1: "net.P3V3", pin2: "net.FB" }} />
-			<capacitor {...cap100n50v} layer="bottom" name="C67" schX={0.87} schY={1.6} schRotation={-90} connections={{ pin1: "net.BST", pin2: "net.SW" }} />
-			<capacitor {...cap10n50v} layer="bottom" name="C68" schX={-2.2} schY={-1.2} schRotation={-90} connections={{ pin1: "net.SS", pin2: "net.GND" }} />
-			<capacitor {...cap22u25v} layer="bottom" name="C3" schX={1.5} schY={3.4} schRotation={-90} connections={{ pin1: "net.P3V3", pin2: "net.GND" }} />
-			<capacitor {...cap22u25v} layer="bottom" name="C4" schX={3.1} schY={3.4} schRotation={-90} connections={{ pin1: "net.P3V3", pin2: "net.GND" }} />
-			<capacitor {...cap100n50v} layer="bottom" name="C5" schX={4.7} schY={3.4} schRotation={-90} connections={{ pin1: "net.P3V3", pin2: "net.GND" }} />
-			<capacitor {...cap22u25v} layer="bottom" name="C10" schX={-4.9} schY={2.2} schRotation={-90} connections={{ pin1: "net.VSYS", pin2: "net.GND" }} />
-			<capacitor {...cap100n50v} layer="bottom" name="C64" schX={-3.9} schY={1.6} schRotation={-90} connections={{ pin1: "net.VSYS", pin2: "net.GND" }} />
+			<inductor {...ind1u_20pct_5a} layer="bottom" name="L1" pcbX={0.38} pcbY={-3.94} pcbRotation={90} schX={-3.22} schY={0} connections={{ pin1: "net.SW", pin2: "net.P3V3" }} />
+			<resistor {...res220k_1pct} layer="bottom" name="R1" pcbX={-5.84} pcbY={-0.89} pcbRotation={180} schX={2.2} schY={1.6} schRotation={-90} connections={{ pin1: "net.P3V3", pin2: "net.FB" }} />
+			<resistor {...res75k_1pct} layer="bottom" name="R2" pcbX={-4.57} pcbY={1.65} schX={3.8} schY={1.6} schRotation={-90} connections={{ pin1: "net.FB", pin2: "net.GND" }} />
+			<capacitor {...cap10p50v} layer="bottom" name="C9" pcbX={-5.72} pcbY={-3.05} pcbRotation={180} schX={4.2} schY={-0.6} schRotation={-90} connections={{ pin1: "net.P3V3", pin2: "net.FB" }} />
+			<capacitor {...cap100n50v} layer="bottom" name="C67" pcbX={-2.67} pcbY={-1.76} pcbRotation={90} schX={0.87} schY={1.6} schRotation={-90} connections={{ pin1: "net.BST", pin2: "net.SW" }} />
+			<capacitor {...cap10n50v} layer="bottom" name="C68" pcbX={3.43} pcbY={-0.51} pcbRotation={-90} schX={-2.2} schY={-1.2} schRotation={-90} connections={{ pin1: "net.SS", pin2: "net.GND" }} />
+			<capacitor {...cap22u25v} layer="bottom" name="C3" pcbX={-4.44} pcbY={-5.84} schX={1.5} schY={3.4} schRotation={-90} connections={{ pin1: "net.P3V3", pin2: "net.GND" }} />
+			<capacitor {...cap22u25v} layer="bottom" name="C4" pcbX={-4.43} pcbY={-8.38} schX={3.1} schY={3.4} schRotation={-90} connections={{ pin1: "net.P3V3", pin2: "net.GND" }} />
+			<capacitor {...cap100n50v} layer="bottom" name="C5" pcbX={-4.44} pcbY={-10.8} schX={4.7} schY={3.4} schRotation={-90} connections={{ pin1: "net.P3V3", pin2: "net.GND" }} />
+			<capacitor {...cap22u25v} layer="bottom" name="C10" pcbX={0.38} pcbY={2.79} schX={-4.9} schY={2.2} schRotation={-90} connections={{ pin1: "net.VSYS", pin2: "net.GND" }} />
+			<capacitor {...cap100n50v} layer="bottom" name="C64" pcbX={0.38} pcbY={5.33} schX={-3.9} schY={1.6} schRotation={-90} connections={{ pin1: "net.VSYS", pin2: "net.GND" }} />
 		</group>
 		<group
 			name="portPowerBudget"
@@ -151,8 +148,8 @@ export const PowerSheet = () => (
 			schX="-14"
 			schY="-4"
 			schSheetName={SHEET}
-			pcbX={-41.07}
-			pcbY={14.16}
+			pcbX={-41.58}
+			pcbY={16.84}
 			pcbPositionMode="relative_to_board_anchor"
 			schMaxTraceDistance="0.1"
 		>
@@ -167,7 +164,7 @@ export const PowerSheet = () => (
 			/>
 			<Description text="USB feeds the shared 5 V rail; blocks port-to-USB backfeed and limits total current." box={portPowerBox} position="below" />
 			{/* USB sources the shared 5 V rail; the eFuse blocks port-to-USB backfeed. */}
-			<chip {...tps25947} layer="bottom" name="U14" schX={0} schY={0.4} connections={{
+			<chip {...tps25947} layer="bottom" name="U14" pcbX={0} pcbY={0} pcbRotation={-90} schX={0} schY={0.4} connections={{
 					EN: "net.TPS_UV",
 					OVLO: "net.TPS_OV",
 					IN: "net.VBUS_C",
@@ -177,13 +174,13 @@ export const PowerSheet = () => (
 					ITIMER: "net.TPS_ITIMER",
 				}} noConnect={["AUXOFF", "N_FLT", "DVDT"]} />
 			{/* ILIM = 3334 / R_ILM => 1k = 3.33 A (3.0 A min) for the whole 5 V rail (board + ports). */}
-			<resistor {...res1k_1pct} layer="bottom" name="R50" schX={2.25} schY={-0.6} schRotation={-90} connections={{ pin1: "net.TPS_ILM", pin2: "net.GND" }} />
+			<resistor {...res1k_1pct} layer="bottom" name="R50" pcbX={0.02} pcbY={2.9} schX={2.25} schY={-0.6} schRotation={-90} connections={{ pin1: "net.TPS_ILM", pin2: "net.GND" }} />
 			{/* Divider: UVLO rise ~4.41 V, OVLO rise ~5.75 V, above the 5.5 V USB-C VBUS maximum. */}
-			<resistor {...res100k_1pct} layer="bottom" name="R51" schX={3.5} schY={3.0} schRotation={-90} connections={{ pin1: "net.VBUS_C", pin2: "net.TPS_UV_SER" }} />
-			<resistor {...res15k_1pct} layer="bottom" name="R57" schX={3.5} schY={1.8} schRotation={-90} connections={{ pin1: "net.TPS_UV_SER", pin2: "net.TPS_UV" }} />
-			<resistor {...res10k_1pct} layer="bottom" name="R52" schX={3.5} schY={0.6} schRotation={-90} connections={{ pin1: "net.TPS_UV", pin2: "net.TPS_OV" }} />
-			<resistor {...res33k_1pct} layer="bottom" name="R53" schX={3.5} schY={-0.6} schRotation={-90} connections={{ pin1: "net.TPS_OV", pin2: "net.GND" }} />
-			<capacitor {...cap1n50v} layer="bottom" name="C62" schX={3.8} schY={-3.4} schRotation={-90} connections={{ pin1: "net.TPS_ITIMER", pin2: "net.GND" }} />
+			<resistor {...res100k_1pct} layer="bottom" name="R51" pcbX={-1.52} pcbY={-7.85} pcbRotation={180} schX={3.5} schY={3.0} schRotation={-90} connections={{ pin1: "net.VBUS_C", pin2: "net.TPS_UV_SER" }} />
+			<resistor {...res15k_1pct} layer="bottom" name="R57" pcbX={2.94} pcbY={-5.23} pcbRotation={180} schX={3.5} schY={1.8} schRotation={-90} connections={{ pin1: "net.TPS_UV_SER", pin2: "net.TPS_UV" }} />
+			<resistor {...res10k_1pct} layer="bottom" name="R52" pcbX={0.49} pcbY={-2.77} schX={3.5} schY={0.6} schRotation={-90} connections={{ pin1: "net.TPS_UV", pin2: "net.TPS_OV" }} />
+			<resistor {...res33k_1pct} layer="bottom" name="R53" pcbX={-1.51} pcbY={-5.23} schX={3.5} schY={-0.6} schRotation={-90} connections={{ pin1: "net.TPS_OV", pin2: "net.GND" }} />
+			<capacitor {...cap1n50v} layer="bottom" name="C62" pcbX={3.05} pcbY={1.9} pcbRotation={-90} schX={3.8} schY={-3.4} schRotation={-90} connections={{ pin1: "net.TPS_ITIMER", pin2: "net.GND" }} />
 		</group>
 		<group
 			name="busPower"
@@ -191,8 +188,8 @@ export const PowerSheet = () => (
 			schX="0"
 			schY="-4"
 			schSheetName={SHEET}
-			pcbX={11.32}
-			pcbY={-26.07}
+			pcbX={-43.33}
+			pcbY={21.53}
 			pcbPositionMode="relative_to_board_anchor"
 			schMaxTraceDistance="0.1"
 		>
@@ -206,10 +203,10 @@ export const PowerSheet = () => (
 				strokeStyle="dashed"
 			/>
 			<Description text="One 5 V rail (USB through the eFuse + ports); D1 clamps the shared rail." box={busBox} position="above" />
-			<capacitor {...cap100u16v} layer="bottom" name="C61" pcbX={-6} pcbY={0} schX={-1.0} schY={-2.8} schRotation={-90} connections={{ pin1: "net.VSYS", pin2: "net.GND" }} />
-			<capacitor {...cap100n50v} layer="bottom" name="C53" pcbX={1} pcbY={3} schX={0.0} schY={-2.8} schRotation={-90} connections={{ pin1: "net.VSYS", pin2: "net.GND" }} />
-			<capacitor {...cap100u16v} layer="bottom" name="C58" pcbX={0} pcbY={0} schX={1.0} schY={-2.8} schRotation={-90} connections={{ pin1: "net.VSYS", pin2: "net.GND" }} />
-			<diode {...tvsSmbj65ca} layer="bottom" name="D1" pcbX={6} pcbY={0} schX={2.1} schY={-2.8} schRotation={90} variant="tvs" pinLabels={{ pin1: "anode", pin2: "cathode" }} connections={{ cathode: "net.VSYS", anode: "net.GND" }} />
+			<capacitor {...cap100u16v} layer="bottom" name="C61" pcbX={-0.28} pcbY={3.79} pcbRotation={90} schX={-1.0} schY={-2.8} schRotation={-90} connections={{ pin1: "net.VSYS", pin2: "net.GND" }} />
+			<capacitor {...cap100n50v} layer="bottom" name="C53" pcbX={-1.75} pcbY={-1.02} pcbRotation={90} schX={0.0} schY={-2.8} schRotation={-90} connections={{ pin1: "net.VSYS", pin2: "net.GND" }} />
+			<capacitor {...cap100u16v} layer="bottom" name="C58" pcbX={-1.81} pcbY={-5.86} pcbRotation={90} schX={1.0} schY={-2.8} schRotation={-90} connections={{ pin1: "net.VSYS", pin2: "net.GND" }} />
+			<diode {...tvsSmbj65ca} layer="bottom" name="D1" pcbX={3.83} pcbY={3.09} pcbRotation={-90} schX={2.1} schY={-2.8} schRotation={90} variant="tvs" pinLabels={{ pin1: "anode", pin2: "cathode" }} connections={{ cathode: "net.VSYS", anode: "net.GND" }} />
 		</group>
 	</>
 );

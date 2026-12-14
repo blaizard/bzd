@@ -55,5 +55,6 @@ export default () => (
 		<McuSheet />
 		<Rs485Sheet />
 		<EpaperSheet />
+		<silkscreentext text={"Jardinier2000\nv0.3"} fontSize="1.5mm" layer="bottom" pcbX={24.33} pcbY={-8.71} anchorAlignment="bottom_left" />
 	</board>
 );
