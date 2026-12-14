@@ -9,6 +9,7 @@ py_binary(
     ],
 )
 
+# SECURITY(local-only): local player; unauthenticated exec and terminal are intentional.
 bzd_nodejs_binary(
     name = "backend",
     srcs = glob([

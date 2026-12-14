@@ -40,6 +40,8 @@ jobs:
                       ${{ inputs.prompt }}
 
                       IMPORTANT:
+                        - Respect `SECURITY(...)` comments: do not report what they declare intentional.
+                        - Ignore markers that no longer match the current code and configuration.
                         - Prioritize highest severity vulnerability first.
                         - Stop IMMEDIATELY after finding the FIRST vulnerability.
 

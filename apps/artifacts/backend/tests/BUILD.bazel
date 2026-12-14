@@ -2,6 +2,7 @@ load("@bzd_lib//:defs.bzl", "bzd_executable_test")
 load("@bzd_lib//config:defs.bzl", "bzd_config")
 load("//apps/artifacts:defs.bzl", "bzd_artifacts_binary")
 
+# SECURITY(local-only): stub-auth test config and test tokens are test-only.
 bzd_config(
     name = "config_backend",
     srcs = [

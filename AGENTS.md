@@ -99,6 +99,10 @@ The project manages its own toolchains via Bazel. Do NOT install global compiler
 - **Naming:** Follow the project's `camelCase` convention for functions/variables where possible for consistency, although standard Rust `snake_case` is sometimes encountered.
 - **Core:** Core libraries often use `#![no_std]`.
 
+### Security Markers
+
+`SECURITY(<mode>): <reason>` marks intentional behavior that security scans must not report. Use the narrowest mode, keep the marker accurate, and remove it when the behavior changes.
+
 ## Project Structure
 
 - `cc/`: C++ core library, containers, and platform abstractions.

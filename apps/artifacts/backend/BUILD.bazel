@@ -10,6 +10,7 @@ exports_files([
     "config.nodes.sensors.json",
 ])
 
+# SECURITY(local-only): test tokens, memory volumes and disk "." are local/test only.
 bzd_config_default(
     name = "config",
     srcs = [
