@@ -78,6 +78,35 @@ describe("CachingProxy garbage collector", () => {
 		Exception.assertEqual(result.orphanFilesDeleted, 1);
 	});
 
+	it("completes after a blocked request with a full cache", async () => {
+		tester = new PluginTester();
+		tester.register("cache", Plugin, {
+			storage: {
+				type: "memory",
+				data: {
+					"metadata.json": JSON.stringify({ "dir/file": 1 }),
+					dir: { file: "hello" },
+				},
+				write: true,
+			},
+			cachingProxy: { maxStorageSize: 1 },
+		});
+		await tester.start();
+
+		const response = await tester.send(
+			"cache",
+			"get",
+			"/@caching-proxy/http/127.0.0.1:8081/",
+			{},
+			/*throwOnFailure*/ false,
+		);
+		Exception.assertEqual(response.status, 400);
+
+		const result = await runGC(tester);
+		Exception.assertEqual(result.filesDeleted, 1);
+		Exception.assertEqual(result.totalSize, 0);
+	});
+
 	it("deletes orphan leaf directories containing no files", async () => {
 		tester = new PluginTester();
 		tester.register("cache", Plugin, {

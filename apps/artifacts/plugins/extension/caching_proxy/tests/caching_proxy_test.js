@@ -55,6 +55,35 @@ describe("CachingProxy SSRF", () => {
 		Exception.assertEqual(response.status, 400);
 	});
 
+	it("does not persist metadata for blocked requests", async () => {
+		tester = new PluginTester();
+		tester.register("cache", Plugin, {
+			storage: {
+				type: "memory",
+				data: {},
+				write: true,
+			},
+			cachingProxy: {},
+		});
+		await tester.start();
+
+		const response = await tester.send(
+			"cache",
+			"get",
+			"/@caching-proxy/http/127.0.0.1:8081/",
+			{},
+			/*throwOnFailure*/ false,
+		);
+		Exception.assertEqual(response.status, 400);
+
+		// Blocked requests must not register phantom metadata entries, otherwise
+		// the metadata update process fails while trying to sync them.
+		await tester.serviceRun("cache.cache", "cache.update-metadata");
+
+		const storage = tester.plugins["cache"].instance.getStorage();
+		Exception.assert(!(await storage.is(["metadata.json"])), "No metadata should be persisted for blocked requests.");
+	});
+
 	it("does not reject allow-listed targets", async () => {
 		tester = new PluginTester();
 		tester.register("cache", Plugin, {

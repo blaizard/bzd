@@ -120,12 +120,12 @@ async function readGlobalMetadata(storage) {
 	}
 }
 
-async function syncGlobalMetadata(storage, metadataUpdate) {
+async function syncGlobalMetadata(plugin, metadataUpdate) {
 	let keys = Object.keys(metadataUpdate);
 	const nbEntries = keys.length;
 	if (nbEntries > 0) {
+		const storage = plugin.getStorage();
 		await plugin.locks.lock(PATH_GLOBAL_METADATA, async () => {
-			const storage = plugin.getStorage();
 			const metadata = await readGlobalMetadata(storage);
 			while (keys.length > 0) {
 				const path = keys.pop();
@@ -163,11 +163,9 @@ export default function extensionCachingProxy(plugin, options, provider, endpoin
 		const pathList = inputsToPath(url, headersRequest);
 		const storage = plugin.getStorage();
 
-		// Update the global metadata.
-		globalMetadataUpdate[pathList.join("/")] = Date.now();
-
 		try {
 			const readStream = await storage.read(pathList);
+			globalMetadataUpdate[pathList.join("/")] = Date.now();
 			const transform = new CacheEntryReader((metadata) => {
 				sendMetadata(context, metadata);
 			});
@@ -199,6 +197,7 @@ export default function extensionCachingProxy(plugin, options, provider, endpoin
 						try {
 							await Promise.all([promiseSend, promiseWrite]);
 							await storage.move(temporaryPath, pathList);
+							globalMetadataUpdate[pathList.join("/")] = Date.now();
 						} catch (e) {
 							// Destroy all the pipes first.
 							readStream.destroy();
@@ -282,7 +281,7 @@ export default function extensionCachingProxy(plugin, options, provider, endpoin
 				// If it needs some cleanup.
 				if (totalSize > maxStorageSize) {
 					// Make sure the metadata is in-sync with the actual.
-					await syncGlobalMetadata(storage, globalMetadataUpdate);
+					await syncGlobalMetadata(plugin, globalMetadataUpdate);
 					await plugin.locks.lock(PATH_GLOBAL_METADATA, async () => {
 						const metadata = await readGlobalMetadata(storage);
 
@@ -343,8 +342,7 @@ export default function extensionCachingProxy(plugin, options, provider, endpoin
 	provider.addTimeTriggeredProcess(
 		"cache.update-metadata",
 		async () => {
-			const storage = plugin.getStorage();
-			return await syncGlobalMetadata(storage, globalMetadataUpdate);
+			return await syncGlobalMetadata(plugin, globalMetadataUpdate);
 		},
 		{
 			periodS: 60,
