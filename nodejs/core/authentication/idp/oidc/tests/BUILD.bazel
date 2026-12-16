@@ -1,0 +1,15 @@
+load("@bzd_rules_nodejs//nodejs:defs.bzl", "bzd_nodejs_test")
+
+bzd_nodejs_test(
+    name = "oidc",
+    srcs = ["oidc_test.js"],
+    main = "oidc_test.js",
+    packages = [
+        "@nodejs_deps//:jsonwebtoken",
+    ],
+    deps = [
+        "//nodejs/core:exception",
+        "//nodejs/core/authentication/idp/oidc:authentication",
+        "//nodejs/core/http/mock:server_context",
+    ],
+)

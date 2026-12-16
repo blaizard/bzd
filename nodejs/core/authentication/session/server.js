@@ -81,15 +81,6 @@ export default class SessionAuthenticationServer extends AuthenticationServer {
 
 		const authentication = this;
 
-		// This endpoint returns a refresh token.
-		// A refresh token is stored in the user database and is similar to an OAuth token.
-		// It can be exchanged to an access token with /auth/refresh.
-		rest.handle("post", "/auth/login", async function (inputs) {
-			// Verify uid/password pair
-			Exception.assertPrecondition(inputs.password, "Missing password");
-			return await authentication._login(this, inputs.identifier, inputs.persistent, inputs.uid, inputs.password);
-		});
-
 		rest.handle("post", "/auth/logout", async function () {
 			await authentication.clearSession(this);
 		});
@@ -148,19 +139,23 @@ export default class SessionAuthenticationServer extends AuthenticationServer {
 		// If refresh token is coming from the cookie, set cookies as well.
 		if (!refreshToken) {
 			// Set the access token.
-			context.setCookie("access_token", maybeTokenObject.token, {
-				httpOnly: true,
-				sameSite: "strict",
-				maxAge: maybeTokenObject.timeout * 1000,
-			});
+			context.setCookie(
+				"access_token",
+				maybeTokenObject.token,
+				Object.assign(this._cookieOptions(context), {
+					maxAge: maybeTokenObject.timeout * 1000,
+				}),
+			);
 
 			// Set the refresh token (if needed).
 			if ("refresh_token" in maybeTokenObject) {
-				context.setCookie("refresh_token", maybeTokenObject.refresh_token, {
-					httpOnly: true,
-					sameSite: "strict",
-					newMaxAge: maybeTokenObject.refresh_timeout ? maybeTokenObject.refresh_timeout * 1000 : undefined,
-				});
+				context.setCookie(
+					"refresh_token",
+					maybeTokenObject.refresh_token,
+					Object.assign(this._cookieOptions(context), {
+						maxAge: maybeTokenObject.refresh_timeout * 1000,
+					}),
+				);
 				delete maybeTokenObject.refresh_token;
 				delete maybeTokenObject.refresh_timeout;
 			}
@@ -169,13 +164,26 @@ export default class SessionAuthenticationServer extends AuthenticationServer {
 		return maybeTokenObject;
 	}
 
+	_cookieOptions(context, extra = {}) {
+		return Object.assign(
+			{
+				httpOnly: true,
+				sameSite: "strict",
+				secure: context.getHost().startsWith("https://"),
+				path: "/",
+			},
+			extra,
+		);
+	}
+
 	async clearSession(context) {
 		// Remove the cookies
 		const maybeAccessToken = AuthenticationServer._getAccessToken(context);
-		context.deleteCookie("access_token");
+		const cookieOptions = this._cookieOptions(context);
+		context.deleteCookie("access_token", cookieOptions);
 		const maybeRefreshToken = context.getCookie("refresh_token", null);
-		context.deleteCookie("refresh_token");
-		context.deleteCookie("local_refresh_token");
+		context.deleteCookie("refresh_token", cookieOptions);
+		context.deleteCookie("local_refresh_token", cookieOptions);
 
 		if (maybeAccessToken) {
 			const [uid, hash] = this._readToken(maybeAccessToken);
@@ -201,37 +209,26 @@ export default class SessionAuthenticationServer extends AuthenticationServer {
 		}
 	}
 
-	async _loginWithUIDImpl(context, uid, identifier, persistent) {
-		return await this._login(context, identifier, persistent, uid);
+	async _loginWithVerifiedIdentityImpl(context, uid, scopes, identifier, persistent) {
+		return await this._issueSession(context, new Session(uid, scopes), identifier, persistent);
 	}
 
-	async _login(context, identifier, persistent, uid, password = undefined) {
-		const sessionInfoResult = await this.options.verifyIdentity(uid, password, context.getIp());
-		if (sessionInfoResult.hasValue()) {
-			const session = new Session(sessionInfoResult.value().uid, sessionInfoResult.value().scopes);
+	async _issueSession(context, session, identifier, persistent) {
+		const timeoutS = persistent
+			? this.options.tokenRefreshLongTermExpiresIn
+			: this.options.tokenRefreshShortTermExpiresIn;
+		const refreshToken = await this._makeRefreshToken(identifier, session, timeoutS);
 
-			const timeoutS = persistent
-				? this.options.tokenRefreshLongTermExpiresIn
-				: this.options.tokenRefreshShortTermExpiresIn;
-			const refreshToken = await this._makeRefreshToken(identifier, session, timeoutS);
-
-			context.setCookie("refresh_token", refreshToken, {
-				httpOnly: true,
-				sameSite: "strict",
+		context.setCookie(
+			"refresh_token",
+			refreshToken,
+			Object.assign(this._cookieOptions(context), {
 				maxAge: timeoutS * 1000,
-			});
+			}),
+		);
 
-			// Generate the access token.
-			return await this._makeAccessToken(session);
-		}
-
-		switch (sessionInfoResult.error()) {
-			case AuthenticationServer.ErrorVerifyIdentity.tooManyAttempts:
-				throw context.httpError(429, "Too Many Requests");
-			case AuthenticationServer.ErrorVerifyIdentity.unauthorized:
-			default:
-				throw this.httpErrorUnauthorized(/*requestAuthentication*/ false);
-		}
+		// Generate the access token.
+		return await this._makeAccessToken(session);
 	}
 
 	async _makeSSOTokenImpl(identifier, session) {

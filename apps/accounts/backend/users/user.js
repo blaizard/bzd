@@ -1,11 +1,8 @@
-import Crypto from "crypto";
-
 import ExceptionFactory from "#bzd/nodejs/core/exception.js";
 import LogFactory from "#bzd/nodejs/core/log.js";
 import Subscription from "#bzd/apps/accounts/backend/users/subscription.js";
 import TokenInfo from "#bzd/apps/accounts/backend/users/token.js";
 import Roles from "#bzd/apps/accounts/backend/users/roles.js";
-import Bcrypt from "#bzd/nodejs/core/cryptography/bcrypt.js";
 
 const Exception = ExceptionFactory("user");
 const Log = LogFactory("user");
@@ -50,98 +47,9 @@ export default class User {
 		return this.value.email;
 	}
 
-	getPassword() {
-		return this.value.password || null;
-	}
-
 	setLastLogin() {
 		this.modified.push("last_login");
 		this.value.last_login = Date.now();
-	}
-
-	setLastFailedLogin() {
-		this.modified.push("last_failed_login");
-		this.value.last_failed_login = Date.now();
-	}
-
-	setLastPasswordReset() {
-		this.modified.push("last_password_reset");
-		this.value.last_password_reset = Date.now();
-	}
-
-	async setPassword(password) {
-		Exception.assertPrecondition(
-			typeof password == "string",
-			"The password must be a string, instead: '{:?}'",
-			password,
-		);
-		this.modified.push("password");
-		const hash = await Bcrypt.hash(password);
-		this.value.password = hash;
-	}
-
-	async isPasswordEqual(password) {
-		if (!this.value.password || !password) {
-			return false;
-		}
-		Exception.assertPrecondition(
-			typeof password == "string",
-			"The password must be a string, instead: '{:?}'",
-			password,
-		);
-		return await Bcrypt.compare(this.value.password, password);
-	}
-
-	/// Set the password reset token of the user.
-	///
-	/// Only the hash of the token is stored, so that a leaked database cannot be used to reset a password.
-	/// Overwriting replaces any previous token (rotation).
-	///
-	/// \param token The raw token to be stored.
-	/// \param durationMs Validity duration of the token in milliseconds.
-	setPasswordResetToken(token, durationMs = 3600 * 1000) {
-		this.modified.push("password_reset");
-		this.value.password_reset = {
-			hash: Crypto.createHash("sha256").update(token).digest("hex"),
-			expiration: Date.now() + durationMs,
-		};
-		this.setLastPasswordReset();
-	}
-
-	/// Set a random password reset token.
-	///
-	/// Only the hash of the token is stored, so that a leaked database cannot be used to reset a password.
-	/// Overwriting replaces any previous token (rotation).
-	///
-	/// \param durationMs Validity duration of the token in milliseconds.
-	/// \return The raw token to be given to the user.
-	setRandomPasswordResetToken(durationMs = 3600 * 1000) {
-		const token = Crypto.randomBytes(32).toString("hex");
-		this.setPasswordResetToken(token, durationMs);
-		return token;
-	}
-
-	/// Check if a password reset token is valid (present and not expired).
-	///
-	/// \param token The raw token to be checked.
-	/// \return true if the token matches and is not expired, false otherwise.
-	checkPasswordResetToken(token) {
-		if (!token || !this.value.password_reset) {
-			return false;
-		}
-		if (this.value.password_reset.expiration < Date.now()) {
-			return false;
-		}
-		const hash = Crypto.createHash("sha256").update(token).digest("hex");
-		return this.value.password_reset.hash === hash;
-	}
-
-	/// Remove the password reset token, making it single use.
-	clearPasswordResetToken() {
-		if ("password_reset" in this.value) {
-			this.modified.push("password_reset");
-			delete this.value.password_reset;
-		}
 	}
 
 	getCreationTimestamp() {
@@ -150,14 +58,6 @@ export default class User {
 
 	getLastLoginTimestamp() {
 		return this.value.last_login || 0;
-	}
-
-	getLastFailedLoginTimestamp() {
-		return this.value.last_failed_login || 0;
-	}
-
-	getLastPasswordResetTimestamp() {
-		return this.value.last_password_reset || 0;
 	}
 
 	getRoles() {
@@ -360,8 +260,6 @@ export default class User {
 			email: this.getEmail(),
 			creation: this.getCreationTimestamp(),
 			last_login: this.getLastLoginTimestamp(),
-			last_failed_login: this.getLastFailedLoginTimestamp(),
-			last_password_reset: this.getLastPasswordResetTimestamp(),
 			payments: this.getPayments(),
 			roles: this.getRoles(),
 			scopes: this.getScopes().toList(),

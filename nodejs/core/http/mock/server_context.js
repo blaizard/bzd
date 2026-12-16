@@ -103,6 +103,10 @@ export default class MockServerContext extends HttpServerContextCommon {
 		delete this.request.cookies[name];
 	}
 
+	isResponseSent() {
+		return this.response.end;
+	}
+
 	setStatus(code) {
 		Exception.assert(!this.response.end, "Response is already sent.");
 		Exception.assert(this.response.status === null, "Status already set.");

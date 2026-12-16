@@ -20,9 +20,7 @@ bzd_nodejs_config(
     name = "config_nodejs",
     config = ":config",
     expose = {
-        "facebookAppId": "configFacebookAppId",
         "googleCaptchaSiteKey": "configGoogleCaptchaSiteKey",
-        "googleClientId": "configGoogleClientId",
         "url": "configUrl",
     },
     visibility = [

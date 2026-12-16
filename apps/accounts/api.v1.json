@@ -29,27 +29,11 @@
                 }
             }
         },
-        "/password-change": {
-            "post": {
-                "documentation": "Change the user's password.",
-                "request": {
-                    "type": "json",
-                    "validation": {
-                        "password": "mandatory",
-                        "token": "mandatory",
-                        "uid": "mandatory"
-                    }
-                }
-            }
-        },
-        "/password-reset": {
-            "post": {
-                "documentation": "Perform a reset request of a password.",
-                "request": {
-                    "type": "json",
-                    "validation": {
-                        "uid": "mandatory"
-                    }
+        "/idp": {
+            "get": {
+                "documentation": "List configured identity providers.",
+                "response": {
+                    "type": "json"
                 }
             }
         },

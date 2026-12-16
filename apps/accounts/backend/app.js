@@ -8,30 +8,28 @@ import ExceptionFactory, { ExceptionPrecondition } from "#bzd/nodejs/core/except
 import LogFactory from "#bzd/nodejs/core/log.js";
 import RateLimiter from "#bzd/nodejs/core/rate_limit.js";
 import Authentication from "#bzd/nodejs/core/authentication/session/server.js";
-import AuthenticationGoogle from "#bzd/nodejs/core/authentication/google/server.js";
-import AuthenticationFacebook from "#bzd/nodejs/core/authentication/facebook/server.js";
-import Result from "#bzd/nodejs/utils/result.js";
+import OidcAuthentication from "#bzd/nodejs/core/authentication/idp/oidc/authentication.js";
+import StubAuthentication from "#bzd/nodejs/core/authentication/idp/stub/authentication.js";
 import { HttpClient } from "#bzd/nodejs/core/http/client.js";
-import User from "#bzd/apps/accounts/backend/users/user.js";
 import Users from "#bzd/apps/accounts/backend/users/users.js";
 import Applications from "#bzd/apps/accounts/backend/applications/applications.js";
 import TokenInfo from "#bzd/apps/accounts/backend/users/token.js";
 import TestData from "#bzd/apps/accounts/backend/test_data/test_data.js";
-import { configUrl, configGoogleClientId } from "#bzd/apps/accounts/config_nodejs.js";
+import { configUrl } from "#bzd/apps/accounts/config_nodejs.js";
 import {
 	configKvs,
 	configEmail,
-	configGoogleClientSecret,
 	configGoogleCaptchaSecretKey,
 	configSupportURL,
 	configPayment,
 	configTests,
+	configIdp,
+	configAdminEmails,
 } from "#bzd/apps/accounts/backend/config_nodejs.js";
 import paymentMakeFromConfig from "#bzd/nodejs/payment/make_from_config.js";
 import EmailManager from "#bzd/apps/accounts/backend/email/manager.js";
 import Subscription from "#bzd/apps/accounts/backend/users/subscription.js";
 import FileSystem from "#bzd/nodejs/core/filesystem.js";
-import { delayMs } from "#bzd/nodejs/utils/delay.js";
 
 const Exception = ExceptionFactory("backend");
 const Log = LogFactory("backend");
@@ -48,10 +46,7 @@ const Log = LogFactory("backend");
 
 	// ---- Headers to be used ----
 
-	const headers = {
-		// Needed for Google authentication.
-		"Cross-Origin-Opener-Policy": "same-origin-allow-popups",
-	};
+	const headers = {};
 	if (program.opts().testData) {
 		// This allows http and https interoperability.
 		headers["Referrer-Policy"] = "no-referrer-when-downgrade";
@@ -76,99 +71,60 @@ const Log = LogFactory("backend");
 	const applications = new Applications(keyValueStore);
 
 	// Rate limiting
-	let emailLimiter;
-	let ipLimiter;
 	let refreshLimiter;
 
-	// ---- Helpers ----
-
-	/// Generate a reset password link for a specific user.
-	async function createResetPasswordLink(user, newPassword = false) {
-		// Create a single-use, expiring reset token and persist only its hash.
-		let token;
-		user = await users.update(
-			user.getUid(),
-			(user) => {
-				token = user.setRandomPasswordResetToken();
-				return user;
-			},
-			/*silent*/ true,
-		);
-
-		return (
-			configUrl() +
-			"/" +
-			(newPassword ? "new" : "reset") +
-			"/" +
-			encodeURIComponent(user.getUid()) +
-			"/" +
-			encodeURIComponent(token)
-		);
+	// Identity providers
+	const baseUrl = configUrl().replace(/\/+$/, "");
+	const makeOnAuthenticated =
+		(type) =>
+		async (context, email, query = {}) => {
+			const user = await users.resolveIdentity(email, configAdminEmails());
+			await backend.authentication.loginWithVerifiedIdentity(
+				context,
+				user.getUid(),
+				user.getScopes().toList(),
+				type,
+				/*persistent*/ true,
+			);
+			const redirectUrl = new URL(baseUrl + "/login");
+			if (query.application) {
+				redirectUrl.searchParams.set("application", query.application);
+			}
+			if (query.redirect) {
+				redirectUrl.searchParams.set("redirect", query.redirect);
+			}
+			return redirectUrl.href;
+		};
+	const authenticationIdps = [];
+	for (const [type, idpConfig] of Object.entries(configIdp())) {
+		switch (type) {
+			case "oidc":
+				authenticationIdps.push(
+					new OidcAuthentication({
+						issuer: idpConfig.issuer,
+						clientId: idpConfig.clientId,
+						clientSecret: idpConfig.clientSecret,
+						baseUrl: baseUrl,
+						onAuthenticated: makeOnAuthenticated(type),
+					}),
+				);
+				break;
+			case "stub":
+				authenticationIdps.push(
+					new StubAuthentication({
+						email: idpConfig.email,
+						onAuthenticated: makeOnAuthenticated(type),
+					}),
+				);
+				break;
+			default:
+				Exception.unreachable("Unsupported identity provider type '{}'.", type);
+		}
 	}
 
 	// ---- Authentication ----
 
-	let authentication = new Authentication({
-		verifyIdentity: async (email, password = null, callerId = null) => {
-			// Per-caller (IP) rate limiting applies first, if a caller identifier is available.
-			if (callerId && (await ipLimiter.isOverLimit(callerId))) {
-				return Result.makeError(Authentication.ErrorVerifyIdentity.tooManyAttempts);
-			}
-			if (await emailLimiter.isOverLimit(email)) {
-				return Result.makeError(Authentication.ErrorVerifyIdentity.tooManyAttempts);
-			}
-
-			// Add timing randomness to avoid account enumeration.
-			await delayMs(Math.random() * 20);
-
-			const maybeUser = await users.getFromEmail(email, /*allowNull*/ true);
-			if (maybeUser === null) {
-				await emailLimiter.record(email);
-				if (callerId) {
-					await ipLimiter.record(callerId);
-				}
-				return Result.makeError(Authentication.ErrorVerifyIdentity.unauthorized);
-			}
-
-			const passwordOk =
-				password !== null
-					? await maybeUser.isPasswordEqual(password)
-					: // SSO login: the identity was already verified upstream, no password to check.
-						true;
-
-			if (!passwordOk) {
-				await emailLimiter.record(email);
-				if (callerId) {
-					await ipLimiter.record(callerId);
-				}
-				await users.update(
-					maybeUser.getUid(),
-					(user) => {
-						user.setLastFailedLogin();
-						return user;
-					},
-					/*silent*/ true,
-				);
-				return Result.makeError(Authentication.ErrorVerifyIdentity.unauthorized);
-			}
-
-			await emailLimiter.reset(email);
-			if (callerId) {
-				await ipLimiter.reset(callerId);
-			}
-			await users.update(
-				maybeUser.getUid(),
-				(user) => {
-					user.setLastLogin();
-					return user;
-				},
-				/*silent*/ true,
-			);
-			return new Result({
-				scopes: maybeUser.getScopes().toList(),
-				uid: maybeUser.getUid(),
-			});
-		},
+	const authentication = new Authentication({
 		saveRefreshToken: async (session, hash, timeoutS, identifier, rolling) => {
 			await users.update(session.getUid(), (user) => {
 				const token = TokenInfo.make(identifier, session.getScopes().toList(), timeoutS, rolling);
@@ -235,13 +191,6 @@ const Log = LogFactory("backend");
 		},
 	});
 
-	const authenticationGoogle = new AuthenticationGoogle(
-		configGoogleClientId(),
-		configGoogleClientSecret(),
-		configUrl(),
-	);
-	const authenticationFacebook = new AuthenticationFacebook();
-
 	// ---- Payment ----
 
 	/// All products must define in Stripe the following metadata:
@@ -258,13 +207,9 @@ const Log = LogFactory("backend");
 					return user;
 				});
 
-				const link = await createResetPasswordLink(maybeUser, /*newPassword*/ true);
-
 				Log.info("Welcome email sent to: {}.", email);
 				await emails.sendWelcome(email, {
-					email: email,
 					support: configSupportURL(),
-					link: link,
 				});
 			}
 			Exception.assert(maybeUser, "The user is not defined.");
@@ -334,24 +279,17 @@ const Log = LogFactory("backend");
 
 	backend.useAuthentication(authentication).useRest(APIv1.rest).useLoggerMemory().setup();
 
-	emailLimiter = new RateLimiter(backend.cache, {
-		bucket: "rate.limit.login",
-		threshold: 5,
-		windowMs: 900 * 1000,
-	});
-	ipLimiter = new RateLimiter(backend.cache, {
-		bucket: "rate.limit.ip",
-		threshold: 30,
-		windowMs: 900 * 1000,
-	});
-	// Keep a separate limiter from 'ipLimiter': the latter is keyed per-IP and reset on successful login.
 	refreshLimiter = new RateLimiter(backend.cache, {
 		bucket: "rate.limit.refresh",
 		threshold: 30,
 		windowMs: 900 * 1000,
 	});
 
-	backend.rest.installPlugins(authenticationGoogle, authenticationFacebook, users, applications, payment);
+	backend.rest.installPlugins(users, applications, payment, ...authenticationIdps);
+
+	backend.rest.handle("get", "/idp", async function () {
+		return { idps: Object.keys(configIdp()) };
+	});
 
 	backend.rest.handle("get", "/sso", async function (inputs, session) {
 		// Get that the application exists.
@@ -369,45 +307,6 @@ const Log = LogFactory("backend");
 			token: token,
 			redirect: application.getRedirect(),
 		};
-	});
-
-	backend.rest.handle("post", "/password-reset", async (inputs) => {
-		const maybeUser = await users.getFromEmail(inputs.uid, /*allowNull*/ true);
-		if (maybeUser === null) {
-			// Don't return any error code if the account does not exist.
-			await delayMs(Math.random() * 2000);
-			return;
-		}
-
-		// Limit the number of password reset attempt for an interval of 1h.
-		if (maybeUser.getLastPasswordResetTimestamp() + 1 * 3600 * 1000 > Date.now()) {
-			await delayMs(Math.random() * 2000);
-			return;
-		}
-
-		const link = await createResetPasswordLink(maybeUser);
-
-		Log.info("Reset password email sent to: {}.", inputs.uid);
-		await emails.sendResetPassword(inputs.uid, {
-			email: inputs.uid,
-			support: configSupportURL(),
-			link: link,
-		});
-	});
-
-	backend.rest.handle("post", "/password-change", async function (inputs) {
-		const maybeUser = await users.get(inputs.uid, /*allowNull*/ true);
-		if (maybeUser === null) {
-			throw backend.authentication.httpErrorUnauthorized(/*requestAuthentication*/ false);
-		}
-		await users.update(maybeUser.getUid(), async (user) => {
-			if (!user.checkPasswordResetToken(inputs.token)) {
-				throw backend.authentication.httpErrorUnauthorized(/*requestAuthentication*/ false);
-			}
-			await user.setPassword(inputs.password);
-			user.clearPasswordResetToken();
-			return user;
-		});
 	});
 
 	const sendContactMessage = async (captcha, from, subject, content) => {

@@ -6,7 +6,9 @@ Web application to handle user accounts, authentication, permissions, informatio
 
 This web application deals with the following:
 
-- Authentication
+- Authentication (delegated to external identity providers, configured under `idp` and `adminEmails` in the backend config)
+
+The OIDC redirect URI is `<url>/api/v1/auth/oidc/callback`.
 
 ## Test
 

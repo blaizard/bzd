@@ -3,7 +3,7 @@ load("@bzd_lib//config:defs.bzl", "bzd_config_default")
 load("@bzd_rules_nodejs//nodejs:defs.bzl", "bzd_nodejs_binary")
 load("//nodejs/bazel:defs.bzl", "bzd_nodejs_config")
 
-# SECURITY(local-only): mock payment, stub email, memory KVS and dummy captcha are local/test only.
+# SECURITY(local-only): mock payment, stub email, stub IdP, memory KVS and dummy captcha are local/test only.
 bzd_config_default(
     name = "config",
     srcs = [
@@ -19,9 +19,10 @@ bzd_nodejs_config(
     name = "config_nodejs",
     config = ":config",
     expose = {
+        "adminEmails": "configAdminEmails",
         "email": "configEmail",
         "googleCaptchaSecretKey": "configGoogleCaptchaSecretKey",
-        "googleClientSecret": "configGoogleClientSecret",
+        "idp": "configIdp",
         "kvs": "configKvs",
         "payment": "configPayment",
         "supportURL": "configSupportURL",
@@ -61,15 +62,13 @@ bzd_nodejs_binary(
         "//apps/accounts/backend/users",
         "//nodejs/core:filesystem",
         "//nodejs/core:rate_limit",
-        "//nodejs/core/authentication/facebook:server",
-        "//nodejs/core/authentication/google:server",
+        "//nodejs/core/authentication/idp/oidc:authentication",
+        "//nodejs/core/authentication/idp/stub:authentication",
         "//nodejs/core/authentication/session:server",
         "//nodejs/core/http:client",
         "//nodejs/db/key_value_store:make_from_config",
         "//nodejs/email:make_from_config",
         "//nodejs/payment:make_from_config",
-        "//nodejs/utils:delay",
-        "//nodejs/utils:result",
         "//nodejs/vue/apps:backend",
     ],
 )

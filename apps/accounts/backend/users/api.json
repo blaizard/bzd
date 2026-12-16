@@ -84,13 +84,7 @@
                 "authentication": [
                     "/self/basic/w"
                 ],
-                "documentation": "Delete current user account",
-                "request": {
-                    "type": "json",
-                    "validation": {
-                        "password": "mandatory"
-                    }
-                }
+                "documentation": "Delete current user account"
             },
             "get": {
                 "authentication": [
@@ -108,9 +102,7 @@
                     "scopes": {
                         "creation": "/self/basic/r",
                         "email": "/self/basic/r",
-                        "last_failed_login": "/self/basic/r",
                         "last_login": "/self/basic/r",
-                        "last_password_reset": "/self/basic/r",
                         "roles": "/self/roles/r",
                         "scopes": "/self/roles/r",
                         "subscriptions": "/self/subscriptions/r",
@@ -126,15 +118,11 @@
                 "documentation": "Update current user information",
                 "request": {
                     "scopes": {
-                        "oldpassword": "/self/basic/w",
-                        "password": "/self/basic/w",
                         "tokens": "/self/tokens/w",
                         "uid": "/users"
                     },
                     "type": "json",
                     "validation": {
-                        "oldpassword": "",
-                        "password": "",
                         "tokens": "",
                         "uid": ""
                     }

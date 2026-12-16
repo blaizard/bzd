@@ -4,10 +4,20 @@
 	@extend %actioner-reset;
 	@extend %clickable;
 
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
 	padding: 0 10px !important;
 
 	text-align: center;
 	white-space: nowrap;
+
+	.irform-button-icon {
+		width: 24px;
+		height: 24px;
+		object-fit: contain;
+	}
 
 	&:active {
 		transform: translateY(2px);

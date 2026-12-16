@@ -42,15 +42,16 @@ export default class AuthenticationServer {
 		this._installRestImpl(rest);
 	}
 
-	/// Attempt to login with a UID only.
+	/// Login with an identity already verified by a trusted authenticator.
 	///
 	/// \param context The http context.
-	/// \param uid The uid to be used for login.
+	/// \param uid The uid associated with the verified identity.
+	/// \param scopes The scopes to associate with the session.
 	/// \param identifier The identifier corresponding to this connection.
 	/// \param persistent If the connection should be persistent or not.
 	/// \return the same data as login.
-	async loginWithUID(context, uid, identifier, persistent) {
-		return await this._loginWithUIDImpl(context, uid, identifier, persistent);
+	async loginWithVerifiedIdentity(context, uid, scopes, identifier, persistent) {
+		return await this._loginWithVerifiedIdentityImpl(context, uid, scopes, identifier, persistent);
 	}
 
 	/// Called when a request is received on the server side, to verify that the content is properly authorized.

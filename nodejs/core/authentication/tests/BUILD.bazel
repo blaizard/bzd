@@ -19,6 +19,7 @@ bzd_nodejs_test(
         "//nodejs/core/authentication:session",
         "//nodejs/core/authentication/session:server",
         "//nodejs/core/http:server_context",
+        "//nodejs/core/http/mock:server_context",
         "//nodejs/db/key_value_store:memory",
     ],
 )

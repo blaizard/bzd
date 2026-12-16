@@ -22,7 +22,7 @@ export default class StubAuthenticationServer extends AuthenticationServer {
 
 	_installRestImpl(rest) {}
 
-	async _loginWithUIDImpl(context, uid, identifier, persistent) {
+	async _loginWithVerifiedIdentityImpl(context, uid, scopes, identifier, persistent) {
 		return {};
 	}
 

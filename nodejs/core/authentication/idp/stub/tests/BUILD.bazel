@@ -1,0 +1,12 @@
+load("@bzd_rules_nodejs//nodejs:defs.bzl", "bzd_nodejs_test")
+
+bzd_nodejs_test(
+    name = "stub",
+    srcs = ["stub_test.js"],
+    main = "stub_test.js",
+    deps = [
+        "//nodejs/core:exception",
+        "//nodejs/core/authentication/idp/stub:authentication",
+        "//nodejs/core/http/mock:server_context",
+    ],
+)

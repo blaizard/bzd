@@ -19,15 +19,21 @@ export default class Users {
 		);
 	}
 
-	/// Convert an email address into a uid.
-	///
-	/// \param email The email to be converted.
-	_emailToUid(email) {
+	_normalizeEmail(email) {
 		Exception.assertPrecondition(
 			typeof email == "string",
 			"The email address must be a string, instead: '{:?}'",
 			email,
 		);
+		const normalized = email.trim().toLowerCase();
+		Exception.assertPrecondition(normalized.length > 0, "The email address cannot be empty.");
+		return normalized;
+	}
+
+	/// Convert an email address into a uid.
+	///
+	/// \param email The normalized email to be converted.
+	_emailToUid(email) {
 		return Crypto.createHash("shake256", { outputLength: 16 }).update(email).digest("hex");
 	}
 
@@ -35,18 +41,45 @@ export default class Users {
 	///
 	/// \param email Email address of the user.
 	async create(email) {
-		const uid = this._emailToUid(email);
+		const normalized = this._normalizeEmail(email);
+		const uid = this._emailToUid(normalized);
 		Exception.assertPrecondition(
 			(await this.get(uid, /*allowNull*/ true)) == null,
 			"A user with this UID '{}' already exists.",
 			uid,
 		);
 
-		const user = User.create(uid, email);
+		const user = User.create(uid, normalized);
 		await this.keyValueStore.set(this.config.bucket, uid, user.data());
 		Log.info("{}: created ({}).", uid, user.getEmail());
 
 		return user;
+	}
+
+	/// Resolve a verified external email to a local user, creating or linking it as needed.
+	async resolveIdentity(email, adminEmails = []) {
+		const normalizedEmail = this._normalizeEmail(email);
+		const adminEmailSet = new Set(adminEmails.map((value) => this._normalizeEmail(value)));
+
+		let user = await this.getFromEmail(normalizedEmail, /*allowNull*/ true);
+		const isNew = user === null;
+		if (isNew) {
+			user = await this.create(normalizedEmail);
+		}
+		return await this.update(
+			user.getUid(),
+			(u) => {
+				if (isNew) {
+					u.addRole("user");
+					if (adminEmailSet.has(normalizedEmail)) {
+						u.addRole("admin");
+					}
+				}
+				u.setLastLogin();
+				return u;
+			},
+			/*silent*/ true,
+		);
 	}
 
 	/// Update user data.
@@ -86,24 +119,12 @@ export default class Users {
 		Log.info("User with uid '{}' has been deleted.", uid);
 	}
 
-	/// Delete an existing user, but only if the supplied password matches.
-	///
-	/// This is used to re-authenticate the caller before this destructive operation.
-	///
-	/// \param uid User ID.
-	/// \param password The password to verify against the stored hash.
-	async deleteWithPassword(uid, password) {
-		const user = await this.get(uid);
-		Exception.assertPrecondition(await user.isPasswordEqual(password), "The password is incorrect");
-		await this.delete(uid);
-	}
-
 	/// Get user data from the email address.
 	///
 	/// \param email The user email.
 	/// \param allowNull If no match, it will return null. If unset, it will throw.
 	async getFromEmail(email, allowNull = false) {
-		const uid = this._emailToUid(email);
+		const uid = this._emailToUid(this._normalizeEmail(email));
 		return await this.get(uid, allowNull);
 	}
 
@@ -142,18 +163,10 @@ export default class Users {
 
 	async _preprocessAndMergePublic(values, user) {
 		Exception.assertPrecondition(
-			Object.keys(values).every((key) => ["password", "oldpassword", "tokens"].includes(key)),
+			Object.keys(values).every((key) => ["tokens"].includes(key)),
 			"Some values cannot be changed: {}",
 			Object.keys(values),
 		);
-
-		// Update password if any.
-		if ("password" in values) {
-			Exception.assertPrecondition("oldpassword" in values, "Missing old password: '{:?}'", values);
-			Exception.assertPrecondition(await user.isPasswordEqual(values.oldpassword), "Old password is different");
-
-			await user.setPassword(values.password);
-		}
 
 		// Update tokens if any.
 		if ("tokens" in values) {
@@ -188,7 +201,7 @@ export default class Users {
 		});
 
 		api.handle("delete", "/user", async (inputs, user) => {
-			await this.deleteWithPassword(user.getUid(), inputs.password);
+			await this.delete(user.getUid());
 		});
 
 		api.handle("get", "/subscription", async function (inputs, user) {

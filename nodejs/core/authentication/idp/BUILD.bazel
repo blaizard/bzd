@@ -4,25 +4,20 @@ bzd_nodejs_library(
     name = "client",
     srcs = [
         "client.js",
-        "facebook.svg",
     ],
-    apis = ["api.json"],
     visibility = ["//visibility:public"],
     deps = [
         "//nodejs/core:exception",
-        "//nodejs/core:log",
-        "//nodejs/core:script",
     ],
 )
 
 bzd_nodejs_library(
-    name = "server",
+    name = "frontend",
     srcs = [
-        "server.js",
+        "frontend.js",
     ],
-    apis = ["api.json"],
     visibility = ["//visibility:public"],
     deps = [
-        "//nodejs/core/http:client",
+        ":client",
     ],
 )

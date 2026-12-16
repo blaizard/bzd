@@ -6,8 +6,10 @@
 		@click="handleClick()"
 		:disabled="disable"
 		:tabindex="disable ? undefined : 0"
-		v-html="contentHtml"
-	></button>
+	>
+		<img v-if="icon" class="irform-button-icon" :src="icon" alt="" />
+		<span v-html="contentHtml"></span>
+	</button>
 </template>
 
 <script>
@@ -34,6 +36,9 @@
 			},
 			googleCaptcha() {
 				return this.getOption("googleCaptcha", null);
+			},
+			icon() {
+				return this.getOption("icon", null);
 			},
 			/// ---- IMPLEMENTATION ----------------------------------
 			attrAction() {

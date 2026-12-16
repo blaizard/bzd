@@ -1,0 +1,245 @@
+import Crypto from "crypto";
+import Jwt from "jsonwebtoken";
+
+import { HttpClient } from "#bzd/nodejs/core/http/client.js";
+import ExceptionFactory from "#bzd/nodejs/core/exception.js";
+import LogFactory from "#bzd/nodejs/core/log.js";
+
+const Exception = ExceptionFactory("authentication", "oidc");
+const Log = LogFactory("authentication", "oidc");
+
+const scope = "openid email profile";
+const apiPrefix = "/api/v1";
+const loginPath = "/auth/oidc/login";
+const callbackPath = "/auth/oidc/callback";
+const flowCookie = "oidc_flow";
+const flowDurationMs = 10 * 60 * 1000;
+const allowedAlgorithms = new Set(["RS256", "RS384", "RS512", "PS256", "PS384", "PS512", "ES256", "ES384", "ES512"]);
+
+/// OIDC relying party handling the authorization code flow with PKCE and registering its web routes.
+///
+/// Assumptions:
+/// - Discovery is available and the token endpoint uses `client_secret_basic`.
+/// - ID tokens are signed (RS/PS/ES) and include a `kid` matching a JWKS key.
+/// - Claims include `sub`, `email`, and the boolean `email_verified: true`.
+/// - One issuer/client per instance; only login is handled (no userinfo, refresh, or logout).
+///
+/// `onAuthenticated(context, email, query)` receives:
+/// - `email`: the verified email from the ID token
+/// - `query`: query parameters preserved from the initial login request.
+export default class OidcAuthentication {
+	constructor(options) {
+		this.options = Object.assign(
+			{
+				issuer: null,
+				clientId: null,
+				clientSecret: null,
+				baseUrl: null,
+				onAuthenticated: null,
+				request: (url, options) => HttpClient.request(url, options),
+			},
+			options,
+		);
+		Exception.assertPrecondition(Boolean(this.options.issuer), "OIDC issuer is not configured.");
+		Exception.assertPrecondition(Boolean(this.options.clientId), "OIDC clientId is not configured.");
+		Exception.assertPrecondition(Boolean(this.options.clientSecret), "OIDC clientSecret is not configured.");
+		Exception.assertPrecondition(Boolean(this.options.baseUrl), "OIDC baseUrl is not configured.");
+		Exception.assertPrecondition(
+			typeof this.options.onAuthenticated === "function",
+			"The OIDC onAuthenticated callback must be set.",
+		);
+		this.redirectUri_ = this.options.baseUrl.replace(/\/+$/, "") + apiPrefix + callbackPath;
+		this.configuration_ = null;
+	}
+
+	static makePkceChallenge(codeVerifier) {
+		return Crypto.createHash("sha256").update(codeVerifier).digest("base64url");
+	}
+
+	async getConfiguration() {
+		if (this.configuration_ === null) {
+			this.configuration_ = await this._fetchConfiguration();
+		}
+		return this.configuration_;
+	}
+
+	async _fetchConfiguration() {
+		const issuer = this.options.issuer.replace(/\/+$/, "");
+		const configuration = await this.options.request(issuer + "/.well-known/openid-configuration", {
+			expect: "json",
+		});
+		Exception.assertPrecondition(
+			configuration && typeof configuration === "object",
+			"Invalid OIDC discovery document.",
+		);
+		for (const endpoint of ["authorization_endpoint", "token_endpoint", "jwks_uri"]) {
+			Exception.assertPrecondition(
+				typeof configuration[endpoint] === "string" && configuration[endpoint].length > 0,
+				"OIDC discovery document is missing '{}'.",
+				endpoint,
+			);
+		}
+		const discoveredIssuer = configuration.issuer || issuer;
+		Exception.assertPrecondition(
+			discoveredIssuer.replace(/\/+$/, "") === issuer,
+			"OIDC issuer mismatch: expected '{}', got '{}'.",
+			issuer,
+			discoveredIssuer,
+		);
+		return Object.assign({}, configuration, { issuer: discoveredIssuer });
+	}
+
+	async makeAuthorizationUrl({ state, nonce, codeVerifier }) {
+		Exception.assertPrecondition(Boolean(state), "Missing OIDC state.");
+		Exception.assertPrecondition(Boolean(nonce), "Missing OIDC nonce.");
+		Exception.assertPrecondition(Boolean(codeVerifier), "Missing OIDC code verifier.");
+		const configuration = await this.getConfiguration();
+		const url = new URL(configuration.authorization_endpoint);
+		url.searchParams.set("response_type", "code");
+		url.searchParams.set("client_id", this.options.clientId);
+		url.searchParams.set("redirect_uri", this.redirectUri_);
+		url.searchParams.set("scope", scope);
+		url.searchParams.set("state", state);
+		url.searchParams.set("nonce", nonce);
+		url.searchParams.set("code_challenge", OidcAuthentication.makePkceChallenge(codeVerifier));
+		url.searchParams.set("code_challenge_method", "S256");
+		return url.href;
+	}
+
+	async exchangeCode({ code, codeVerifier, nonce }) {
+		Exception.assertPrecondition(Boolean(code), "Missing authorization code.");
+		Exception.assertPrecondition(Boolean(codeVerifier), "Missing code verifier.");
+		Exception.assertPrecondition(Boolean(nonce), "Missing nonce.");
+		const configuration = await this.getConfiguration();
+		const body = new URLSearchParams({
+			grant_type: "authorization_code",
+			code: code,
+			redirect_uri: this.redirectUri_,
+			code_verifier: codeVerifier,
+		}).toString();
+		const tokens = await this.options.request(configuration.token_endpoint, {
+			method: "post",
+			data: body,
+			headers: {
+				"Content-Type": "application/x-www-form-urlencoded",
+				Authorization:
+					"Basic " + Buffer.from(this.options.clientId + ":" + this.options.clientSecret).toString("base64"),
+			},
+			expect: "json",
+		});
+		Exception.assertPrecondition(
+			tokens && typeof tokens.id_token === "string",
+			"OIDC token response is missing an id_token.",
+		);
+		const payload = await this._verifyIdToken(tokens.id_token, configuration, nonce);
+		return payload.email;
+	}
+
+	async _verifyIdToken(idToken, configuration, nonce) {
+		const decoded = Jwt.decode(idToken, { complete: true });
+		Exception.assertPrecondition(
+			decoded && decoded.header && typeof decoded.header.kid === "string",
+			"Invalid ID token header.",
+		);
+		const algorithm = decoded.header.alg;
+		Exception.assertPrecondition(allowedAlgorithms.has(algorithm), "Unsupported ID token algorithm '{}'.", algorithm);
+		const jwks = await this.options.request(configuration.jwks_uri, { expect: "json" });
+		const jwk = jwks && Array.isArray(jwks.keys) ? jwks.keys.find((key) => key.kid === decoded.header.kid) : undefined;
+		Exception.assertPrecondition(jwk, "No matching JWK found for key id '{}'.", decoded.header.kid);
+		Exception.assertPrecondition(!jwk.use || jwk.use === "sig", "The JWK is not intended for signatures.");
+		const publicKey = Crypto.createPublicKey({ key: jwk, format: "jwk" });
+		const payload = await new Promise((resolve, reject) => {
+			Jwt.verify(
+				idToken,
+				publicKey,
+				{
+					algorithms: [algorithm],
+					issuer: configuration.issuer,
+					audience: this.options.clientId,
+				},
+				(error, result) => {
+					if (error) {
+						reject(Exception.fromError(error, "Invalid ID token."));
+					} else {
+						resolve(result);
+					}
+				},
+			);
+		});
+		Exception.assertPrecondition(payload.nonce === nonce, "Invalid OIDC nonce.");
+		Exception.assertPrecondition(typeof payload.sub === "string" && payload.sub.length > 0, "Missing sub in ID token.");
+		Exception.assertPrecondition(
+			typeof payload.email === "string" && payload.email.length > 0,
+			"Missing email in ID token.",
+		);
+		Exception.assertPrecondition(payload.email_verified === true, "The email is not verified.");
+		return payload;
+	}
+
+	_cookieOptions(context, extra = {}) {
+		return Object.assign(
+			{
+				httpOnly: true,
+				sameSite: "lax",
+				secure: context.getHost().startsWith("https://"),
+				path: "/",
+			},
+			extra,
+		);
+	}
+
+	/// Register the OIDC login and callback REST endpoints.
+	installRest(rest) {
+		const authentication = this;
+
+		rest.handle("get", loginPath, async function () {
+			const context = this;
+			const state = Crypto.randomBytes(32).toString("base64url");
+			const nonce = Crypto.randomBytes(32).toString("base64url");
+			const codeVerifier = Crypto.randomBytes(64).toString("base64url");
+			const authorizationUrl = await authentication.makeAuthorizationUrl({ state, nonce, codeVerifier });
+			const flow = Jwt.sign(
+				{
+					state,
+					nonce,
+					codeVerifier,
+					query: context.getQueries(),
+				},
+				authentication.options.clientSecret,
+				{ algorithm: "HS256", expiresIn: flowDurationMs / 1000 },
+			);
+			context.setCookie(flowCookie, flow, authentication._cookieOptions(context, { maxAge: flowDurationMs }));
+			context.redirect(authorizationUrl);
+		});
+
+		rest.handle("get", callbackPath, async function () {
+			const context = this;
+			try {
+				let flow;
+				try {
+					flow = Jwt.verify(context.getCookie(flowCookie, null), authentication.options.clientSecret, {
+						algorithms: ["HS256"],
+					});
+				} catch {
+					Exception.errorPrecondition("Invalid OIDC flow cookie.");
+				}
+				context.deleteCookie(flowCookie, authentication._cookieOptions(context));
+				const error = context.getQuery("error", null, String);
+				Exception.assertPrecondition(!error, "OIDC authentication error: '{}'.", error);
+				const state = context.getQuery("state", "", String);
+				Exception.assertPrecondition(flow.state === state, "OIDC state mismatch.");
+				const email = await authentication.exchangeCode({
+					code: context.getQuery("code", "", String),
+					codeVerifier: flow.codeVerifier,
+					nonce: flow.nonce,
+				});
+				const redirectUrl = await authentication.options.onAuthenticated(context, email, flow.query);
+				context.redirect(redirectUrl);
+			} catch (e) {
+				Log.warning("OIDC authentication failed: {}", e);
+				context.deleteCookie(flowCookie, authentication._cookieOptions(context));
+				context.sendStatus(401, "Unauthorized");
+			}
+		});
+	}
+}

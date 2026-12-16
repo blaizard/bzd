@@ -1,6 +1,6 @@
 load("@bzd_rules_nodejs//nodejs:defs.bzl", "bzd_nodejs_library")
 
-# SECURITY(local-only): seeded users and passwords are test data only.
+# SECURITY(local-only): seeded users are test data only.
 bzd_nodejs_library(
     name = "test_data",
     srcs = [

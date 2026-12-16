@@ -1,10 +1,9 @@
-import LangPlugin from "#bzd/nodejs/vue/lang.js";
 import Authentication from "#bzd/nodejs/core/authentication/token/client.js";
-import AuthenticationGoogle from "#bzd/nodejs/core/authentication/google/client.js";
-import AuthenticationFacebook from "#bzd/nodejs/core/authentication/facebook/client.js";
+import IdpPlugin from "#bzd/nodejs/core/authentication/idp/frontend.js";
+import OidcClient from "#bzd/nodejs/core/authentication/idp/oidc/client.js";
+import StubClient from "#bzd/nodejs/core/authentication/idp/stub/client.js";
 import Frontend from "#bzd/nodejs/vue/apps/frontend.js";
 import APIv1 from "#bzd/api.json" with { type: "json" };
-import { configUrl, configGoogleClientId, configFacebookAppId } from "#bzd/apps/accounts/config_nodejs.js";
 
 import App from "#bzd/apps/accounts/frontend/app.vue";
 
@@ -26,12 +25,9 @@ const authentication = new Authentication({
 	},
 });
 
-const authenticationGoogle = new AuthenticationGoogle(configGoogleClientId(), configUrl());
-const authenticationFacebook = new AuthenticationFacebook(configFacebookAppId());
-
 // ---- Frontend ----
 
-const plugins = [authentication, authenticationGoogle, authenticationFacebook];
+const plugins = [authentication];
 frontend
 	.useMetadata({
 		title: "Accounts",
@@ -42,11 +38,8 @@ frontend
 	.useAuthentication({}, authentication)
 	.setup(plugins);
 
-// ---- Languages ----
-
-frontend.app.use(LangPlugin, {
-	gb: () => import("./lang/gb.js"),
-	fr: () => import("./lang/fr.js"),
+frontend.app.use(IdpPlugin, {
+	clients: [new OidcClient(), new StubClient()],
 });
 
 frontend.mount("#app");

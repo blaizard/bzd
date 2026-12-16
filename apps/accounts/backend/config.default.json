@@ -1,10 +1,15 @@
 {
+    "adminEmails": [],
     "email": {
         "from": "hello@dummy.com",
         "type": "stub"
     },
     "googleCaptchaSecretKey": "6LeIxAcTAAAAAGG-vFI1TnRWxMZNFuojJ4WifJWe",
-    "googleClientSecret": "",
+    "idp": {
+        "stub": {
+            "email": "admin@admin.com"
+        }
+    },
     "kvs": {
         "accounts": {
             "name": "accounts",

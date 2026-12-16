@@ -149,14 +149,26 @@ export class HttpServerContext extends HttpServerContextCommon {
 		return name in this.request.cookies ? this.request.cookies[name] : defaultValue;
 	}
 
-	deleteCookie(name) {
-		this.response.cookie(name, undefined, {
-			maxAge: 0,
-		});
+	deleteCookie(name, options = {}) {
+		this.response.cookie(
+			name,
+			undefined,
+			Object.assign(
+				{
+					maxAge: 0,
+					path: "/",
+				},
+				options,
+			),
+		);
 	}
 
 	setStatus(code) {
 		this.response.status(code);
+	}
+
+	isResponseSent() {
+		return this.response.headersSent || this.response.writableEnded;
 	}
 
 	getBody() {

@@ -16,7 +16,6 @@ class RestServerContext {
 		this.context = context;
 		this.rest = rest;
 		this.debug = {};
-		this.manualResponse = false;
 	}
 
 	getEndpoint(endpoint) {
@@ -26,11 +25,6 @@ class RestServerContext {
 
 	addDebug(name, data) {
 		this.debug[name] = data;
-	}
-
-	sendStatus(...args) {
-		this.context.sendStatus(...args);
-		this.manualResponse = true;
 	}
 }
 
@@ -58,12 +52,6 @@ export default class RestServer extends Base {
 				});
 			}
 		}
-	}
-
-	/// Login a user based on his UID.
-	async loginWithUID(context, uid, identifier, persistent) {
-		Exception.assert(this.options.authentication, "Authentication is not enabled.");
-		return await this.options.authentication.loginWithUID(context, uid, identifier, persistent);
 	}
 
 	/// Register a callback to handle a request
@@ -179,7 +167,7 @@ export default class RestServer extends Base {
 					result = context.session.getScopes().filterDictionary(result, responseOptions.scopes);
 				}
 
-				if (!context.manualResponse) {
+				if (!serverContext.isResponseSent()) {
 					context.setStatus(200);
 					switch (responseOptions.type) {
 						case "json":

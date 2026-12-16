@@ -1,0 +1,9 @@
+{
+    "rest": {
+        "/auth/stub/login": {
+            "get": {
+                "documentation": "Login with the stub identity provider."
+            }
+        }
+    }
+}

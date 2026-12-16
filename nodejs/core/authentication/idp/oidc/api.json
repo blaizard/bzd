@@ -1,0 +1,14 @@
+{
+    "rest": {
+        "/auth/oidc/callback": {
+            "get": {
+                "documentation": "Handle OIDC authentication callback."
+            }
+        },
+        "/auth/oidc/login": {
+            "get": {
+                "documentation": "Start OIDC authentication."
+            }
+        }
+    }
+}
