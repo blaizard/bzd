@@ -23,6 +23,12 @@ export default class ValidationSchema {
 				maximum: {
 					type: "number",
 				},
+				minLength: {
+					type: "number",
+				},
+				maxLength: {
+					type: "number",
+				},
 				unit: {
 					type: "string",
 				},
@@ -122,6 +128,24 @@ export default class ValidationSchema {
 					switch (type) {
 						case "string":
 							Exception.assert(typeof value === "string", "[key={}] expected type string, not {:?}", key, value);
+							if ("minLength" in property) {
+								Exception.assert(
+									value.length >= property.minLength,
+									"[key={}] expected minimum length {}, got {}",
+									key,
+									property.minLength,
+									value.length,
+								);
+							}
+							if ("maxLength" in property) {
+								Exception.assert(
+									value.length <= property.maxLength,
+									"[key={}] expected maximum length {}, got {}",
+									key,
+									property.maxLength,
+									value.length,
+								);
+							}
 							if ("enum" in property) {
 								Exception.assert(
 									property.enum.includes(value),
