@@ -1,0 +1,14 @@
+{
+    "rest": {
+        "/auth/facebook/callback": {
+            "get": {
+                "documentation": "Handle Facebook authentication callback."
+            }
+        },
+        "/auth/facebook/login": {
+            "get": {
+                "documentation": "Start Facebook authentication."
+            }
+        }
+    }
+}

@@ -1,0 +1,25 @@
+load("@bzd_rules_nodejs//nodejs:defs.bzl", "bzd_nodejs_library")
+
+bzd_nodejs_library(
+    name = "authentication",
+    srcs = [
+        "authentication.js",
+    ],
+    apis = ["api.json"],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//nodejs/core/authentication/idp/oidc:authentication",
+    ],
+)
+
+bzd_nodejs_library(
+    name = "client",
+    srcs = [
+        "client.js",
+        "icon.svg",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//nodejs/core/authentication/idp:client",
+    ],
+)

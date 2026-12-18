@@ -1,0 +1,14 @@
+{
+    "rest": {
+        "/auth/google/callback": {
+            "get": {
+                "documentation": "Handle Google authentication callback."
+            }
+        },
+        "/auth/google/login": {
+            "get": {
+                "documentation": "Start Google authentication."
+            }
+        }
+    }
+}

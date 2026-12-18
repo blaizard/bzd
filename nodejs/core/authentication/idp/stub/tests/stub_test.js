@@ -26,13 +26,13 @@ describe("StubAuthentication", () => {
 	it("requires an email", async () => {
 		await Exception.assertThrowsWithMatch(() => {
 			new StubAuthentication({ onAuthenticated: () => {} });
-		}, "email is not configured");
+		}, "email");
 	});
 
 	it("requires an authentication callback", async () => {
 		await Exception.assertThrowsWithMatch(() => {
 			new StubAuthentication({ email: "stub@example.com" });
-		}, "onAuthenticated callback must be set");
+		}, "onAuthenticated");
 	});
 
 	it("logs in with the configured email and query", async () => {

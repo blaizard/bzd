@@ -1,6 +1,17 @@
 import ExceptionFactory from "#bzd/nodejs/core/exception.js";
+import ValidationSchema from "#bzd/nodejs/core/validation_schema.js";
 
 const Exception = ExceptionFactory("authentication", "stub");
+
+const optionsSchema = new ValidationSchema({
+	type: "object",
+	properties: {
+		email: { type: "string", minLength: 1 },
+		onAuthenticated: {},
+	},
+	required: ["email", "onAuthenticated"],
+	additionalProperties: false,
+});
 
 const loginPath = "/auth/stub/login";
 
@@ -14,10 +25,7 @@ export default class StubAuthentication {
 			},
 			options,
 		);
-		Exception.assertPrecondition(
-			typeof this.options.email === "string" && this.options.email.length > 0,
-			"The stub email is not configured.",
-		);
+		optionsSchema.validate(this.options);
 		Exception.assertPrecondition(
 			typeof this.options.onAuthenticated === "function",
 			"The stub onAuthenticated callback must be set.",

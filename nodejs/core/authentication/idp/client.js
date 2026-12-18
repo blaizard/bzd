@@ -1,14 +1,22 @@
-import ExceptionFactory from "#bzd/nodejs/core/exception.js";
+import ValidationSchema from "#bzd/nodejs/core/validation_schema.js";
 
-const Exception = ExceptionFactory("authentication", "idp", "client");
+const optionsSchema = new ValidationSchema({
+	type: "object",
+	properties: {
+		type: { type: "string", minLength: 1 },
+		label: { type: "string", minLength: 1 },
+		icon: { type: ["string", "null"] },
+	},
+	required: ["type", "label"],
+	additionalProperties: false,
+});
 
 export default class IdpClient {
 	constructor(options) {
+		optionsSchema.validate(options);
 		this.type = options.type;
 		this.label = options.label;
 		this.icon = options.icon ?? null;
-		Exception.assertPrecondition(Boolean(this.type), "Missing IdP client type.");
-		Exception.assertPrecondition(Boolean(this.label), "Missing IdP client label.");
 	}
 
 	getLoginUrl() {

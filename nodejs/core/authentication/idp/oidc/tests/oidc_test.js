@@ -14,11 +14,14 @@ describe("OidcAuthentication", () => {
 		authorization_endpoint: "https://idp.example/authorize",
 		token_endpoint: "https://idp.example/token",
 		jwks_uri: "https://idp.example/jwks",
+		userinfo_endpoint: "https://idp.example/userinfo",
 	};
 	let privateKey;
 	let publicJwk;
 	let idTokenPayload;
 	let tokenRequest;
+	let userinfoRequest;
+	let userinfoResponse;
 
 	const makeClient = (overrides = {}) =>
 		new OidcAuthentication(
@@ -39,11 +42,16 @@ describe("OidcAuthentication", () => {
 						if (url === configuration.token_endpoint) {
 							tokenRequest = options;
 							return {
+								access_token: "access-token-123",
 								id_token: Jwt.sign(idTokenPayload, privateKey, {
 									algorithm: "RS256",
 									keyid: "key-1",
 								}),
 							};
+						}
+						if (url === configuration.userinfo_endpoint) {
+							userinfoRequest = options;
+							return userinfoResponse;
 						}
 						throw new Error("Unexpected request: " + url);
 					},
@@ -63,6 +71,12 @@ describe("OidcAuthentication", () => {
 
 	beforeEach(() => {
 		tokenRequest = null;
+		userinfoRequest = null;
+		userinfoResponse = {
+			sub: "user-123",
+			email: "user@example.com",
+			email_verified: true,
+		};
 		idTokenPayload = {
 			iss: configuration.issuer,
 			sub: "user-123",
@@ -103,7 +117,7 @@ describe("OidcAuthentication", () => {
 		it("requires configuration", async () => {
 			await Exception.assertThrowsWithMatch(() => {
 				makeClient({ issuer: "" });
-			}, "issuer is not configured");
+			}, "issuer");
 		});
 	});
 
@@ -138,6 +152,7 @@ describe("OidcAuthentication", () => {
 				nonce: "nonce-123",
 			});
 			Exception.assertEqual(email, "user@example.com");
+			Exception.assertEqual(userinfoRequest, null);
 			const form = new URLSearchParams(tokenRequest.data);
 			Exception.assertEqual(form.get("grant_type"), "authorization_code");
 			Exception.assertEqual(form.get("code"), "code-123");
@@ -148,6 +163,72 @@ describe("OidcAuthentication", () => {
 				tokenRequest.headers.Authorization,
 				"Basic " + Buffer.from("accounts:client-secret").toString("base64"),
 			);
+		});
+
+		it("resolves claims from UserInfo when missing from the ID token", async () => {
+			delete idTokenPayload.email;
+			delete idTokenPayload.email_verified;
+			const client = makeClient();
+			const email = await client.exchangeCode({
+				code: "code-123",
+				codeVerifier: "verifier-123",
+				nonce: "nonce-123",
+			});
+			Exception.assertEqual(email, "user@example.com");
+			Exception.assertEqual(userinfoRequest.headers.Authorization, "Bearer access-token-123");
+		});
+
+		it("rejects a UserInfo subject mismatch", async () => {
+			delete idTokenPayload.email;
+			userinfoResponse.sub = "another-user";
+			const client = makeClient();
+			await Exception.assertThrowsWithMatch(async () => {
+				await client.exchangeCode({
+					code: "code-123",
+					codeVerifier: "verifier-123",
+					nonce: "nonce-123",
+				});
+			}, "userinfo subject mismatch");
+		});
+
+		it("rejects an unverified email from UserInfo", async () => {
+			delete idTokenPayload.email;
+			userinfoResponse.email_verified = false;
+			const client = makeClient();
+			await Exception.assertThrowsWithMatch(async () => {
+				await client.exchangeCode({
+					code: "code-123",
+					codeVerifier: "verifier-123",
+					nonce: "nonce-123",
+				});
+			}, "email is not verified");
+		});
+
+		it("rejects a missing access_token when UserInfo is needed", async () => {
+			delete idTokenPayload.email;
+			const client = makeClient({
+				request: async (url) => {
+					if (url === "https://idp.example/.well-known/openid-configuration") {
+						return configuration;
+					}
+					if (url === configuration.jwks_uri) {
+						return { keys: [publicJwk] };
+					}
+					if (url === configuration.token_endpoint) {
+						return {
+							id_token: Jwt.sign(idTokenPayload, privateKey, { algorithm: "RS256", keyid: "key-1" }),
+						};
+					}
+					throw new Error("Unexpected request: " + url);
+				},
+			});
+			await Exception.assertThrowsWithMatch(async () => {
+				await client.exchangeCode({
+					code: "code-123",
+					codeVerifier: "verifier-123",
+					nonce: "nonce-123",
+				});
+			}, "missing an access_token");
 		});
 
 		it("rejects a wrong nonce", async () => {

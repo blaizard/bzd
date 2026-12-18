@@ -1,0 +1,31 @@
+load("@bzd_rules_nodejs//nodejs:defs.bzl", "bzd_nodejs_library")
+
+bzd_nodejs_library(
+    name = "authentication",
+    srcs = [
+        "authentication.js",
+    ],
+    apis = ["api.json"],
+    packages = [
+        "@nodejs_deps//:jsonwebtoken",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//nodejs/core:exception",
+        "//nodejs/core:log",
+        "//nodejs/core:validation_schema",
+        "//nodejs/core/http:client",
+    ],
+)
+
+bzd_nodejs_library(
+    name = "client",
+    srcs = [
+        "client.js",
+        "icon.svg",
+    ],
+    visibility = ["//visibility:public"],
+    deps = [
+        "//nodejs/core/authentication/idp:client",
+    ],
+)
