@@ -62,17 +62,35 @@ describe("Users", () => {
 			Exception.assertEqual(second.getUid(), first.getUid());
 		});
 
-		it("bootstraps admin from adminEmails once", async () => {
+		it("applies overrides at startup", async () => {
 			const users = await makeUsers();
-			const admin = await users.resolveIdentity("admin@example.com", ["ADMIN@example.com"]);
-			Exception.assert(admin.hasRole("admin"), "The bootstrap admin role must be applied.");
-			Exception.assert(admin.hasRole("user"), "The default user role must be applied.");
-			await users.update(admin.getUid(), (user) => {
-				user.setRoles(["user"]);
-				return user;
+			await users.applyOverrides({
+				"Admin@Example.com": {
+					roles: ["user", "admin"],
+					subscriptions: {
+						"screen-recorder": { end: Date.now() + 3600 * 1000 },
+					},
+				},
 			});
-			const again = await users.resolveIdentity("admin@example.com", ["admin@example.com"]);
-			Exception.assert(!again.hasRole("admin"), "Admin must not be re-applied on subsequent logins.");
+			const admin = await users.getFromEmail("admin@example.com");
+			Exception.assertEqual(admin.getRoles(), ["user", "admin"]);
+			Exception.assert(admin.getSubscription("screen-recorder").isActive(), "The subscription must be active.");
+		});
+
+		it("fails on invalid overrides", async () => {
+			const users = await makeUsers();
+			await Exception.assertThrowsWithMatch(async () => {
+				await users.applyOverrides({ "admin@example.com": { roles: ["unknown"] } });
+			}, "expected one of");
+			await Exception.assertThrowsWithMatch(async () => {
+				await users.applyOverrides({ "admin@example.com": { unknown: [] } });
+			}, "Some key(s) are not allowed");
+			await Exception.assertThrowsWithMatch(async () => {
+				await users.applyOverrides({ "admin@example.com": { roles: "admin" } });
+			}, "expected type array");
+			await Exception.assertThrowsWithMatch(async () => {
+				await users.applyOverrides({ "admin@example.com": { subscriptions: { app: { unknown: 1 } } } });
+			}, "Some key(s) are not allowed");
 		});
 	});
 

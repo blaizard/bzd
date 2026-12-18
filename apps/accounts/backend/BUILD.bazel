@@ -19,11 +19,11 @@ bzd_nodejs_config(
     name = "config_nodejs",
     config = ":config",
     expose = {
-        "adminEmails": "configAdminEmails",
         "email": "configEmail",
         "googleCaptchaSecretKey": "configGoogleCaptchaSecretKey",
         "idp": "configIdp",
         "kvs": "configKvs",
+        "overrides": "configOverrides",
         "payment": "configPayment",
         "supportURL": "configSupportURL",
         "tests": "configTests",
@@ -52,6 +52,7 @@ bzd_nodejs_binary(
     visibility = [
         "//apps/accounts:__pkg__",
         "//apps/accounts/backend:__subpackages__",
+        "//deployment:__subpackages__",
     ],
     deps = [
         ":config_nodejs",
@@ -62,8 +63,7 @@ bzd_nodejs_binary(
         "//apps/accounts/backend/users",
         "//nodejs/core:filesystem",
         "//nodejs/core:rate_limit",
-        "//nodejs/core/authentication/idp/oidc:authentication",
-        "//nodejs/core/authentication/idp/stub:authentication",
+        "//nodejs/core/authentication/idp:make_from_config",
         "//nodejs/core/authentication/session:server",
         "//nodejs/core/http:client",
         "//nodejs/db/key_value_store:make_from_config",

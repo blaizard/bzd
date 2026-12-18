@@ -1,5 +1,4 @@
 {
-    "adminEmails": [],
     "email": {
         "from": "hello@dummy.com",
         "type": "stub"
@@ -16,6 +15,7 @@
             "type": "memory"
         }
     },
+    "overrides": {},
     "payment": {
         "type": "mock"
     },

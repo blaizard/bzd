@@ -24,6 +24,8 @@ bzd_nodejs_web_binary(
         "//nodejs:icons",
         "//nodejs:vue",
         "//nodejs/core/authentication/idp:frontend",
+        "//nodejs/core/authentication/idp/facebook:client",
+        "//nodejs/core/authentication/idp/google:client",
         "//nodejs/core/authentication/idp/oidc:client",
         "//nodejs/core/authentication/idp/stub:client",
         "//nodejs/core/authentication/token:client",

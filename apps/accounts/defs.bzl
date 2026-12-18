@@ -16,6 +16,7 @@ bzd_accounts_binary, _binary = make_bzd_config_apply(
     configs = [
         Label("//apps/accounts:config"),
         Label("//apps/accounts/backend:config"),
+        Label("//apps/artifacts/api:config"),
     ],
     executable = True,
 )

@@ -1,5 +1,7 @@
 import Authentication from "#bzd/nodejs/core/authentication/token/client.js";
 import IdpPlugin from "#bzd/nodejs/core/authentication/idp/frontend.js";
+import FacebookClient from "#bzd/nodejs/core/authentication/idp/facebook/client.js";
+import GoogleClient from "#bzd/nodejs/core/authentication/idp/google/client.js";
 import OidcClient from "#bzd/nodejs/core/authentication/idp/oidc/client.js";
 import StubClient from "#bzd/nodejs/core/authentication/idp/stub/client.js";
 import Frontend from "#bzd/nodejs/vue/apps/frontend.js";
@@ -39,7 +41,7 @@ frontend
 	.setup(plugins);
 
 frontend.app.use(IdpPlugin, {
-	clients: [new OidcClient(), new StubClient()],
+	clients: [new OidcClient(), new FacebookClient(), new GoogleClient(), new StubClient()],
 });
 
 frontend.mount("#app");

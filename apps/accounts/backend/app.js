@@ -8,8 +8,7 @@ import ExceptionFactory, { ExceptionPrecondition } from "#bzd/nodejs/core/except
 import LogFactory from "#bzd/nodejs/core/log.js";
 import RateLimiter from "#bzd/nodejs/core/rate_limit.js";
 import Authentication from "#bzd/nodejs/core/authentication/session/server.js";
-import OidcAuthentication from "#bzd/nodejs/core/authentication/idp/oidc/authentication.js";
-import StubAuthentication from "#bzd/nodejs/core/authentication/idp/stub/authentication.js";
+import idpMakeFromConfig from "#bzd/nodejs/core/authentication/idp/make_from_config.js";
 import { HttpClient } from "#bzd/nodejs/core/http/client.js";
 import Users from "#bzd/apps/accounts/backend/users/users.js";
 import Applications from "#bzd/apps/accounts/backend/applications/applications.js";
@@ -24,7 +23,7 @@ import {
 	configPayment,
 	configTests,
 	configIdp,
-	configAdminEmails,
+	configOverrides,
 } from "#bzd/apps/accounts/backend/config_nodejs.js";
 import paymentMakeFromConfig from "#bzd/nodejs/payment/make_from_config.js";
 import EmailManager from "#bzd/apps/accounts/backend/email/manager.js";
@@ -66,6 +65,7 @@ const Log = LogFactory("backend");
 
 	// Users
 	const users = new Users(keyValueStore);
+	await users.applyOverrides(configOverrides());
 
 	// Applications
 	const applications = new Applications(keyValueStore);
@@ -78,7 +78,7 @@ const Log = LogFactory("backend");
 	const makeOnAuthenticated =
 		(type) =>
 		async (context, email, query = {}) => {
-			const user = await users.resolveIdentity(email, configAdminEmails());
+			const user = await users.resolveIdentity(email);
 			await backend.authentication.loginWithVerifiedIdentity(
 				context,
 				user.getUid(),
@@ -95,32 +95,12 @@ const Log = LogFactory("backend");
 			}
 			return redirectUrl.href;
 		};
-	const authenticationIdps = [];
-	for (const [type, idpConfig] of Object.entries(configIdp())) {
-		switch (type) {
-			case "oidc":
-				authenticationIdps.push(
-					new OidcAuthentication({
-						issuer: idpConfig.issuer,
-						clientId: idpConfig.clientId,
-						clientSecret: idpConfig.clientSecret,
-						baseUrl: baseUrl,
-						onAuthenticated: makeOnAuthenticated(type),
-					}),
-				);
-				break;
-			case "stub":
-				authenticationIdps.push(
-					new StubAuthentication({
-						email: idpConfig.email,
-						onAuthenticated: makeOnAuthenticated(type),
-					}),
-				);
-				break;
-			default:
-				Exception.unreachable("Unsupported identity provider type '{}'.", type);
-		}
-	}
+	const authenticationIdps = Object.entries(configIdp()).map(([type, idpConfig]) =>
+		idpMakeFromConfig(type, idpConfig, {
+			baseUrl: baseUrl,
+			onAuthenticated: makeOnAuthenticated(type),
+		}),
+	);
 
 	// ---- Authentication ----
 

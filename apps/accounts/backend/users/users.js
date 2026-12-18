@@ -2,11 +2,39 @@ import Crypto from "crypto";
 
 import ExceptionFactory from "#bzd/nodejs/core/exception.js";
 import LogFactory from "#bzd/nodejs/core/log.js";
+import ValidationSchema from "#bzd/nodejs/core/validation_schema.js";
 import User from "#bzd/apps/accounts/backend/users/user.js";
+import Roles from "#bzd/apps/accounts/backend/users/roles.js";
+import Subscription from "#bzd/apps/accounts/backend/users/subscription.js";
 import { CollectionPaging } from "#bzd/nodejs/db/utils.js";
 
 const Exception = ExceptionFactory("users");
 const Log = LogFactory("users");
+
+const overridesSchema = new ValidationSchema({
+	type: "object",
+	additionalProperties: {
+		type: "object",
+		additionalProperties: false,
+		properties: {
+			roles: {
+				type: "array",
+				items: { type: "string", enum: Roles.all() },
+			},
+			subscriptions: {
+				type: "object",
+				additionalProperties: {
+					type: "object",
+					additionalProperties: false,
+					properties: {
+						end: { type: "number" },
+						duration: { type: "number" },
+					},
+				},
+			},
+		},
+	},
+});
 
 export default class Users {
 	constructor(keyValueStore, config) {
@@ -56,10 +84,40 @@ export default class Users {
 		return user;
 	}
 
+	/// Apply configuration overrides to the stored users.
+	async applyOverrides(overrides = {}) {
+		overridesSchema.validate(overrides);
+		for (const [email, override] of Object.entries(overrides)) {
+			const normalizedEmail = this._normalizeEmail(email);
+			let user = await this.getFromEmail(normalizedEmail, /*allowNull*/ true);
+			const isNew = user === null;
+			if (isNew) {
+				user = await this.create(normalizedEmail);
+			}
+			await this.update(
+				user.getUid(),
+				(u) => {
+					if (isNew) {
+						u.addRole("user");
+					}
+					if ("roles" in override) {
+						u.setRoles(override.roles);
+					}
+					if ("subscriptions" in override) {
+						for (const [application, data] of Object.entries(override.subscriptions)) {
+							u.addSubscription(application, new Subscription(data));
+						}
+					}
+					return u;
+				},
+				/*silent*/ true,
+			);
+		}
+	}
+
 	/// Resolve a verified external email to a local user, creating or linking it as needed.
-	async resolveIdentity(email, adminEmails = []) {
+	async resolveIdentity(email) {
 		const normalizedEmail = this._normalizeEmail(email);
-		const adminEmailSet = new Set(adminEmails.map((value) => this._normalizeEmail(value)));
 
 		let user = await this.getFromEmail(normalizedEmail, /*allowNull*/ true);
 		const isNew = user === null;
@@ -71,9 +129,6 @@ export default class Users {
 			(u) => {
 				if (isNew) {
 					u.addRole("user");
-					if (adminEmailSet.has(normalizedEmail)) {
-						u.addRole("admin");
-					}
 				}
 				u.setLastLogin();
 				return u;

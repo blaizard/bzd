@@ -49,7 +49,7 @@
 				return this.providers.map((provider) => ({
 					type: "Button",
 					action: "approve",
-					content: provider.label,
+					content: "Sign in with " + provider.label,
 					icon: provider.icon,
 					height: "large",
 					fill: true,
