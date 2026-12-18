@@ -39,19 +39,9 @@ export default class RestClient extends Base {
 		return await this.providers[key](...args);
 	}
 
-	async login(uid, password, persistent = false, identifier = "") {
-		Exception.assert(this.isAuthentication(), "Authentication is not enabled.");
-		return await this.options.authentication.login(this, uid, password, persistent, identifier);
-	}
-
 	async loginWithSSO(ssoToken) {
 		Exception.assert(this.isAuthentication(), "Authentication is not enabled.");
 		return await this.options.authentication.loginWithSSO(this, ssoToken);
-	}
-
-	async loginWithRest(method, path, data) {
-		Exception.assert(this.isAuthentication(), "Authentication is not enabled.");
-		return await this.options.authentication.loginWithRest(this, method, path, data);
 	}
 
 	async logout() {

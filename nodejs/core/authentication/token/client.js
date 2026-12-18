@@ -156,24 +156,10 @@ export default class TokenAuthenticationClient extends AuthenticationClient {
 		return url;
 	}
 
-	async _loginImpl(rest, uid, password, persistent, identifier) {
-		const result = await this.loginWithRest(rest, "post", "/auth/login", {
-			uid: uid,
-			password: password,
-			persistent: persistent,
-			identifier: identifier,
-		});
-		return result;
-	}
-
 	async _loginWithSSOImpl(rest, ssoToken) {
 		Cookie.removeAll();
 		this.setRefreshToken(ssoToken);
 		await this._refreshAuthenticationImpl();
-	}
-
-	async _loginWithRestImpl(result) {
-		this.setSession(result);
 	}
 
 	async _logoutImpl(rest) {

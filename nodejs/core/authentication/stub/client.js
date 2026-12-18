@@ -28,9 +28,5 @@ export default class StubAuthenticationClient extends AuthenticationClient {
 		return url;
 	}
 
-	async _loginImpl(rest, uid, password, persistent, identifier) {}
-
 	async _loginWithSSOImpl(rest, ssoToken) {}
-
-	async _loginWithRestImpl(result) {}
 }
