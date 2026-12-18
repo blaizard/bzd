@@ -1,9 +1,5 @@
 <template>
 	<div>
-		<Modal v-model="showCreate">
-			<span>Create a new user:</span>
-			<Form :description="descriptionAdd" @submit="handleCreate"></Form>
-		</Modal>
 		<User v-if="uid" :uid="uid"></User>
 		<Form v-model="form" :description="description"></Form>
 	</div>
@@ -12,7 +8,6 @@
 <script>
 	import Component from "#bzd/nodejs/vue/components/layout/component.vue";
 	import Form from "#bzd/nodejs/vue/components/form/form.vue";
-	import Modal from "#bzd/nodejs/vue/components/modal/modal.vue";
 	import { CollectionPaging } from "#bzd/nodejs/db/utils.js";
 	import DirectiveTooltip from "#bzd/nodejs/vue/directives/tooltip.js";
 	import User from "#bzd/apps/accounts/backend/users/user.vue";
@@ -21,7 +16,6 @@
 		mixins: [Component],
 		components: {
 			Form,
-			Modal,
 			User,
 		},
 		directives: {
@@ -34,7 +28,6 @@
 				},
 				deletions: [],
 				updates: {},
-				showCreate: false,
 				uid: null,
 			};
 		},
@@ -66,16 +59,6 @@
 			},
 			description() {
 				return [
-					{
-						type: "Button",
-						action: "approve",
-						content: "Create",
-						click: () => {
-							this.showCreate = true;
-						},
-						align: "right",
-						width: 0.99,
-					},
 					{
 						type: "Button",
 						action: "danger",
@@ -141,12 +124,6 @@
 					},
 				];
 			},
-			descriptionAdd() {
-				return [
-					{ type: "Input", placeholder: "email", name: "email", validation: "mandatory", width: 0.99 },
-					{ type: "Button", content: "Create", action: "danger", width: 0.01 },
-				];
-			},
 			changesTooltip() {
 				const deletions = this.hasDeletions
 					? "<h3>Delete</h3>" +
@@ -186,13 +163,6 @@
 							});
 						}
 					} while (paging);
-				});
-			},
-			async handleCreate(values) {
-				await this.handleSubmit(async () => {
-					await this.$rest.request("post", "/admin/user", values);
-					this.form.users.push(values);
-					this.showCreate = false;
 				});
 			},
 			async handleDelete(index) {

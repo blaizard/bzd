@@ -23,7 +23,7 @@ export default class User {
 		return new User(1234, value);
 	}
 
-	static create(uid, email) {
+	static create(uid, email = null) {
 		const value = {
 			creation: Date.now(),
 			email: email,
@@ -45,6 +45,20 @@ export default class User {
 
 	getEmail() {
 		return this.value.email;
+	}
+
+	setEmail(email) {
+		if (email !== null) {
+			Exception.assertPrecondition(
+				typeof email === "string",
+				"The email address must be a string, instead: '{:?}'",
+				email,
+			);
+			email = email.trim().toLowerCase();
+			Exception.assertPrecondition(email.length > 0, "The email address cannot be empty.");
+		}
+		this.modified.push("email");
+		this.value.email = email;
 	}
 
 	setLastLogin() {

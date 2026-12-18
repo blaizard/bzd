@@ -13,18 +13,6 @@
                     }
                 }
             },
-            "post": {
-                "authentication": [
-                    "/users"
-                ],
-                "documentation": "Create a new user",
-                "request": {
-                    "type": "json",
-                    "validation": {
-                        "email": "mandatory"
-                    }
-                }
-            },
             "put": {
                 "authentication": [
                     "/users"

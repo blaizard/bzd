@@ -14,83 +14,153 @@ describe("Users", () => {
 		return new Users(await KeyValueStoreMemory.make("users-test-" + testId));
 	};
 
+	const withEmail = async (users, email) => {
+		const user = await users.create();
+		return await users.update(user.getUid(), (user) => {
+			user.setEmail(email);
+			return user;
+		});
+	};
+
 	describe("email handling", () => {
-		it("normalizes emails and resolves the same user case-insensitively", async () => {
+		it("normalizes emails and can look up a user by email", async () => {
 			const users = await makeUsers();
-			const user = await users.create("  User@Example.COM ");
+			const user = await withEmail(users, "  User@Example.COM ");
 			Exception.assertEqual(user.getEmail(), "user@example.com");
 			const fromEmail = await users.getFromEmail("USER@example.com");
 			Exception.assertEqual(fromEmail.getUid(), user.getUid());
 		});
 
-		it("rejects duplicate emails regardless of case", async () => {
+		it("generates a random uid for each user", async () => {
 			const users = await makeUsers();
-			await users.create("duplicate@example.com");
+			const first = await users.create();
+			const second = await users.create();
+			Exception.assert(first.getUid() !== second.getUid(), "Users must have distinct UIDs.");
+		});
+
+		it("rejects empty emails", async () => {
+			const users = await makeUsers();
+			const user = await users.create();
 			await Exception.assertThrowsWithMatch(async () => {
-				await users.create("DUPLICATE@example.com");
-			}, "already exists");
+				await users.update(user.getUid(), (u) => {
+					u.setEmail("   ");
+					return u;
+				});
+			}, "cannot be empty");
 		});
 	});
 
 	describe("resolveIdentity", () => {
-		it("creates a default user for a new email", async () => {
+		const identity = (subject, email = null) => ({
+			provider: "google",
+			issuer: "https://accounts.google.com",
+			subject: subject,
+			email: email,
+		});
+
+		it("creates a default user for a new identity and stores its email", async () => {
 			const users = await makeUsers();
-			const user = await users.resolveIdentity("New@Example.com");
+			const user = await users.resolveIdentity(identity("google-subject-1", "New@Example.com"));
 			Exception.assertEqual(user.getEmail(), "new@example.com");
 			Exception.assertEqual(user.getRoles(), ["user"]);
 			Exception.assert(!user.hasRole("admin"), "A default user must not be an admin.");
 			Exception.assert(user.getLastLoginTimestamp() > 0, "The last login must be recorded.");
 		});
 
-		it("links an existing account by email and preserves roles", async () => {
+		it("creates a user without an email", async () => {
 			const users = await makeUsers();
-			const existing = await users.create("paying@example.com");
+			const user = await users.resolveIdentity(identity("google-subject-no-email"));
+			Exception.assertEqual(user.getEmail(), null);
+			Exception.assertEqual(user.getRoles(), ["user"]);
+		});
+
+		it("does not link accounts by email", async () => {
+			const users = await makeUsers();
+			const existing = await withEmail(users, "paying@example.com");
 			await users.update(existing.getUid(), (user) => {
 				user.addRole("user");
 				user.addRole("admin");
 				return user;
 			});
-			const resolved = await users.resolveIdentity("PAYING@example.com");
-			Exception.assertEqual(resolved.getUid(), existing.getUid());
-			Exception.assert(resolved.hasRole("admin"), "Existing roles must be preserved.");
+			const resolved = await users.resolveIdentity(identity("google-paying", "PAYING@example.com"));
+			Exception.assert(resolved.getUid() !== existing.getUid(), "Email must not be used to link identities.");
+			Exception.assertEqual(resolved.getRoles(), ["user"]);
 		});
 
-		it("keeps the same user on subsequent logins", async () => {
+		it("keeps the same user on subsequent logins even if the email changes", async () => {
 			const users = await makeUsers();
-			const first = await users.resolveIdentity("member@example.com");
-			const second = await users.resolveIdentity("member@example.com");
+			const first = await users.resolveIdentity(identity("member-subject", "member@example.com"));
+			const second = await users.resolveIdentity(identity("member-subject", "changed@example.com"));
 			Exception.assertEqual(second.getUid(), first.getUid());
 		});
 
-		it("applies overrides at startup", async () => {
+		it("treats subjects as case-sensitive", async () => {
+			const users = await makeUsers();
+			const first = await users.resolveIdentity(identity("Subject"));
+			const second = await users.resolveIdentity(identity("subject"));
+			Exception.assert(first.getUid() !== second.getUid(), "Different subjects must resolve to different users.");
+		});
+
+		it("applies overrides keyed by uid and links identities", async () => {
 			const users = await makeUsers();
 			await users.applyOverrides({
-				"Admin@Example.com": {
+				"admin-uid": {
+					email: "Admin@Example.com",
+					identities: [{ provider: "google", subject: "google-admin" }],
 					roles: ["user", "admin"],
 					subscriptions: {
 						"screen-recorder": { end: Date.now() + 3600 * 1000 },
 					},
 				},
 			});
-			const admin = await users.getFromEmail("admin@example.com");
+			const admin = await users.get("admin-uid");
+			Exception.assertEqual(admin.getUid(), "admin-uid");
+			Exception.assertEqual(admin.getEmail(), "admin@example.com");
 			Exception.assertEqual(admin.getRoles(), ["user", "admin"]);
 			Exception.assert(admin.getSubscription("screen-recorder").isActive(), "The subscription must be active.");
+
+			const resolved = await users.resolveIdentity({
+				provider: "google",
+				issuer: "https://accounts.google.com",
+				subject: "google-admin",
+			});
+			Exception.assertEqual(resolved.getUid(), "admin-uid");
+			Exception.assert(resolved.hasRole("admin"), "Existing roles must be preserved.");
 		});
 
 		it("fails on invalid overrides", async () => {
 			const users = await makeUsers();
 			await Exception.assertThrowsWithMatch(async () => {
-				await users.applyOverrides({ "admin@example.com": { roles: ["unknown"] } });
+				await users.applyOverrides({ "admin-uid": { roles: ["unknown"] } });
 			}, "expected one of");
 			await Exception.assertThrowsWithMatch(async () => {
-				await users.applyOverrides({ "admin@example.com": { unknown: [] } });
+				await users.applyOverrides({ "admin-uid": { unknown: [] } });
 			}, "Some key(s) are not allowed");
 			await Exception.assertThrowsWithMatch(async () => {
-				await users.applyOverrides({ "admin@example.com": { roles: "admin" } });
+				await users.applyOverrides({ "admin-uid": { roles: "admin" } });
 			}, "expected type array");
 			await Exception.assertThrowsWithMatch(async () => {
-				await users.applyOverrides({ "admin@example.com": { subscriptions: { app: { unknown: 1 } } } });
+				await users.applyOverrides({ "admin-uid": { subscriptions: { app: { unknown: 1 } } } });
 			}, "Some key(s) are not allowed");
+			await Exception.assertThrowsWithMatch(async () => {
+				await users.applyOverrides({ "admin-uid": { identities: [{ provider: "google" }] } });
+			}, "subject");
+		});
+
+		it("rejects an identity already linked to another uid", async () => {
+			const users = await makeUsers();
+			await users.applyOverrides({
+				"first-uid": {
+					identities: [{ provider: "google", subject: "shared-subject" }],
+				},
+			});
+			await Exception.assertThrowsWithMatch(async () => {
+				await users.applyOverrides({
+					"second-uid": {
+						identities: [{ provider: "google", subject: "shared-subject" }],
+					},
+				});
+			}, "already linked");
 		});
 	});
 

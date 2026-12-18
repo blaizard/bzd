@@ -6,7 +6,8 @@
     "googleCaptchaSecretKey": "6LeIxAcTAAAAAGG-vFI1TnRWxMZNFuojJ4WifJWe",
     "idp": {
         "stub": {
-            "email": "admin@admin.com"
+            "email": "admin@admin.com",
+            "subject": "admin@admin.com"
         }
     },
     "kvs": {

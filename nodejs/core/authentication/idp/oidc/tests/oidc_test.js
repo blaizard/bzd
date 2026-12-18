@@ -146,12 +146,17 @@ describe("OidcAuthentication", () => {
 	describe("code exchange", () => {
 		it("returns the verified identity", async () => {
 			const client = makeClient();
-			const email = await client.exchangeCode({
+			const identity = await client.exchangeCode({
 				code: "code-123",
 				codeVerifier: "verifier-123",
 				nonce: "nonce-123",
 			});
-			Exception.assertEqual(email, "user@example.com");
+			Exception.assertEqual(identity, {
+				provider: "oidc",
+				issuer: configuration.issuer,
+				subject: "user-123",
+				email: "user@example.com",
+			});
 			Exception.assertEqual(userinfoRequest, null);
 			const form = new URLSearchParams(tokenRequest.data);
 			Exception.assertEqual(form.get("grant_type"), "authorization_code");
@@ -169,13 +174,27 @@ describe("OidcAuthentication", () => {
 			delete idTokenPayload.email;
 			delete idTokenPayload.email_verified;
 			const client = makeClient();
-			const email = await client.exchangeCode({
+			const identity = await client.exchangeCode({
 				code: "code-123",
 				codeVerifier: "verifier-123",
 				nonce: "nonce-123",
 			});
-			Exception.assertEqual(email, "user@example.com");
+			Exception.assertEqual(identity.email, "user@example.com");
 			Exception.assertEqual(userinfoRequest.headers.Authorization, "Bearer access-token-123");
+		});
+
+		it("succeeds without an email", async () => {
+			delete idTokenPayload.email;
+			delete idTokenPayload.email_verified;
+			userinfoResponse = { sub: "user-123" };
+			const client = makeClient();
+			const identity = await client.exchangeCode({
+				code: "code-123",
+				codeVerifier: "verifier-123",
+				nonce: "nonce-123",
+			});
+			Exception.assertEqual(identity.subject, "user-123");
+			Exception.assertEqual(identity.email, null);
 		});
 
 		it("rejects a UserInfo subject mismatch", async () => {
@@ -191,20 +210,19 @@ describe("OidcAuthentication", () => {
 			}, "userinfo subject mismatch");
 		});
 
-		it("rejects an unverified email from UserInfo", async () => {
+		it("ignores an unverified email from UserInfo", async () => {
 			delete idTokenPayload.email;
 			userinfoResponse.email_verified = false;
 			const client = makeClient();
-			await Exception.assertThrowsWithMatch(async () => {
-				await client.exchangeCode({
-					code: "code-123",
-					codeVerifier: "verifier-123",
-					nonce: "nonce-123",
-				});
-			}, "email is not verified");
+			const identity = await client.exchangeCode({
+				code: "code-123",
+				codeVerifier: "verifier-123",
+				nonce: "nonce-123",
+			});
+			Exception.assertEqual(identity.email, null);
 		});
 
-		it("rejects a missing access_token when UserInfo is needed", async () => {
+		it("succeeds without an access_token when UserInfo is unavailable", async () => {
 			delete idTokenPayload.email;
 			const client = makeClient({
 				request: async (url) => {
@@ -222,13 +240,12 @@ describe("OidcAuthentication", () => {
 					throw new Error("Unexpected request: " + url);
 				},
 			});
-			await Exception.assertThrowsWithMatch(async () => {
-				await client.exchangeCode({
-					code: "code-123",
-					codeVerifier: "verifier-123",
-					nonce: "nonce-123",
-				});
-			}, "missing an access_token");
+			const identity = await client.exchangeCode({
+				code: "code-123",
+				codeVerifier: "verifier-123",
+				nonce: "nonce-123",
+			});
+			Exception.assertEqual(identity.email, null);
 		});
 
 		it("rejects a wrong nonce", async () => {
@@ -242,16 +259,15 @@ describe("OidcAuthentication", () => {
 			}, "Invalid OIDC nonce");
 		});
 
-		it("rejects an unverified email", async () => {
+		it("ignores an unverified email", async () => {
 			idTokenPayload.email_verified = false;
 			const client = makeClient();
-			await Exception.assertThrowsWithMatch(async () => {
-				await client.exchangeCode({
-					code: "code-123",
-					codeVerifier: "verifier-123",
-					nonce: "nonce-123",
-				});
-			}, "email is not verified");
+			const identity = await client.exchangeCode({
+				code: "code-123",
+				codeVerifier: "verifier-123",
+				nonce: "nonce-123",
+			});
+			Exception.assertEqual(identity.email, null);
 		});
 
 		it("rejects a token with the wrong audience", async () => {
@@ -306,8 +322,8 @@ describe("OidcAuthentication", () => {
 			const authentication = makeClient(
 				Object.assign(
 					{
-						onAuthenticated: async (context, email, query) => {
-							routes.authenticated = { email, query };
+						onAuthenticated: async (context, identity, query) => {
+							routes.authenticated = { identity, query };
 							return "https://accounts.example/done";
 						},
 					},
@@ -353,7 +369,12 @@ describe("OidcAuthentication", () => {
 			});
 			await routes["get /auth/oidc/callback"].call(callbackContext);
 			Exception.assertEqual(callbackContext.response.redirect, "https://accounts.example/done");
-			Exception.assertEqual(routes.authenticated.email, "user@example.com");
+			Exception.assertEqual(routes.authenticated.identity, {
+				provider: "oidc",
+				issuer: configuration.issuer,
+				subject: "user-123",
+				email: "user@example.com",
+			});
 			Exception.assertEqual(routes.authenticated.query.application, "app-1");
 			Exception.assertEqual(callbackContext.getCookie("oidc_flow", null), null);
 		});

@@ -1,8 +1,7 @@
-import Crypto from "crypto";
-
 import ExceptionFactory from "#bzd/nodejs/core/exception.js";
 import LogFactory from "#bzd/nodejs/core/log.js";
 import ValidationSchema from "#bzd/nodejs/core/validation_schema.js";
+import { makeUid } from "#bzd/nodejs/utils/uid.js";
 import User from "#bzd/apps/accounts/backend/users/user.js";
 import Roles from "#bzd/apps/accounts/backend/users/roles.js";
 import Subscription from "#bzd/apps/accounts/backend/users/subscription.js";
@@ -17,6 +16,19 @@ const overridesSchema = new ValidationSchema({
 		type: "object",
 		additionalProperties: false,
 		properties: {
+			email: { type: ["string", "null"] },
+			identities: {
+				type: "array",
+				items: {
+					type: "object",
+					additionalProperties: false,
+					properties: {
+						provider: { type: "string", minLength: 1 },
+						subject: { type: "string", minLength: 1 },
+					},
+					required: ["provider", "subject"],
+				},
+			},
 			roles: {
 				type: "array",
 				items: { type: "string", enum: Roles.all() },
@@ -42,6 +54,7 @@ export default class Users {
 		this.config = Object.assign(
 			{
 				bucket: "users",
+				identitiesBucket: "users_identities",
 			},
 			config,
 		);
@@ -58,47 +71,101 @@ export default class Users {
 		return normalized;
 	}
 
-	/// Convert an email address into a uid.
+	/// Convert a provider/subject pair into the identity mapping key.
 	///
-	/// \param email The normalized email to be converted.
-	_emailToUid(email) {
-		return Crypto.createHash("shake256", { outputLength: 16 }).update(email).digest("hex");
+	/// \param provider The identity provider.
+	/// \param subject The identity subject identifier.
+	_identityKey(provider, subject) {
+		return Buffer.from(provider + "\0" + subject).toString("base64url");
+	}
+
+	_normalizeIdentity(identity) {
+		Exception.assertPrecondition(identity && typeof identity === "object", "The identity must be an object.");
+		Exception.assertPrecondition(
+			typeof identity.provider === "string" && identity.provider.length > 0,
+			"The identity provider must be a non-empty string.",
+		);
+		const issuer =
+			typeof identity.issuer === "string" && identity.issuer.length > 0 ? identity.issuer : identity.provider;
+		Exception.assertPrecondition(
+			typeof identity.subject === "string" && identity.subject.length > 0,
+			"The identity subject must be a non-empty string.",
+		);
+		let email = null;
+		if (typeof identity.email === "string" && identity.email.length > 0) {
+			email = this._normalizeEmail(identity.email);
+		}
+		return {
+			provider: identity.provider,
+			issuer: issuer,
+			subject: identity.subject,
+			email: email,
+		};
 	}
 
 	/// Create a new user.
 	///
-	/// \param email Email address of the user.
-	async create(email) {
-		const normalized = this._normalizeEmail(email);
-		const uid = this._emailToUid(normalized);
-		Exception.assertPrecondition(
-			(await this.get(uid, /*allowNull*/ true)) == null,
-			"A user with this UID '{}' already exists.",
-			uid,
-		);
+	/// \param uid Optional UID to use, a random one is generated if not provided.
+	async create(uid = null) {
+		if (uid === null) {
+			uid = makeUid();
+			while ((await this.get(uid, /*allowNull*/ true)) !== null) {
+				uid = makeUid();
+			}
+		} else {
+			Exception.assertPrecondition(typeof uid === "string" && uid.length > 0, "The user UID cannot be empty.");
+			Exception.assertPrecondition(
+				(await this.get(uid, /*allowNull*/ true)) === null,
+				"A user with this UID '{}' already exists.",
+				uid,
+			);
+		}
 
-		const user = User.create(uid, normalized);
+		const user = User.create(uid);
 		await this.keyValueStore.set(this.config.bucket, uid, user.data());
-		Log.info("{}: created ({}).", uid, user.getEmail());
+		Log.info("{}: created.", uid);
 
 		return user;
+	}
+
+	/// Link an external identity to a local user.
+	///
+	/// \param identity The external identity: `{provider, subject}`.
+	/// \param uid The local user UID.
+	async linkIdentity(identity, uid) {
+		const normalized = this._normalizeIdentity(identity);
+		Exception.assertPrecondition((await this.get(uid, /*allowNull*/ true)) !== null, "User '{}' does not exists.", uid);
+		const key = this._identityKey(normalized.provider, normalized.subject);
+		const existingUid = await this.keyValueStore.get(this.config.identitiesBucket, key, null);
+		Exception.assertPrecondition(
+			existingUid === null || existingUid === uid,
+			"The identity '{}:{}' is already linked to user '{}'.",
+			normalized.provider,
+			normalized.subject,
+			existingUid,
+		);
+		await this.keyValueStore.set(this.config.identitiesBucket, key, uid);
 	}
 
 	/// Apply configuration overrides to the stored users.
 	async applyOverrides(overrides = {}) {
 		overridesSchema.validate(overrides);
-		for (const [email, override] of Object.entries(overrides)) {
-			const normalizedEmail = this._normalizeEmail(email);
-			let user = await this.getFromEmail(normalizedEmail, /*allowNull*/ true);
+		for (const [uid, override] of Object.entries(overrides)) {
+			Exception.assertPrecondition(uid.length > 0, "The override UID cannot be empty.");
+			let user = await this.get(uid, /*allowNull*/ true);
 			const isNew = user === null;
 			if (isNew) {
-				user = await this.create(normalizedEmail);
+				user = await this.create(uid);
 			}
 			await this.update(
-				user.getUid(),
+				uid,
 				(u) => {
 					if (isNew) {
 						u.addRole("user");
+					}
+					if ("email" in override) {
+						const email = override.email === null ? null : this._normalizeEmail(override.email);
+						u.setEmail(email);
 					}
 					if ("roles" in override) {
 						u.setRoles(override.roles);
@@ -112,23 +179,37 @@ export default class Users {
 				},
 				/*silent*/ true,
 			);
+			for (const identity of override.identities || []) {
+				await this.linkIdentity(identity, uid);
+			}
 		}
 	}
 
-	/// Resolve a verified external email to a local user, creating or linking it as needed.
-	async resolveIdentity(email) {
-		const normalizedEmail = this._normalizeEmail(email);
+	/// Resolve an external identity to a local user, creating or linking it as needed.
+	///
+	/// \param identity The external identity: `{provider, issuer?, subject, email?}`.
+	async resolveIdentity(identity) {
+		const normalized = this._normalizeIdentity(identity);
+		const identityKey = this._identityKey(normalized.provider, normalized.subject);
 
-		let user = await this.getFromEmail(normalizedEmail, /*allowNull*/ true);
-		const isNew = user === null;
-		if (isNew) {
-			user = await this.create(normalizedEmail);
+		let uid = await this.keyValueStore.get(this.config.identitiesBucket, identityKey, null);
+		let user = uid !== null ? await this.get(uid, /*allowNull*/ true) : null;
+		let isNew = false;
+		if (user === null) {
+			user = await this.create();
+			uid = user.getUid();
+			await this.keyValueStore.set(this.config.identitiesBucket, identityKey, uid);
+			isNew = true;
 		}
+
 		return await this.update(
-			user.getUid(),
+			uid,
 			(u) => {
 				if (isNew) {
 					u.addRole("user");
+				}
+				if (!u.getEmail() && normalized.email !== null) {
+					u.setEmail(normalized.email);
 				}
 				u.setLastLogin();
 				return u;
@@ -176,11 +257,22 @@ export default class Users {
 
 	/// Get user data from the email address.
 	///
+	/// This is not used for authentication, only for payment callbacks that
+	/// provide an email address.
+	///
 	/// \param email The user email.
 	/// \param allowNull If no match, it will return null. If unset, it will throw.
 	async getFromEmail(email, allowNull = false) {
-		const uid = this._emailToUid(this._normalizeEmail(email));
-		return await this.get(uid, allowNull);
+		const normalized = this._normalizeEmail(email);
+		const result = await this.keyValueStore.listMatch(this.config.bucket, "email", normalized, 2);
+		const entries = Object.entries(result.data());
+		if (entries.length === 0) {
+			Exception.assertPrecondition(allowNull, "User with email '{}' does not exists.", normalized);
+			return null;
+		}
+		Exception.assertPrecondition(entries.length === 1, "Multiple users found with email '{}'.", normalized);
+		const [uid, data] = entries[0];
+		return new User(uid, data);
 	}
 
 	/// Get user data.
@@ -279,15 +371,6 @@ export default class Users {
 				data: result.data(),
 				next: result.getNextPaging(),
 			};
-		});
-
-		api.handle("post", "/admin/user", async (inputs) => {
-			const email = inputs.email;
-			const user = await this.create(email);
-			await this.update(user.getUid(), async (u) => {
-				u.addRole("user");
-				return u;
-			});
 		});
 
 		api.handle("put", "/admin/user", async (inputs) => {

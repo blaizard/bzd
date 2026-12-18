@@ -21,17 +21,20 @@ export default class TestData {
 	async install() {
 		Log.info("Installing test data...");
 
-		const userAdmin = await this.users.create(this.adminEmail);
+		const userAdmin = await this.users.create();
 		await this.users.update(userAdmin.getUid(), async (user) => {
+			user.setEmail(this.adminEmail);
 			user.addRole("admin");
 			user.addRole("user");
 			return user;
 		});
+		await this.users.linkIdentity({ provider: "stub", subject: this.adminEmail }, userAdmin.getUid());
 
 		for (let i = 0; i < 5; ++i) {
 			const email = "dummy-" + i + "@dummy.com";
-			const userDummy = await this.users.create(email);
+			const userDummy = await this.users.create();
 			await this.users.update(userDummy.getUid(), async (user) => {
+				user.setEmail(email);
 				user.addRole("user");
 				return user;
 			});

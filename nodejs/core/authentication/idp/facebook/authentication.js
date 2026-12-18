@@ -31,6 +31,8 @@ const flowDurationMs = 10 * 60 * 1000;
 
 /// Facebook identity provider handling the OAuth authorization code flow.
 export default class FacebookAuthentication {
+	static type = "facebook";
+
 	constructor(options) {
 		this.options = Object.assign(
 			{
@@ -92,10 +94,15 @@ export default class FacebookAuthentication {
 		});
 		Exception.assertPrecondition(profile && typeof profile === "object", "Invalid Facebook profile response.");
 		Exception.assertPrecondition(
-			typeof profile.email === "string" && profile.email.length > 0,
-			"Missing email in Facebook profile.",
+			typeof profile.id === "string" && profile.id.length > 0,
+			"Missing id in Facebook profile.",
 		);
-		return profile.email;
+		return {
+			provider: this.constructor.type,
+			issuer: "https://www.facebook.com",
+			subject: profile.id,
+			email: typeof profile.email === "string" && profile.email.length > 0 ? profile.email : null,
+		};
 	}
 
 	_cookieOptions(context, extra = {}) {
@@ -141,10 +148,10 @@ export default class FacebookAuthentication {
 				Exception.assertPrecondition(!error, "Facebook authentication error: '{}'.", error);
 				const state = context.getQuery("state", "", String);
 				Exception.assertPrecondition(flow.state === state, "Facebook state mismatch.");
-				const email = await authentication.exchangeCode({
+				const identity = await authentication.exchangeCode({
 					code: context.getQuery("code", "", String),
 				});
-				const redirectUrl = await authentication.options.onAuthenticated(context, email, flow.query);
+				const redirectUrl = await authentication.options.onAuthenticated(context, identity, flow.query);
 				context.redirect(redirectUrl);
 			} catch (e) {
 				Log.warning("Facebook authentication failed: {}", e);

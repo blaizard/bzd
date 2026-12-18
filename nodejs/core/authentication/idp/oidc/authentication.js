@@ -33,11 +33,13 @@ const allowedAlgorithms = new Set(["RS256", "RS384", "RS512", "PS256", "PS384", 
 /// Assumptions:
 /// - Discovery is available and the token endpoint uses `client_secret_basic`.
 /// - ID tokens are signed (RS/PS/ES) and include a `kid` matching a JWKS key.
-/// - Claims include `sub`, and `email`/`email_verified` come from the ID token when present, otherwise from UserInfo.
+/// - Claims include `sub`, which identifies the user within the issuer.
+/// - `email`/`email_verified` are optional profile attributes, resolved from the ID token when present,
+///   otherwise from UserInfo.
 /// - One issuer/client per instance; only login is handled (no refresh or logout).
 ///
-/// `onAuthenticated(context, email, query)` receives:
-/// - `email`: the verified email from the ID token or UserInfo
+/// `onAuthenticated(context, identity, query)` receives:
+/// - `identity`: `{ provider, issuer, subject, email }`, where `email` may be `null`
 /// - `query`: query parameters preserved from the initial login request.
 export default class OidcAuthentication {
 	static type = "oidc";
@@ -150,35 +152,35 @@ export default class OidcAuthentication {
 			"OIDC token response is missing an id_token.",
 		);
 		const payload = await this._verifyIdToken(tokens.id_token, configuration, nonce);
-		const claims = await this._resolveClaims(payload, tokens.access_token, configuration);
-		return claims.email;
+		const email = await this._resolveEmail(payload, tokens.access_token, configuration);
+		return {
+			provider: this.constructor.type,
+			issuer: configuration.issuer,
+			subject: payload.sub,
+			email: email,
+		};
 	}
 
-	async _resolveClaims(payload, accessToken, configuration) {
+	async _resolveEmail(payload, accessToken, configuration) {
 		if (typeof payload.email === "string" && payload.email.length > 0) {
-			Exception.assertPrecondition(payload.email_verified === true, "The email is not verified.");
-			return payload;
+			return payload.email_verified === true ? payload.email : null;
 		}
-		Exception.assertPrecondition(
-			typeof accessToken === "string" && accessToken.length > 0,
-			"OIDC token response is missing an access_token.",
-		);
-		Exception.assertPrecondition(
-			typeof configuration.userinfo_endpoint === "string" && configuration.userinfo_endpoint.length > 0,
-			"OIDC discovery document is missing 'userinfo_endpoint'.",
-		);
+		if (typeof accessToken !== "string" || accessToken.length === 0) {
+			return null;
+		}
+		if (typeof configuration.userinfo_endpoint !== "string" || configuration.userinfo_endpoint.length === 0) {
+			return null;
+		}
 		const claims = await this.options.request(configuration.userinfo_endpoint, {
 			headers: { Authorization: "Bearer " + accessToken },
 			expect: "json",
 		});
 		Exception.assertPrecondition(claims && typeof claims === "object", "Invalid OIDC userinfo response.");
 		Exception.assertPrecondition(claims.sub === payload.sub, "OIDC userinfo subject mismatch.");
-		Exception.assertPrecondition(
-			typeof claims.email === "string" && claims.email.length > 0,
-			"Missing email in OIDC userinfo.",
-		);
-		Exception.assertPrecondition(claims.email_verified === true, "The email is not verified.");
-		return claims;
+		if (typeof claims.email === "string" && claims.email.length > 0 && claims.email_verified === true) {
+			return claims.email;
+		}
+		return null;
 	}
 
 	async _verifyIdToken(idToken, configuration, nonce) {
@@ -273,12 +275,12 @@ export default class OidcAuthentication {
 				Exception.assertPrecondition(!error, "OIDC authentication error: '{}'.", error);
 				const state = context.getQuery("state", "", String);
 				Exception.assertPrecondition(flow.state === state, "OIDC state mismatch.");
-				const email = await authentication.exchangeCode({
+				const identity = await authentication.exchangeCode({
 					code: context.getQuery("code", "", String),
 					codeVerifier: flow.codeVerifier,
 					nonce: flow.nonce,
 				});
-				const redirectUrl = await authentication.options.onAuthenticated(context, email, flow.query);
+				const redirectUrl = await authentication.options.onAuthenticated(context, identity, flow.query);
 				context.redirect(redirectUrl);
 			} catch (e) {
 				Log.warning("OIDC authentication failed: {}", e);

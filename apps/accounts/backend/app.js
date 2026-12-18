@@ -77,8 +77,8 @@ const Log = LogFactory("backend");
 	const baseUrl = configUrl().replace(/\/+$/, "");
 	const makeOnAuthenticated =
 		(type) =>
-		async (context, email, query = {}) => {
-			const user = await users.resolveIdentity(email);
+		async (context, identity, query = {}) => {
+			const user = await users.resolveIdentity(identity);
 			await backend.authentication.loginWithVerifiedIdentity(
 				context,
 				user.getUid(),
@@ -181,8 +181,9 @@ const Log = LogFactory("backend");
 			// Check if email account exists, if not create one.
 			let maybeUser = await users.getFromEmail(email, /*allowNull*/ true);
 			if (maybeUser === null) {
-				maybeUser = await users.create(email);
+				maybeUser = await users.create();
 				maybeUser = await users.update(maybeUser.getUid(), async (user) => {
+					user.setEmail(email);
 					user.addRole("user");
 					return user;
 				});
@@ -322,6 +323,7 @@ const Log = LogFactory("backend");
 
 	backend.rest.handle("post", "/contact-authenticated", async (inputs, session) => {
 		const user = await users.get(session.getUid());
+		Exception.assertPrecondition(user.getEmail(), "The user does not have an email address.");
 		await sendContactMessage(inputs.captcha, user.getEmail(), inputs.subject, inputs.content);
 	});
 

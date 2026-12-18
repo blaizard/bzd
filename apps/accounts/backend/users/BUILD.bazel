@@ -25,6 +25,7 @@ bzd_nodejs_library(
         "//nodejs/core:validation_schema",
         "//nodejs/core/authentication:scopes",
         "//nodejs/db:utils",
+        "//nodejs/utils:uid",
     ],
 )
 
