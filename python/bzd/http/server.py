@@ -1,16 +1,12 @@
+import asyncio
 import dataclasses
-
-# This is the standard library module, not a self-import.
-import http.server  # noqa: PLW0406
 import json
 import mimetypes
 import pathlib
-import socketserver
 import typing
-from functools import partial
 from http import HTTPStatus
 
-HandlerCallback = typing.Callable[["RESTServerContext"], None]
+HandlerCallback = typing.Callable[["RESTServerContext"], typing.Awaitable[None]]
 Handlers = dict[str, dict[str, HandlerCallback]]
 StaticRoutes = dict[str, pathlib.Path]
 
@@ -20,39 +16,53 @@ METHODS_ = {"get", "post", "put", "delete", "head", "patch"}
 @dataclasses.dataclass
 class RESTServerContextRequest:
 	headers: typing.Mapping[str, str]
-	data: typing.BinaryIO | bytes
+	data: asyncio.StreamReader
 
 
 @dataclasses.dataclass
 class RESTServerContextResponse:
 	headers: list[tuple[str, str]] = dataclasses.field(default_factory=list)
-	data: list[typing.Any] = dataclasses.field(default_factory=list)
+	data: list[bytes] = dataclasses.field(default_factory=list)
 
 
 class RESTServerContext:
 	def __init__(self, request: RESTServerContextRequest) -> None:
 		self.request = request
 		self.response = RESTServerContextResponse()
+		self.body_: bytes | None = None
+
+	def _getHeader(self, name: str) -> str | None:
+		nameLower = name.lower()
+		for key, value in self.request.headers.items():
+			if key.lower() == nameLower:
+				return value
+		return None
 
 	# ---- Request Specific interface ----
 
-	def read(self) -> bytes:
+	async def read(self) -> bytes:
 		"""Return the raw request body bytes."""
 
-		if not isinstance(self.request.data, bytes):
-			contentLength = int(self.request.headers.get("Content-Length", "0"))
-			self.request.data = self.request.data.read(contentLength) if contentLength > 0 else b""
+		if self.body_ is None:
+			contentLength = int(self._getHeader("Content-Length") or "0")
+			data = bytearray()
+			while len(data) < contentLength:
+				chunk = await self.request.data.read(contentLength - len(data))
+				if not chunk:
+					break
+				data.extend(chunk)
+			self.body_ = bytes(data)
 
-		return self.request.data
+		return self.body_
 
-	def readJson(self) -> typing.Any:
+	async def readJson(self) -> typing.Any:
 		"""Decode the request body in JSON.
 
 		Raises:
 			json.JSONDecodeError: if the body is not valid JSON.
 		"""
 
-		return json.loads(self.read().decode("utf-8"))
+		return json.loads((await self.read()).decode("utf-8"))
 
 	# ---- Response Specific interface ----
 
@@ -61,117 +71,103 @@ class RESTServerContext:
 
 		self.response.headers.append((key, value))
 
-	def write(self, data: typing.Any) -> None:
+	def write(self, data: bytes | str) -> None:
 		if isinstance(data, str):
 			data = data.encode("utf-8")
 		self.response.data.append(data)
 
 
-class Handler(http.server.SimpleHTTPRequestHandler):
-	def __init__(
-		self,
-		handlers: Handlers,
-		staticRoutes: StaticRoutes,
-		*args: typing.Any,
-		**kwargs: typing.Any,
-	) -> None:
-		self.handlers = handlers
-		self.staticRoutes = staticRoutes
-		super().__init__(*args, **kwargs)
-
-	def _handleStatic(self) -> bool:
-
-		for uri, path in self.staticRoutes.items():
-			if self.path.lower().startswith(uri):
-				requestedPath = self.path[len(uri) :].strip("/")
-				requestedPath = requestedPath if requestedPath else "index.html"
-				fullPath = path / requestedPath
-				if not fullPath.is_file():
-					return False
-
-				self.send_response(http.HTTPStatus.OK)
-				self.send_header("Content-type", mimetypes.guess_type(fullPath)[0] or "text/html")
-				self.end_headers()
-				with fullPath.open(mode="rb") as f:
-					self.wfile.write(f.read())
-
-				return True
-		return False
-
-	def _notFound(self) -> None:
-		self.send_response(HTTPStatus.NOT_FOUND)
-		self.end_headers()
-
-	def _handle(self, method: str) -> bool:
-		if self.path in self.handlers[method]:
-			request = RESTServerContextRequest(
-				headers=typing.cast(typing.Mapping[str, str], self.headers),
-				data=typing.cast(typing.BinaryIO, self.rfile),
-			)
-			context = RESTServerContext(request=request)
-
-			try:
-				self.handlers[method][self.path](context)
-			except Exception as e:  # noqa: BLE001
-				self.send_response(HTTPStatus.INTERNAL_SERVER_ERROR)
-				self.end_headers()
-				self.wfile.write(str(e).encode("utf8"))
-				return True
-
-			# Write the response.
-			self.send_response(HTTPStatus.OK)
-			for header in context.response.headers:
-				self.send_header(header[0], header[1])
-			self.end_headers()
-			for data in context.response.data:
-				self.wfile.write(data)
-			return True
-
-		return False
-
-	def _handleREST(self, method: str) -> None:
-		if self._handle(method):
-			pass
-		else:
-			self._notFound()
-
-	def do_GET(self) -> None:
-		if self._handle("get") or self._handleStatic():
-			pass
-		else:
-			self._notFound()
-
-	def do_POST(self) -> None:
-		self._handleREST("post")
-
-	def do_PUT(self) -> None:
-		self._handleREST("put")
-
-	def do_DELETE(self) -> None:
-		self._handleREST("delete")
-
-	def do_HEAD(self) -> None:
-		self._handleREST("head")
-
-	def do_PATCH(self) -> None:
-		self._handleREST("patch")
+async def _send(
+	writer: asyncio.StreamWriter,
+	status: HTTPStatus,
+	headers: list[tuple[str, str]],
+	data: list[bytes],
+) -> None:
+	lines = [
+		f"HTTP/1.1 {status.value} {status.phrase}",
+		*(f"{key}: {value}" for key, value in headers),
+		"Connection: close",
+		"",
+		"",
+	]
+	writer.write("\r\n".join(lines).encode("utf-8"))
+	for chunk in data:
+		writer.write(chunk)
+	await writer.drain()
 
 
-class HttpServer(socketserver.TCPServer):
-	allow_reuse_address = True
+async def _notFound(writer: asyncio.StreamWriter) -> None:
+	await _send(writer, HTTPStatus.NOT_FOUND, [], [])
 
+
+class HttpServer:
 	def __init__(self, port: int = 0, bind: str = "0.0.0.0") -> None:
 		self.port = port
 		self.bind = bind
 		self.handlers: Handlers = {method: {} for method in METHODS_}
 		self.staticRoutes: StaticRoutes = {}
-		super().__init__((bind, port), partial(Handler, self.handlers, self.staticRoutes))
 
-	def server_bind(self) -> None:
-		"""Bind the socket and record the actual address."""
+	async def _handleStatic(self, path: str, writer: asyncio.StreamWriter) -> bool:
+		for uri, staticPath in self.staticRoutes.items():
+			if path.lower().startswith(uri):
+				requestedPath = path[len(uri) :].strip("/")
+				requestedPath = requestedPath if requestedPath else "index.html"
+				fullPath = staticPath / requestedPath
+				if not fullPath.is_file():
+					return False
 
-		super().server_bind()
-		self.bind, self.port = self.socket.getsockname()
+				content = await asyncio.to_thread(fullPath.read_bytes)
+				contentType = mimetypes.guess_type(fullPath)[0] or "text/html"
+				await _send(writer, HTTPStatus.OK, [("Content-type", contentType)], [content])
+				return True
+		return False
+
+	async def _handleRequest(
+		self,
+		method: str,
+		path: str,
+		headers: typing.Mapping[str, str],
+		reader: asyncio.StreamReader,
+		writer: asyncio.StreamWriter,
+	) -> None:
+		methodName = method.lower()
+		handler = self.handlers.get(methodName, {}).get(path)
+		if handler is not None:
+			request = RESTServerContextRequest(headers=headers, data=reader)
+			context = RESTServerContext(request=request)
+			try:
+				await handler(context)
+			except Exception as e:  # noqa: BLE001
+				await _send(writer, HTTPStatus.INTERNAL_SERVER_ERROR, [], [str(e).encode("utf8")])
+				return
+
+			await _send(writer, HTTPStatus.OK, context.response.headers, context.response.data)
+			return
+
+		if methodName == "get" and await self._handleStatic(path, writer):
+			return
+
+		await _notFound(writer)
+
+	async def _handleClient(self, reader: asyncio.StreamReader, writer: asyncio.StreamWriter) -> None:
+		try:
+			try:
+				headerData = await reader.readuntil(b"\r\n\r\n")
+			except (asyncio.IncompleteReadError, asyncio.LimitOverrunError):
+				return
+
+			lines = headerData.decode("iso-8859-1").split("\r\n")
+			method, path, _ = lines[0].split(" ", 2)
+			headers: dict[str, str] = {}
+			for line in lines[1:]:
+				if ":" in line:
+					key, value = line.split(":", 1)
+					headers[key.strip()] = value.strip()
+
+			await self._handleRequest(method, path, headers, reader, writer)
+		finally:
+			writer.close()
+			await writer.wait_closed()
 
 	def addRoute(self, method: str, uri: str, handler: HandlerCallback) -> None:
 		method = method.lower()
@@ -185,11 +181,12 @@ class HttpServer(socketserver.TCPServer):
 
 		self.staticRoutes[uri] = path
 
-	def start(self) -> None:
+	async def start(self) -> None:
+		server = await asyncio.start_server(self._handleClient, self.bind, self.port, reuse_address=True)
+		self.bind, self.port = server.sockets[0].getsockname()[:2]
+		print(f"Serving http://{self.bind}:{self.port}", flush=True)
 		try:
-			print(f"Serving http://{self.bind}:{self.port}", flush=True)
-			self.serve_forever()
-		except KeyboardInterrupt:
-			print("\r<Keyboard interrupt>")
+			await server.serve_forever()
 		finally:
-			self.server_close()
+			server.close()
+			await server.wait_closed()

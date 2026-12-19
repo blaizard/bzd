@@ -1,3 +1,4 @@
+import asyncio
 import json
 import os
 import time
@@ -267,6 +268,7 @@ class Monitor:
 
 		return content
 
-	def handlerMonitor(self, context: RESTServerContext) -> None:
+	async def handlerMonitor(self, context: RESTServerContext) -> None:
+		data = await asyncio.to_thread(self.all)
 		context.header("Content-type", "application/json")
-		context.write(json.dumps(self.all()))
+		context.write(json.dumps(data))

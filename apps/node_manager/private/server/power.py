@@ -1,13 +1,14 @@
+import asyncio
 import os
 
 from bzd.http.server import RESTServerContext
 
 
-def handlerSuspend(context: RESTServerContext | None = None) -> None:
+async def handlerSuspend(context: RESTServerContext | None = None) -> None:
 	print("Suspending...")
-	os.system("systemctl suspend")
+	await asyncio.to_thread(os.system, "systemctl suspend")
 
 
-def handlerShutdown(context: RESTServerContext | None = None) -> None:
+async def handlerShutdown(context: RESTServerContext | None = None) -> None:
 	print("Shutting down...")
-	os.system("systemctl poweroff")
+	await asyncio.to_thread(os.system, "systemctl poweroff")

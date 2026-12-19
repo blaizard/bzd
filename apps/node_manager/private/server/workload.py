@@ -143,28 +143,28 @@ class Workload:
 			expectedDownTime = self.terminationTimestamp_
 		return max(expectedDownTime - now, 0)
 
-	def handlerRegister(self, context: RESTServerContext) -> None:
+	async def handlerRegister(self, context: RESTServerContext) -> None:
 		"""Register a lease."""
 
-		data = context.readJson()
+		data = await context.readJson()
 		leaseId = self.register(name=data.get("name", "unknown"), ttl=int(data.get("ttl", 900)))
 		assert not self.shutingDown_, "Shutdown is in progress, no new heartbeat can be accepted."
 		context.header("Content-Type", "text/plain")
 		context.write(leaseId)
 
-	def handlerHeartBeat(self, context: RESTServerContext) -> None:
+	async def handlerHeartBeat(self, context: RESTServerContext) -> None:
 		"""Refresh the lease."""
 
-		data = context.readJson()
+		data = await context.readJson()
 		leaseId = data["id"]
 		ok = self.heartBeat(leaseId=leaseId, ttl=int(data.get("ttl", 900)))
 		assert not self.shutingDown_, "Shutdown is in progress, no new heartbeat can be accepted."
 		assert ok, f"The lease '{leaseId}' doesn't exists."
 
-	def handlerRelease(self, context: RESTServerContext) -> None:
+	async def handlerRelease(self, context: RESTServerContext) -> None:
 		"""Release immediately a lease."""
 
-		data = context.readJson()
+		data = await context.readJson()
 		leaseId = data["id"]
 		ok = self.release(
 			leaseId=leaseId,

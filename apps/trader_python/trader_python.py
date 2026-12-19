@@ -1,4 +1,5 @@
 import argparse
+import asyncio
 import pathlib
 
 from apps.trader_python.exchange.virtual.exchange import Virtual
@@ -14,7 +15,7 @@ if __name__ == "__main__":
 
 	server = HttpServer(port=args.port)
 	server.addStaticRoute("/", args.frontend)
-	server.start()
+	asyncio.run(server.start())
 
 	recording = RecordingFromPath(pathlib.Path("~/Documents/recordings/yfinance"))
 	virtual = Virtual(recording)

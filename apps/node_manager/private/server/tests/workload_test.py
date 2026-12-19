@@ -5,7 +5,7 @@ from apps.node_manager.private.server.workload import Workload
 from bzd.http.server_mock import makeRESTServerContext
 
 
-class TestWorkload(unittest.TestCase):
+class TestWorkload(unittest.IsolatedAsyncioTestCase):
 	def setUp(self) -> None:
 		self.currentTime = 1000.0
 		self.terminated = False
@@ -55,9 +55,9 @@ class TestWorkload(unittest.TestCase):
 		# Release for non-existent lease
 		self.assertFalse(self.workload.release("non-existent"))
 
-	def testHandlerRegister(self) -> None:
+	async def testHandlerRegister(self) -> None:
 		context = makeRESTServerContext(data=json.dumps({"name": "my-app", "ttl": 50}).encode("utf-8"))
-		self.workload.handlerRegister(context)
+		await self.workload.handlerRegister(context)
 
 		# Check response
 		self.assertEqual(context.response.data, [b"1"])
@@ -68,10 +68,10 @@ class TestWorkload(unittest.TestCase):
 		self.currentTime += 51
 		self.assertFalse(self.workload.hasActiveLease())
 
-	def testHandlerHeartBeat(self) -> None:
+	async def testHandlerHeartBeat(self) -> None:
 		leaseId = self.workload.register(name="test", ttl=100)
 		context = makeRESTServerContext(data=json.dumps({"id": leaseId, "ttl": 200}).encode("utf-8"))
-		self.workload.handlerHeartBeat(context)
+		await self.workload.handlerHeartBeat(context)
 
 		# New expiry: 1000 + 200 = 1200
 		self.currentTime = 1199
@@ -79,10 +79,10 @@ class TestWorkload(unittest.TestCase):
 		self.currentTime = 1201
 		self.assertFalse(self.workload.hasActiveLease())
 
-	def testHandlerRelease(self) -> None:
+	async def testHandlerRelease(self) -> None:
 		leaseId = self.workload.register(name="test", ttl=100)
 		context = makeRESTServerContext(data=json.dumps({"id": leaseId}).encode("utf-8"))
-		self.workload.handlerRelease(context)
+		await self.workload.handlerRelease(context)
 
 		self.assertFalse(self.workload.hasActiveLease())
 

@@ -1,4 +1,5 @@
 import argparse
+import asyncio
 import json
 import os
 import pathlib
@@ -65,7 +66,7 @@ if __name__ == "__main__":
 	def terminateFn() -> None:
 		logger.info("Suspending in 5s...")
 		time.sleep(5)
-		handlerSuspend()
+		asyncio.run(handlerSuspend())
 
 	# Instantiate the monitor.
 	config = Config(path=args.config)
@@ -133,6 +134,9 @@ if __name__ == "__main__":
 
 	try:
 		scheduler.start()
-		server.start()
+		try:
+			asyncio.run(server.start())
+		except KeyboardInterrupt:
+			print("\r<Keyboard interrupt>")
 	finally:
 		scheduler.stop()
