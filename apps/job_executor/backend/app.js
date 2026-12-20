@@ -16,6 +16,7 @@ const Log = LogFactory("backend");
 		.useAuthentication()
 		.useRest(APIv1.rest)
 		.useWebsocket(APIv1.websocket)
+		.useMCP()
 		.useStatistics()
 		.useServices()
 		.useLoggerMemory()
@@ -25,6 +26,33 @@ const Log = LogFactory("backend");
 		services: backend.services.makeProvider("commands"),
 	});
 	await commands.initialize();
+
+	backend.mcp.addRoute(
+		"/x/@mcp/jobs",
+		async (tool) => {
+			switch (tool) {
+				case "sessions": {
+					const infos = await commands.getAllInfo();
+					return {
+						sessions: Object.entries(infos).map(([id, info]) => {
+							const metadata = Object.fromEntries(Object.entries(info).filter(([key]) => key !== "data"));
+							return { id, ...metadata };
+						}),
+					};
+				}
+				default:
+					Exception.unreachable("Unsupported tool '{}'", tool);
+			}
+		},
+		{
+			tools: {
+				sessions: {
+					description:
+						"List all sessions (jobs) with their id, status, type, arguments, scheduler, and timing information.",
+				},
+			},
+		},
+	);
 
 	// Filter jobs.
 	const jobs = Object.fromEntries(
