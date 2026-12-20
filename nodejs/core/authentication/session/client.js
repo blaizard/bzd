@@ -1,11 +1,13 @@
 import ExceptionFactory from "../../exception.js";
+import LogFactory from "../../log.js";
 import AuthenticationClient from "../client.js";
 import Mutex from "#bzd/nodejs/core/mutex.js";
 import Session from "../session.js";
 import Validation from "../../validation.js";
 import Cookie from "#bzd/nodejs/core/cookie.js";
 
-const Exception = ExceptionFactory("authentication", "token");
+const Exception = ExceptionFactory("authentication", "session");
+const Log = LogFactory("authentication", "session");
 
 export default class SessionAuthenticationClient extends AuthenticationClient {
 	constructor(options) {
