@@ -5,7 +5,7 @@ import { Node } from "#bzd/apps/artifacts/api/nodejs/node/node.js";
 const Exception = ExceptionFactory("test", "artifacts", "node");
 
 /// Build a Node instance with a mocked HTTP client, isolating tests from network and env.
-function makeNode({ get = null, post = null, path = null, uid = null } = {}) {
+function makeNode({ get = null, post = null, path = null, uid = null, token = null } = {}) {
 	const httpClient = {
 		get: get ?? (async () => ({})),
 		post: post ?? (async () => ({})),
@@ -13,7 +13,7 @@ function makeNode({ get = null, post = null, path = null, uid = null } = {}) {
 	return new Node({
 		remotes: ["http://test"],
 		volume: "nodes",
-		token: null,
+		token: token,
 		httpClient,
 		path,
 		uid,
@@ -81,6 +81,21 @@ describe("Node", () => {
 			Exception.assert(Array.isArray(result.data[0][1]), "inner value must remain an array");
 			Exception.assertEqual(result.data[0][1].length, 2);
 		});
+
+		it("Sends the token in the authorization header", async () => {
+			let requestOptions = null;
+			const node = makeNode({
+				token: "secret",
+				get: async (_url, options) => {
+					requestOptions = options;
+					return { data: [] };
+				},
+			});
+			await node.get({ remote: "http://test", uid: "u1" });
+
+			Exception.assertEqual(requestOptions.headers.authorization, "basic secret");
+			Exception.assert(!("t" in requestOptions.query), "The token must not be sent in the query string.");
+		});
 	});
 
 	describe("getAsTree", () => {
@@ -109,6 +124,27 @@ describe("Node", () => {
 			});
 			const nodes = await node.list({ remote: "http://test" });
 			Exception.assertEqual(nodes, ["n1", "n2"]);
+		});
+
+		it("Sends the token in the authorization header", async () => {
+			let requestOptions = null;
+			const node = makeNode({
+				token: "secret",
+				post: async (_url, options) => {
+					requestOptions = options;
+					return {
+						data: { n1: { name: "n1" } },
+						next: null,
+					};
+				},
+			});
+			await node.list({ remote: "http://test" });
+
+			Exception.assertEqual(requestOptions.headers.authorization, "basic secret");
+			Exception.assert(
+				!requestOptions.query || !("t" in requestOptions.query),
+				"The token must not be sent in the query string.",
+			);
 		});
 	});
 

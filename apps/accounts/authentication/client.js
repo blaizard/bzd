@@ -1,10 +1,10 @@
-import TokenAuthenticationClient from "#bzd/nodejs/core/authentication/token/client.js";
+import SessionAuthenticationClient from "#bzd/nodejs/core/authentication/session/client.js";
 import ExceptionFactory from "#bzd/nodejs/core/exception.js";
 import StubAuthenticationClient from "#bzd/nodejs/core/authentication/stub/client.js";
 
 const Exception = ExceptionFactory("authentication", "accounts");
 
-export default class AccountsAuthenticationClient extends TokenAuthenticationClient {
+export default class AccountsAuthenticationClient extends SessionAuthenticationClient {
 	constructor(options) {
 		super(options, {
 			// URL of the accounts.

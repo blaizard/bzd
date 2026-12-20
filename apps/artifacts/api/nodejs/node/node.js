@@ -114,11 +114,11 @@ export class Node extends ArtifactsBase {
 	/// \param volume The name of the volume to be used.
 	async list({ remote, token = null, volume = null }) {
 		let nodes = [];
-		let query = {};
+		let headers = {};
 
 		token ??= this.token;
 		if (token) {
-			query.t = token;
+			headers.authorization = "basic " + token;
 		}
 		for await (const [_, data] of CollectionPaging.makeIterator(async (maxOrPaging) => {
 			const result = await this.httpClient.post(remote + "/api/v1/list", {
@@ -126,7 +126,7 @@ export class Node extends ArtifactsBase {
 					path: [volume ?? this.volume],
 					paging: maxOrPaging,
 				},
-				query: query,
+				headers: headers,
 				expect: "json",
 			});
 			return new CollectionPaging(result.data, result.next);
@@ -171,9 +171,10 @@ export class Node extends ArtifactsBase {
 			query.include = include.map(Utils.keyToPath).join(",");
 		}
 
+		let headers = {};
 		token ??= this.token;
 		if (token) {
-			query.t = token;
+			headers.authorization = "basic " + token;
 		}
 
 		const result = await this.httpClient.get(
@@ -185,6 +186,7 @@ export class Node extends ArtifactsBase {
 				Utils.keyToPath(path || []),
 			{
 				query: query,
+				headers: headers,
 				expect: "json",
 			},
 		);

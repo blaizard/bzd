@@ -91,8 +91,9 @@ class Release(ArtifactsBase):
 		# Identify the platform
 		al, isa = Release.getAlIsa()
 		query = {"ignore": ignore, "uid": uid or self.uid, "al": al, "isa": isa}
+		headers = {}
 		if self.token:
-			query["t"] = self.token
+			headers["authorization"] = f"basic {self.token}"
 
 		def queryToString() -> str:
 			return "&".join([f"{k}={v}" for k, v in query.items() if v is not None])
@@ -101,7 +102,7 @@ class Release(ArtifactsBase):
 			fullUrl = f"{remote}/x/{path}/"
 
 			try:
-				response = HttpClient.get(fullUrl, query=query)
+				response = HttpClient.get(fullUrl, query=query, headers=headers)
 			except Exception as e:  # noqa: BLE001
 				if retry == nbRetries:
 					logger.warning(f"Exception while fetching {fullUrl}?{queryToString()} after {retry} retry: {e!s}")

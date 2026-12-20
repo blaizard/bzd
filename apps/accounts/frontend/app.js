@@ -1,4 +1,4 @@
-import Authentication from "#bzd/nodejs/core/authentication/token/client.js";
+import Authentication from "#bzd/nodejs/core/authentication/session/client.js";
 import IdpPlugin from "#bzd/nodejs/core/authentication/idp/frontend.js";
 import FacebookClient from "#bzd/nodejs/core/authentication/idp/facebook/client.js";
 import GoogleClient from "#bzd/nodejs/core/authentication/idp/google/client.js";

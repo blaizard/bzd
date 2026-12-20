@@ -973,7 +973,7 @@ describe("Plugin", () => {
 		});
 	});
 
-	const makeSourceTest = async (onFetchCallback, verify = () => {}) => {
+	const makeSourceTest = async (onFetchCallback, verify = () => {}, sourceOptions = {}) => {
 		const tester = new PluginTester();
 		let fetched = false;
 		tester.register(
@@ -990,6 +990,7 @@ describe("Plugin", () => {
 						host: "http://source1",
 						throwOnFailure: true,
 						persistent: true,
+						...sourceOptions,
 					},
 				},
 			},
@@ -1052,6 +1053,25 @@ describe("Plugin", () => {
 					Exception.assertEqual(records[0].length, 5);
 				},
 			);
+		});
+		it("sends the token in the authorization header", async () => {
+			let requestOptions = null;
+			await makeSourceTest(
+				(_url, options) => {
+					requestOptions = options;
+					return {
+						version: 5,
+						timestamp: 121231,
+						records: [],
+						next: 1,
+						end: true,
+					};
+				},
+				() => {},
+				{ token: "secret" },
+			);
+			Exception.assertEqual(requestOptions.headers.authorization, "basic secret");
+			Exception.assert(!("t" in requestOptions.query), "The token must not be sent in the query string.");
 		});
 	});
 

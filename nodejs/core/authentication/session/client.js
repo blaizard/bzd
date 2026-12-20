@@ -1,5 +1,4 @@
 import ExceptionFactory from "../../exception.js";
-import LogFactory from "../../log.js";
 import AuthenticationClient from "../client.js";
 import Mutex from "#bzd/nodejs/core/mutex.js";
 import Session from "../session.js";
@@ -7,9 +6,8 @@ import Validation from "../../validation.js";
 import Cookie from "#bzd/nodejs/core/cookie.js";
 
 const Exception = ExceptionFactory("authentication", "token");
-const Log = LogFactory("authentication", "token");
 
-export default class TokenAuthenticationClient extends AuthenticationClient {
+export default class SessionAuthenticationClient extends AuthenticationClient {
 	constructor(options) {
 		super(options, {
 			// Callback to refresh an invalid token.
@@ -34,7 +32,7 @@ export default class TokenAuthenticationClient extends AuthenticationClient {
 	}
 
 	_installRestImpl(rest) {
-		Log.debug("Installing token-based authentication REST.");
+		Log.debug("Installing session-based authentication REST.");
 
 		if (!this.options.refreshTokenCallback) {
 			this.options.refreshTokenCallback = async () => {
@@ -149,11 +147,6 @@ export default class TokenAuthenticationClient extends AuthenticationClient {
 			type: "bearer",
 			token: this.token,
 		};
-	}
-
-	async _updateAuthenticationURLImpl(url) {
-		url += (url.includes("?") ? "&t=" : "?t=") + encodeURIComponent(this.token);
-		return url;
 	}
 
 	async _loginWithSSOImpl(rest, ssoToken) {

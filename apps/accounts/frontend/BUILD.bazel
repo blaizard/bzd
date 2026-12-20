@@ -28,7 +28,7 @@ bzd_nodejs_web_binary(
         "//nodejs/core/authentication/idp/google:client",
         "//nodejs/core/authentication/idp/oidc:client",
         "//nodejs/core/authentication/idp/stub:client",
-        "//nodejs/core/authentication/token:client",
+        "//nodejs/core/authentication/session:client",
         "//nodejs/core/services:frontend",
         "//nodejs/styles/default",
         "//nodejs/vue:authentication",

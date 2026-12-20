@@ -16,6 +16,7 @@ bzd_nodejs_test(
     main = "session_test.js",
     deps = [
         "//nodejs/core:exception",
+        "//nodejs/core/authentication:server",
         "//nodejs/core/authentication:session",
         "//nodejs/core/authentication/session:server",
         "//nodejs/core/http:server_context",

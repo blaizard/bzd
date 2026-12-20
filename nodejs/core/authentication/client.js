@@ -77,16 +77,6 @@ export default class AuthenticationClient {
 		return false;
 	}
 
-	/// Make an authentication URL from a base URL if authenticated.
-	///
-	/// \return the URL updated or not.
-	async updateAuthenticationURL(url) {
-		if (await this.isAuthenticated()) {
-			return await this._updateAuthenticationURLImpl(url);
-		}
-		return url;
-	}
-
 	/// Whether the logout functionality is available or not.
 	hasLogout() {
 		return typeof this._logoutImpl === "function";

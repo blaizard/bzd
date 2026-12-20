@@ -21,7 +21,6 @@ export default {
 			isAuthenticated: computed(() => state.isAuthenticated),
 			hasLogout: () => options.authentication.hasLogout(),
 			hasScope: (scope) => state.isAuthenticated && state.session.getScopes().matchAny(scope),
-			updateUrl: (url) => options.authentication.updateAuthenticationURL(url),
 			updateFetch: (optionsFetch) => options.authentication.updateAuthenticationFetch(optionsFetch),
 		});
 

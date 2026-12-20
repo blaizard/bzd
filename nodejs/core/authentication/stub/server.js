@@ -28,9 +28,7 @@ export default class StubAuthenticationServer extends AuthenticationServer {
 
 	/// Verify that a request is authenticated.
 	///
-	/// This verifies the access token.
-	/// \note We cannot refresh the access token as part of this process
-	/// because it needs to live in a query (not cookie) because of fetch requests.
+	/// This verifies the access token from the Authorization header or the access_token cookie.
 	async _verifyImpl(context) {
 		const maybeAccessToken = AuthenticationServer._getAccessToken(context);
 		let scopes = this.options.scopes;

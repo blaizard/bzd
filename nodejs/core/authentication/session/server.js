@@ -136,29 +136,26 @@ export default class SessionAuthenticationServer extends AuthenticationServer {
 			throw this.httpErrorUnauthorized(/*requestAuthentication*/ false);
 		}
 
-		// If refresh token is coming from the cookie, set cookies as well.
-		if (!refreshToken) {
-			// Set the access token.
+		// Always set the access token cookie.
+		context.setCookie(
+			"access_token",
+			maybeTokenObject.token,
+			Object.assign(this._cookieOptions(context), {
+				maxAge: maybeTokenObject.timeout * 1000,
+			}),
+		);
+
+		// Set the refresh token (if needed and if refresh token is coming from the cookie).
+		if (!refreshToken && "refresh_token" in maybeTokenObject) {
 			context.setCookie(
-				"access_token",
-				maybeTokenObject.token,
+				"refresh_token",
+				maybeTokenObject.refresh_token,
 				Object.assign(this._cookieOptions(context), {
-					maxAge: maybeTokenObject.timeout * 1000,
+					maxAge: maybeTokenObject.refresh_timeout * 1000,
 				}),
 			);
-
-			// Set the refresh token (if needed).
-			if ("refresh_token" in maybeTokenObject) {
-				context.setCookie(
-					"refresh_token",
-					maybeTokenObject.refresh_token,
-					Object.assign(this._cookieOptions(context), {
-						maxAge: maybeTokenObject.refresh_timeout * 1000,
-					}),
-				);
-				delete maybeTokenObject.refresh_token;
-				delete maybeTokenObject.refresh_timeout;
-			}
+			delete maybeTokenObject.refresh_token;
+			delete maybeTokenObject.refresh_timeout;
 		}
 
 		return maybeTokenObject;
@@ -228,7 +225,15 @@ export default class SessionAuthenticationServer extends AuthenticationServer {
 		);
 
 		// Generate the access token.
-		return await this._makeAccessToken(session);
+		const accessToken = await this._makeAccessToken(session);
+		context.setCookie(
+			"access_token",
+			accessToken.token,
+			Object.assign(this._cookieOptions(context), {
+				maxAge: accessToken.timeout * 1000,
+			}),
+		);
+		return accessToken;
 	}
 
 	async _makeSSOTokenImpl(identifier, session) {
@@ -324,9 +329,7 @@ export default class SessionAuthenticationServer extends AuthenticationServer {
 
 	/// Verify that a request is authenticated.
 	///
-	/// This verifies the access token.
-	/// \note We cannot refresh the access token as part of this process
-	/// because it needs to live in a query (not cookie) because of fetch requests.
+	/// This verifies the access token from the Authorization header or the access_token cookie.
 	async _verifyImpl(context) {
 		const maybeToken = AuthenticationServer._getAccessToken(context);
 		if (!maybeToken) {

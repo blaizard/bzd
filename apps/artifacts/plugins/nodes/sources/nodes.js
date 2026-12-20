@@ -15,8 +15,8 @@ export default class SourceNodes extends Source {
 			expect: "json",
 		};
 		if (this.options.token) {
-			optionsClient["query"] = {
-				t: this.options.token,
+			optionsClient["headers"] = {
+				authorization: "basic " + this.options.token,
 			};
 		}
 		this.client = new this.components.HttpClientFactory(

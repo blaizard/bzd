@@ -109,9 +109,6 @@ export default class AuthenticationServer {
 			token = data[1];
 		}
 		if (!token) {
-			token = context.getQuery("t");
-		}
-		if (!token) {
 			token = context.getCookie("access_token", null);
 		}
 		if (!token) {

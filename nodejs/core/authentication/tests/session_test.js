@@ -1,4 +1,5 @@
 import ExceptionFactory from "#bzd/nodejs/core/exception.js";
+import AuthenticationServer from "#bzd/nodejs/core/authentication/server.js";
 import SessionAuthenticationServer from "#bzd/nodejs/core/authentication/session/server.js";
 import Session from "#bzd/nodejs/core/authentication/session.js";
 import KeyValueStoreMemory from "#bzd/nodejs/db/key_value_store/memory.js";
@@ -7,6 +8,29 @@ import MockServerContext from "#bzd/nodejs/core/http/mock/server_context.js";
 const Exception = ExceptionFactory("test", "session");
 
 describe("SessionAuthenticationServer", () => {
+	describe("_getAccessToken", () => {
+		it("reads the token from the authorization header", () => {
+			const context = MockServerContext.make({
+				headers: { authorization: "Bearer header-token" },
+			});
+			Exception.assertEqual(AuthenticationServer._getAccessToken(context), "header-token");
+		});
+
+		it("reads the token from the access_token cookie", () => {
+			const context = MockServerContext.make({
+				cookies: { access_token: "cookie-token" },
+			});
+			Exception.assertEqual(AuthenticationServer._getAccessToken(context), "cookie-token");
+		});
+
+		it("ignores a token passed in the query string", () => {
+			const context = MockServerContext.make({
+				query: { t: "query-token" },
+			});
+			Exception.assertEqual(AuthenticationServer._getAccessToken(context), null);
+		});
+	});
+
 	describe("_makeTokenHash", () => {
 		it("returns a 64 characters hex string", () => {
 			const server = new SessionAuthenticationServer({});
@@ -57,6 +81,41 @@ describe("SessionAuthenticationServer", () => {
 			Exception.assertEqual(saved[0].identifier, "oidc");
 			Exception.assertEqual(saved[0].scopes, ["/self/basic/r"]);
 			Exception.assert(context.getCookie("refresh_token") !== null, "The refresh token cookie must be set.");
+			Exception.assertEqual(context.getCookie("access_token"), result.token, "The access token cookie must be set.");
+		});
+	});
+
+	describe("refresh", () => {
+		it("sets the access_token cookie when the refresh token comes from the request", async () => {
+			const server = new SessionAuthenticationServer({
+				kvs: new KeyValueStoreMemory("session-authentication-refresh-test"),
+				kvsBucket: "sessions",
+				saveRefreshToken: async () => {},
+				removeRefreshToken: async () => {},
+				refreshToken: async (uid) => ({ uid: uid, scopes: ["/self/basic/r"] }),
+			});
+			const loginContext = MockServerContext.make();
+			await server.loginWithVerifiedIdentity(loginContext, "uid-refresh", ["/self/basic/r"], "oidc", true);
+
+			const context = MockServerContext.make();
+			const result = await server.refresh(context, loginContext.getCookie("refresh_token"));
+
+			Exception.assertEqual(context.getCookie("access_token"), result.token, "The access token cookie must be set.");
+			Exception.assertEqual(context.getCookie("refresh_token"), null, "The refresh token cookie must not be set.");
+		});
+	});
+
+	describe("_verifyImpl", () => {
+		it("rejects a token passed in the query string", async () => {
+			const server = new SessionAuthenticationServer({
+				kvs: new KeyValueStoreMemory("session-authentication-query-test"),
+				kvsBucket: "sessions",
+			});
+			const maybeAccessToken = await server._makeAccessToken(new Session("uid-query", ["/self/basic/r"]));
+			const context = MockServerContext.make({
+				query: { t: maybeAccessToken.token },
+			});
+			Exception.assertEqual(await server.verify(context), false);
 		});
 	});
 
