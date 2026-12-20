@@ -27,9 +27,24 @@ const Log = LogFactory("backend");
 	});
 	await commands.initialize();
 
+	// Filter jobs.
+	const jobs = Object.fromEntries(
+		Object.entries(configJobs()).filter(([name, job]) => {
+			if (!commands.getSupportedExecutorTypes().has(job.type)) {
+				Log.warning("Ignoring job '{}' with type '{}'.", name, job.type);
+				return false;
+			}
+			return true;
+		}),
+	);
+
+	const jobsDescription = Object.entries(jobs)
+		.map(([name, job]) => (job.description ? `- ${name}: ${job.description}` : `- ${name}`))
+		.join("\n");
+
 	backend.mcp.addRoute(
 		"/x/@mcp/jobs",
-		async (tool) => {
+		async (tool, args) => {
 			switch (tool) {
 				case "sessions": {
 					const infos = await commands.getAllInfo();
@@ -39,6 +54,35 @@ const Log = LogFactory("backend");
 							return { id, ...metadata };
 						}),
 					};
+				}
+				case "create_session": {
+					const uid = await schedule(
+						() => {
+							const schema = jobs[args.type];
+							Exception.assertPrecondition(schema, "Job type is not known: {}", args.type);
+							const inputs = Object.assign({}, schema.default, args.args, {
+								type: args.type,
+							});
+							for (const input of schema.inputs ?? []) {
+								if (input.validation === "mandatory") {
+									const value = inputs[input.name];
+									Exception.assertPrecondition(
+										value !== undefined && value !== null && value !== "",
+										"Missing mandatory argument '{}' for job type '{}'.",
+										input.name,
+										args.type,
+									);
+								}
+							}
+							return inputs;
+						},
+						{ type: "immediately" },
+					);
+					return { id: uid };
+				}
+				case "close_session": {
+					const info = await commands.terminate(args.id);
+					return { id: args.id, ...info };
 				}
 				default:
 					Exception.unreachable("Unsupported tool '{}'", tool);
@@ -50,19 +94,44 @@ const Log = LogFactory("backend");
 					description:
 						"List all sessions (jobs) with their id, status, type, arguments, scheduler, and timing information.",
 				},
+				create_session: {
+					description: "Create and run a new session (job).",
+					parameters: {
+						type: "object",
+						properties: {
+							type: {
+								type: "string",
+								description: jobsDescription
+									? `Job type to run. Available types:\n${jobsDescription}`
+									: "Job type to run.",
+								enum: Object.keys(jobs),
+							},
+							args: {
+								type: "object",
+								description: "Job inputs keyed by input name.",
+								additionalProperties: true,
+							},
+						},
+						required: ["type"],
+						additionalProperties: false,
+					},
+				},
+				close_session: {
+					description: "Terminate a running session (job) without deleting it.",
+					parameters: {
+						type: "object",
+						properties: {
+							id: {
+								type: "string",
+								description: "Session (job) identifier.",
+							},
+						},
+						required: ["id"],
+						additionalProperties: false,
+					},
+				},
 			},
 		},
-	);
-
-	// Filter jobs.
-	const jobs = Object.fromEntries(
-		Object.entries(configJobs()).filter(([name, job]) => {
-			if (!commands.getSupportedExecutorTypes().has(job.type)) {
-				Log.warning("Ignoring job '{}' with type '{}'.", name, job.type);
-				return false;
-			}
-			return true;
-		}),
 	);
 
 	async function schedule(getInputs, scheduler, maybeUid = null) {
