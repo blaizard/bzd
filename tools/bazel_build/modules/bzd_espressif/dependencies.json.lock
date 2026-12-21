@@ -1,4 +1,26 @@
 {
+    "esp_emu": {
+        "tag": "v1.6.0",
+        "version": [
+            1,
+            6,
+            0
+        ],
+        "artifacts": {
+            "osx-arm64": {
+                "url": "https://github.com/espressif/esp-emulator/releases/download/v1.6.0/esp-emu-1.6.0-aarch64-apple-darwin.tar.gz",
+                "integrity": "sha256-nV46885LVGQvakpFlX/K5tDlYoUT6usBu3L/2QYhadw="
+            },
+            "linux-arm64": {
+                "url": "https://github.com/espressif/esp-emulator/releases/download/v1.6.0/esp-emu-1.6.0-aarch64-unknown-linux-gnu.tar.gz",
+                "integrity": "sha256-wTrhjPhzOqlSQqPCMrKBtZerW8NrgND98L32YUkhfz8="
+            },
+            "linux-x86_64": {
+                "url": "https://github.com/espressif/esp-emulator/releases/download/v1.6.0/esp-emu-1.6.0-x86_64-unknown-linux-gnu.tar.gz",
+                "integrity": "sha256-cCxrPhDuyiY0xKdgy38DmXpHy/MMWPwVXJX3thBALew="
+            }
+        }
+    },
     "esptool": {
         "tag": "v5.7.0",
         "version": [

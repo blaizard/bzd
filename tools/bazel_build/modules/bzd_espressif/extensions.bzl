@@ -2,7 +2,7 @@
 
 load("@bazel_tools//tools/build_defs/repo:http.bzl", "http_archive")
 load("@bzd_lib//:defs.bzl", "bzd_http_archive", "bzd_repository_multiplatform_maker")
-load("@dependencies//:dependencies.bzl", "esptool")
+load("@dependencies//:dependencies.bzl", "esp_emu", "esptool")
 
 def _load_cc_sdks(_module_ctx):
     http_archive(
@@ -36,7 +36,7 @@ def _load_tools(_module_ctx):
             "http": [
                 bzd_http_archive(
                     strip_components = 1,
-                    **esptool[platform]
+                    **esptool[platform],
                 ),
             ],
         } for platform in esptool.keys()],
@@ -68,18 +68,17 @@ def _load_tools(_module_ctx):
     bzd_repository_multiplatform_maker(
         name = "esp_emu",
         repositories = [{
-            "build_file": "//tools/esp_emu:linux_x86_64.BUILD.bazel",
+            "build_file": "//tools/esp_emu:esp_emu.BUILD.bazel",
             "compatible_with": [
-                Label("@bzd_platforms//al_isa:linux-x86_64"),
+                Label("@bzd_platforms//al_isa:{}".format(platform)),
             ],
             "http": [
                 bzd_http_archive(
-                    integrity = "sha256-tLektbAqrpGFFFGNkWOFLsVLS0/PQN7X6dUeBIAf6sI=",
-                    strip_prefix = "esp-emu-1.3.0-x86_64-unknown-linux-gnu",
-                    url = "https://github.com/espressif/esp-emulator/releases/download/v1.3.0/esp-emu-1.3.0-x86_64-unknown-linux-gnu.tar.gz",
+                    strip_components = 1,
+                    **esp_emu[platform],
                 ),
             ],
-        }],
+        } for platform in esp_emu.keys()],
         expose = {
             "esp_emu": "esp_emu",
         },
