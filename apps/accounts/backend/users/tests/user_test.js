@@ -9,9 +9,9 @@ const Exception = ExceptionFactory("test", "user");
 describe("Users", () => {
 	let testId = 0;
 
-	const makeUsers = async () => {
+	const makeUsers = async (defaultUser = { roles: ["user"] }) => {
 		testId++;
-		return new Users(await KeyValueStoreMemory.make("users-test-" + testId));
+		return new Users(await KeyValueStoreMemory.make("users-test-" + testId), { defaultUser });
 	};
 
 	const withEmail = async (users, email) => {
@@ -58,10 +58,10 @@ describe("Users", () => {
 			email: email,
 		});
 
-		it("creates a default user for a new identity and stores its email", async () => {
+		it("creates a default user for a new identity", async () => {
 			const users = await makeUsers();
 			const user = await users.resolveIdentity(identity("google-subject-1", "New@Example.com"));
-			Exception.assertEqual(user.getEmail(), "new@example.com");
+			Exception.assertEqual(user.getEmail(), null);
 			Exception.assertEqual(user.getRoles(), ["user"]);
 			Exception.assert(!user.hasRole("admin"), "A default user must not be an admin.");
 			Exception.assert(user.getLastLoginTimestamp() > 0, "The last login must be recorded.");
@@ -101,9 +101,52 @@ describe("Users", () => {
 			Exception.assert(first.getUid() !== second.getUid(), "Different subjects must resolve to different users.");
 		});
 
-		it("applies overrides keyed by uid and links identities", async () => {
-			const users = await makeUsers();
-			await users.applyOverrides({
+		it("applies defaultUser configuration on creation", async () => {
+			const users = await makeUsers({
+				roles: ["user", "admin"],
+				subscriptions: {
+					"screen-recorder": { end: Date.now() + 3600 * 1000 },
+				},
+			});
+			const resolved = await users.resolveIdentity(identity("default-subject", "Default@Example.com"));
+			Exception.assertEqual(resolved.getRoles(), ["user", "admin"]);
+			Exception.assertEqual(resolved.getEmail(), null);
+			Exception.assert(resolved.getSubscription("screen-recorder").isActive(), "The subscription must be active.");
+
+			const created = await users.create();
+			Exception.assertEqual(created.getRoles(), ["user", "admin"]);
+		});
+
+		it("uses only the specific config for configured users created by applyUsers", async () => {
+			const users = await makeUsers({
+				roles: ["user", "admin"],
+				subscriptions: {
+					"screen-recorder": { end: Date.now() + 3600 * 1000 },
+				},
+			});
+			await users.applyUsers({
+				"specific-uid": { email: "Specific@Example.com" },
+			});
+			const specific = await users.get("specific-uid");
+			Exception.assertEqual(specific.getEmail(), "specific@example.com");
+			Exception.assertEqual(specific.getRoles(), []);
+			Exception.assert(
+				!specific.getSubscriptions()["screen-recorder"],
+				"defaultUser subscriptions must not apply to configured users.",
+			);
+		});
+
+		it("rejects default users when defaultUser is null", async () => {
+			const users = await makeUsers(null);
+			await Exception.assertThrowsWithMatch(async () => {
+				await users.create();
+			}, "not allowed");
+			Exception.assertEqual(await users.resolveIdentity(identity("unknown-subject")), null);
+		});
+
+		it("applies users keyed by uid and links identities", async () => {
+			const users = await makeUsers(null);
+			await users.applyUsers({
 				"admin-uid": {
 					email: "Admin@Example.com",
 					identities: [{ provider: "google", subject: "google-admin" }],
@@ -128,34 +171,34 @@ describe("Users", () => {
 			Exception.assert(resolved.hasRole("admin"), "Existing roles must be preserved.");
 		});
 
-		it("fails on invalid overrides", async () => {
+		it("fails on invalid users", async () => {
 			const users = await makeUsers();
 			await Exception.assertThrowsWithMatch(async () => {
-				await users.applyOverrides({ "admin-uid": { roles: ["unknown"] } });
+				await users.applyUsers({ "admin-uid": { roles: ["unknown"] } });
 			}, "expected one of");
 			await Exception.assertThrowsWithMatch(async () => {
-				await users.applyOverrides({ "admin-uid": { unknown: [] } });
+				await users.applyUsers({ "admin-uid": { unknown: [] } });
 			}, "Some key(s) are not allowed");
 			await Exception.assertThrowsWithMatch(async () => {
-				await users.applyOverrides({ "admin-uid": { roles: "admin" } });
+				await users.applyUsers({ "admin-uid": { roles: "admin" } });
 			}, "expected type array");
 			await Exception.assertThrowsWithMatch(async () => {
-				await users.applyOverrides({ "admin-uid": { subscriptions: { app: { unknown: 1 } } } });
+				await users.applyUsers({ "admin-uid": { subscriptions: { app: { unknown: 1 } } } });
 			}, "Some key(s) are not allowed");
 			await Exception.assertThrowsWithMatch(async () => {
-				await users.applyOverrides({ "admin-uid": { identities: [{ provider: "google" }] } });
+				await users.applyUsers({ "admin-uid": { identities: [{ provider: "google" }] } });
 			}, "subject");
 		});
 
 		it("rejects an identity already linked to another uid", async () => {
 			const users = await makeUsers();
-			await users.applyOverrides({
+			await users.applyUsers({
 				"first-uid": {
 					identities: [{ provider: "google", subject: "shared-subject" }],
 				},
 			});
 			await Exception.assertThrowsWithMatch(async () => {
-				await users.applyOverrides({
+				await users.applyUsers({
 					"second-uid": {
 						identities: [{ provider: "google", subject: "shared-subject" }],
 					},

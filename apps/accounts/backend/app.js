@@ -23,7 +23,8 @@ import {
 	configPayment,
 	configTests,
 	configIdp,
-	configOverrides,
+	configUserDefault,
+	configUsers,
 } from "#bzd/apps/accounts/backend/config_nodejs.js";
 import paymentMakeFromConfig from "#bzd/nodejs/payment/make_from_config.js";
 import EmailManager from "#bzd/apps/accounts/backend/email/manager.js";
@@ -64,8 +65,8 @@ const Log = LogFactory("backend");
 	const emails = new EmailManager(email);
 
 	// Users
-	const users = new Users(keyValueStore);
-	await users.applyOverrides(configOverrides());
+	const users = new Users(keyValueStore, { defaultUser: configUserDefault() });
+	await users.applyUsers(configUsers());
 
 	// Applications
 	const applications = new Applications(keyValueStore);
@@ -79,6 +80,9 @@ const Log = LogFactory("backend");
 		(type) =>
 		async (context, identity, query = {}) => {
 			const user = await users.resolveIdentity(identity);
+			if (user === null) {
+				throw backend.authentication.httpErrorUnauthorized(/*requestAuthentication*/ false);
+			}
 			await backend.authentication.loginWithVerifiedIdentity(
 				context,
 				user.getUid(),

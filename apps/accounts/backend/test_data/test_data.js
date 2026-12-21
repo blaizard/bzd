@@ -21,24 +21,20 @@ export default class TestData {
 	async install() {
 		Log.info("Installing test data...");
 
-		const userAdmin = await this.users.create();
-		await this.users.update(userAdmin.getUid(), async (user) => {
-			user.setEmail(this.adminEmail);
-			user.addRole("admin");
-			user.addRole("user");
-			return user;
-		});
-		await this.users.linkIdentity({ provider: "stub", subject: this.adminEmail }, userAdmin.getUid());
-
+		const users = {
+			"test-admin": {
+				email: this.adminEmail,
+				identities: [{ provider: "stub", subject: this.adminEmail }],
+				roles: ["user", "admin"],
+			},
+		};
 		for (let i = 0; i < 5; ++i) {
-			const email = "dummy-" + i + "@dummy.com";
-			const userDummy = await this.users.create();
-			await this.users.update(userDummy.getUid(), async (user) => {
-				user.setEmail(email);
-				user.addRole("user");
-				return user;
-			});
+			users["test-dummy-" + i] = {
+				email: "dummy-" + i + "@dummy.com",
+				roles: ["user"],
+			};
 		}
+		await this.users.applyUsers(users);
 
 		await this.applications.create("localhost", "http://localhost:8081/", [scopeSelfBasicRead]);
 		await this.applications.create("artifacts", "http://localhost:8081/", [scopeSelfBasicRead, scopeAdminApplications]);

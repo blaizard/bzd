@@ -16,10 +16,11 @@
             "type": "memory"
         }
     },
-    "overrides": {},
     "payment": {
         "type": "mock"
     },
     "supportURL": "mailto:support@dummy.com",
-    "tests": []
+    "tests": [],
+    "userDefault": null,
+    "users": {}
 }

@@ -23,10 +23,11 @@ bzd_nodejs_config(
         "googleCaptchaSecretKey": "configGoogleCaptchaSecretKey",
         "idp": "configIdp",
         "kvs": "configKvs",
-        "overrides": "configOverrides",
         "payment": "configPayment",
         "supportURL": "configSupportURL",
         "tests": "configTests",
+        "userDefault": "configUserDefault",
+        "users": "configUsers",
     },
 )
 

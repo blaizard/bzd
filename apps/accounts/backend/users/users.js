@@ -10,7 +10,7 @@ import { CollectionPaging } from "#bzd/nodejs/db/utils.js";
 const Exception = ExceptionFactory("users");
 const Log = LogFactory("users");
 
-const overridesSchema = new ValidationSchema({
+const usersSchema = new ValidationSchema({
 	type: "object",
 	additionalProperties: {
 		type: "object",
@@ -55,9 +55,13 @@ export default class Users {
 			{
 				bucket: "users",
 				identitiesBucket: "users_identities",
+				defaultUser: null,
 			},
 			config,
 		);
+		if (this.config.defaultUser !== null) {
+			usersSchema.validate({ default: this.config.defaultUser });
+		}
 	}
 
 	_normalizeEmail(email) {
@@ -103,10 +107,7 @@ export default class Users {
 		};
 	}
 
-	/// Create a new user.
-	///
-	/// \param uid Optional UID to use, a random one is generated if not provided.
-	async create(uid = null) {
+	async _create(uid = null) {
 		if (uid === null) {
 			uid = makeUid();
 			while ((await this.get(uid, /*allowNull*/ true)) !== null) {
@@ -128,6 +129,15 @@ export default class Users {
 		return user;
 	}
 
+	/// Create a new default user.
+	///
+	/// \param uid Optional UID to use, a random one is generated if not provided.
+	async create(uid = null) {
+		Exception.assertPrecondition(this.config.defaultUser !== null, "Default users are not allowed.");
+		const user = await this._create(uid);
+		return await this.update(user.getUid(), (u) => this._applyUserConfig(u, this.config.defaultUser), /*silent*/ true);
+	}
+
 	/// Link an external identity to a local user.
 	///
 	/// \param identity The external identity: `{provider, subject}`.
@@ -147,39 +157,32 @@ export default class Users {
 		await this.keyValueStore.set(this.config.identitiesBucket, key, uid);
 	}
 
-	/// Apply configuration overrides to the stored users.
-	async applyOverrides(overrides = {}) {
-		overridesSchema.validate(overrides);
-		for (const [uid, override] of Object.entries(overrides)) {
-			Exception.assertPrecondition(uid.length > 0, "The override UID cannot be empty.");
-			let user = await this.get(uid, /*allowNull*/ true);
-			const isNew = user === null;
-			if (isNew) {
-				user = await this.create(uid);
+	_applyUserConfig(user, userConfig) {
+		if ("email" in userConfig) {
+			const email = userConfig.email === null ? null : this._normalizeEmail(userConfig.email);
+			user.setEmail(email);
+		}
+		if ("roles" in userConfig) {
+			user.setRoles(userConfig.roles);
+		}
+		if ("subscriptions" in userConfig) {
+			for (const [application, data] of Object.entries(userConfig.subscriptions)) {
+				user.addSubscription(application, new Subscription(data));
 			}
-			await this.update(
-				uid,
-				(u) => {
-					if (isNew) {
-						u.addRole("user");
-					}
-					if ("email" in override) {
-						const email = override.email === null ? null : this._normalizeEmail(override.email);
-						u.setEmail(email);
-					}
-					if ("roles" in override) {
-						u.setRoles(override.roles);
-					}
-					if ("subscriptions" in override) {
-						for (const [application, data] of Object.entries(override.subscriptions)) {
-							u.addSubscription(application, new Subscription(data));
-						}
-					}
-					return u;
-				},
-				/*silent*/ true,
-			);
-			for (const identity of override.identities || []) {
+		}
+		return user;
+	}
+
+	/// Apply the configured users to the stored users.
+	async applyUsers(users = {}) {
+		usersSchema.validate(users);
+		for (const [uid, userConfig] of Object.entries(users)) {
+			Exception.assertPrecondition(uid.length > 0, "The user UID cannot be empty.");
+			if ((await this.get(uid, /*allowNull*/ true)) === null) {
+				await this._create(uid);
+			}
+			await this.update(uid, (u) => this._applyUserConfig(u, userConfig), /*silent*/ true);
+			for (const identity of userConfig.identities || []) {
 				await this.linkIdentity(identity, uid);
 			}
 		}
@@ -196,7 +199,10 @@ export default class Users {
 		let user = uid !== null ? await this.get(uid, /*allowNull*/ true) : null;
 		let isNew = false;
 		if (user === null) {
-			user = await this.create();
+			if (this.config.defaultUser === null) {
+				return null;
+			}
+			user = await this._create(uid);
 			uid = user.getUid();
 			await this.keyValueStore.set(this.config.identitiesBucket, identityKey, uid);
 			isNew = true;
@@ -206,10 +212,7 @@ export default class Users {
 			uid,
 			(u) => {
 				if (isNew) {
-					u.addRole("user");
-				}
-				if (!u.getEmail() && normalized.email !== null) {
-					u.setEmail(normalized.email);
+					this._applyUserConfig(u, this.config.defaultUser);
 				}
 				u.setLastLogin();
 				return u;
