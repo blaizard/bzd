@@ -316,6 +316,7 @@ if __name__ == "__main__":
 			],
 			stdout=True,
 			stderr=True,
+			timeoutS=1800,
 		)
 		packageLock = (pathlib.Path(tmpDirname) / "package-lock.json").read_text()
 
