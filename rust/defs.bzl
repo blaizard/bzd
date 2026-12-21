@@ -13,7 +13,7 @@ def _rust_binary_impl(name, visibility, crate_name, tags, testonly, runner_optio
         crate_name = crate_name or name,
         tags = (tags or []) + ["manual"],
         testonly = testonly,
-        **kwargs
+        **kwargs,
     )
     _bzd_runner_rust_binary(
         name = name,
@@ -46,7 +46,7 @@ def _rust_test_impl(name, visibility, crate_name, deps, tags, target, testonly, 
             "//rust/libs/bzd_test",
         ],
         testonly = testonly,
-        **kwargs
+        **kwargs,
     )
     _bzd_runner_rust_test(
         name = name,

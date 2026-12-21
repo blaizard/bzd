@@ -153,7 +153,7 @@ def _generator_rust_library_impl(
         link_deps = [
             "{}.link_deps".format(name),
         ],
-        **kwargs
+        **kwargs,
     )
 
 generator_rust_library = macro(

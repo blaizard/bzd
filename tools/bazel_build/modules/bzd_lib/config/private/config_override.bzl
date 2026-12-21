@@ -122,7 +122,7 @@ def make_bzd_config_apply(target = None, providers = None, configs = None, execu
             # This trick is needed as there is no label_keyed_label_dict.
             config_overrides = configs.keys(),
             config_values = configs.values(),
-            **kwargs
+            **kwargs,
         )
 
     return _bzd_config_apply_macro, _bzd_config_apply_rule

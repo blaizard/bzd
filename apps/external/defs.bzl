@@ -62,7 +62,7 @@ def _bzd_oci_binary_impl(name, visibility, docker_compose, **kwargs):
         visibility = visibility,
         original_docker_compose = docker_compose,
         docker_compose = "{}.config.json".format(name),
-        **kwargs
+        **kwargs,
     )
 
 bzd_oci_binary = macro(

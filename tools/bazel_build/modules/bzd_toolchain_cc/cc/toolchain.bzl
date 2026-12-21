@@ -47,7 +47,7 @@ def _impl(repository_ctx):
     alias_template = "alias(name = \"{}\", actual = \"{}\")"
     aliases = dict(
         {key: value for key, value in binaries.items() if not value.startswith("/")},
-        **repository_ctx.attr.aliases
+        **repository_ctx.attr.aliases,
     )
 
     build_substitutions = {
@@ -180,7 +180,7 @@ def toolchain_maker(name, implementation, definition):
 
         _toolchain_maker_unix(
             name = name,
-            **updated_definition
+            **updated_definition,
         )
 
     elif implementation == "linux_clang":
@@ -195,7 +195,7 @@ def toolchain_maker(name, implementation, definition):
 
         _toolchain_maker_unix(
             name = name,
-            **updated_definition
+            **updated_definition,
         )
 
     elif implementation == "osx_clang":
@@ -204,7 +204,7 @@ def toolchain_maker(name, implementation, definition):
 
         _toolchain_maker_unix(
             name = name,
-            **updated_definition
+            **updated_definition,
         )
 
     else:

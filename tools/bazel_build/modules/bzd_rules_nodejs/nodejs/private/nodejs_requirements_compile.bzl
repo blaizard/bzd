@@ -24,7 +24,7 @@ def _bzd_nodejs_requirements_compile_impl(name, srcs, output, **kwargs):
             "@bzd_python//bzd/utils:run",
             "@bzd_python//bzd/utils:semver",
         ],
-        **kwargs
+        **kwargs,
     )
 
 bzd_nodejs_requirements_compile = macro(

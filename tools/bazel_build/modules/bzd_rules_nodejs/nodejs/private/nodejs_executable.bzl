@@ -157,7 +157,7 @@ def _bzd_nodejs_binary_macro_impl(name, visibility, data, tools, imports, deps, 
         install = name + ".install",
         tags = ["nodejs"] + (tags or []),
         visibility = visibility,
-        **kwargs
+        **kwargs,
     )
 
 bzd_nodejs_binary = macro(
@@ -195,7 +195,7 @@ def _bzd_nodejs_test_macro_impl(name, visibility, data, tools, imports, deps, pa
         install = name + ".install",
         tags = ["nodejs"] + (tags or []),
         visibility = visibility,
-        **kwargs
+        **kwargs,
     )
 
 bzd_nodejs_test = macro(

@@ -227,7 +227,7 @@ def _toolchain_rust_impl(module_ctx):
         )
         bzd_repository_maker(
             name = "{}_stdlib_target".format(name),
-            **repository["stdlib_target"]
+            **repository["stdlib_target"],
         )
 
     # Make the rust repositories.

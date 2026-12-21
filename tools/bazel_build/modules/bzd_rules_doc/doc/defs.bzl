@@ -236,7 +236,7 @@ def doc_library(srcs = None, data = None, **kwargs):
         srcs = [_get_title_source_pair(item)[1] for item in srcs or []],
         titles = [_get_title_source_pair(item)[0] for item in srcs or []],
         data = data,
-        **kwargs
+        **kwargs,
     )
 
 def doc_binary(srcs = None, data = None, **kwargs):
@@ -254,7 +254,7 @@ def doc_binary(srcs = None, data = None, **kwargs):
         srcs = [_get_title_source_pair(item)[1] for item in srcs],
         titles = [_get_title_source_pair(item)[0] for item in srcs],
         data = data,
-        **kwargs
+        **kwargs,
     )
 
 def _doxygen_library_impl(ctx):

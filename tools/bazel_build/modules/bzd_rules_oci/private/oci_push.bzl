@@ -21,5 +21,5 @@ def bzd_oci_push(name, image, repository, remote_tags, **kwargs):
         image = image,
         repository = repository,
         remote_tags = remote_tags,
-        **kwargs
+        **kwargs,
     )

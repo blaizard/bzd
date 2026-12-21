@@ -29,5 +29,5 @@ def bzd_nodejs_oci_binary(name, binary, **kwargs):
             "{}.node_modules".format(name),
             "{}.data".format(name),
         ],
-        **kwargs
+        **kwargs,
     )

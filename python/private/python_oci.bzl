@@ -24,5 +24,5 @@ def bzd_python_oci(name, binary, env = None, **kwargs):
         env = {
             "PYTHONUNBUFFERED": "1",  # Make sure Python output is unbuffered.
         } | (env or {}),
-        **kwargs
+        **kwargs,
     )

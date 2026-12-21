@@ -150,7 +150,7 @@ def _bzd_nodejs_web_library_impl(name, visibility, srcs, packages, deps, apis, t
         name = name,
         install = name + ".install",
         visibility = visibility,
-        **kwargs
+        **kwargs,
     )
 
 bzd_nodejs_web_library = macro(

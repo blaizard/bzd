@@ -89,7 +89,7 @@ def _bzd_artifacts_upload_macro_impl(name, visibility, **kwargs):
         visibility = visibility,
         config = ":{}.config.json".format(name),
         config_version = "STABLE_VERSION",
-        **kwargs
+        **kwargs,
     )
 
 bzd_artifacts_upload = macro(

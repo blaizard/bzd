@@ -73,7 +73,7 @@ def _bdl_library_impl(name, visibility, srcs, deps, implementation, **kwargs):
         name = "{}.precompile".format(name),
         srcs = srcs,
         deps = deps,
-        **kwargs
+        **kwargs,
     )
 
     generators = {}

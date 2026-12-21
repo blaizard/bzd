@@ -210,7 +210,7 @@ def _bzd_bundle_tar_impl(name, visibility, output, **kwargs):
         ),
         output = output or name,
         visibility = visibility,
-        **kwargs
+        **kwargs,
     )
 
 bzd_bundle_tar = macro(

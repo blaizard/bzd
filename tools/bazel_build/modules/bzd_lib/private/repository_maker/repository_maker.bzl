@@ -12,11 +12,11 @@ def _bzd_repository_maker_impl(repository_ctx):
         [data_type, kwargs] = json.decode(data_serialized)
         if data_type == "http_file":
             repository_ctx.download(
-                **kwargs
+                **kwargs,
             )
         elif data_type == "http_archive":
             repository_ctx.download_and_extract(
-                **kwargs
+                **kwargs,
             )
         else:
             fail("Unsupported http type '{}' in {}".format(data_type, data_serialized))

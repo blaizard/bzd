@@ -69,7 +69,7 @@ def _bzd_python_config_impl(name, visibility, config, expose, **kwargs):
             Label("//bzd/utils:secret"),
         ],
         visibility = visibility,
-        **kwargs
+        **kwargs,
     )
 
 bzd_python_config = macro(

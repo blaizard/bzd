@@ -20,7 +20,7 @@ def _bzd_dependencies_requirements_compile_impl(name, input, output, **kwargs):
             "@bzd_python//bzd/utils:version",
             "@bzd_platforms//python/bzd_platforms:constraints",
         ],
-        **kwargs
+        **kwargs,
     )
 
 bzd_dependencies_requirements_compile = macro(

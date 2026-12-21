@@ -196,7 +196,7 @@ def _bdl_system_macro_impl(name, visibility, targets, testonly, deps, data, **kw
         json_compositions = {target_name: ":{}.{}.json.composition".format(name, target_name) for target_name in targets.keys()},
         testonly = testonly,
         visibility = visibility,
-        **kwargs
+        **kwargs,
     )
 
 bdl_system = macro(

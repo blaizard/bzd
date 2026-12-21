@@ -30,7 +30,7 @@ def bzd_oci_image(name, base = None, cmd = None, workdir = None, env = None, tar
         tars = tars or [],
         entrypoint = entrypoint,
         tags = (tags or []),
-        **kwargs
+        **kwargs,
     )
 
     # Helper to load the image locally.

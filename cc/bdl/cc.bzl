@@ -37,7 +37,7 @@ def _bzd_cc_binary_impl(name, visibility, target, tags, bdls, hdrs, srcs, deps, 
         tags = tags + ["manual"],
         deps = updated_deps,
         testonly = testonly,
-        **kwargs
+        **kwargs,
     )
 
     bzd_runner_binary(
@@ -134,7 +134,7 @@ def bzd_cc_test(name, target = "//cc/targets:auto", tags = [], bdls = [], hdrs =
         runner_options = target,
         testonly = testonly,
         tags = tags + ["cc"],
-        **kwargs
+        **kwargs,
     )
 
 def _bzd_cc_library_impl(ctx):
@@ -191,5 +191,5 @@ def bzd_cc_library(tags = [], **kwags):
 
     _bzd_cc_library(
         tags = tags + ["cc"],
-        **kwags
+        **kwags,
     )

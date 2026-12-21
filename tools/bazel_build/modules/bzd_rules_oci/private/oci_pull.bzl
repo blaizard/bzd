@@ -19,5 +19,5 @@ def bzd_oci_pull(name, image, digest, **kwargs):
         name = name,
         image = image,
         digest = digest,
-        **kwargs
+        **kwargs,
     )

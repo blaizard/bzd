@@ -280,7 +280,7 @@ _bzd_config_viewer = rule(
 def _bzd_config_macro_impl(name, visibility, output_json, output_yaml, **kwargs):
     _bzd_config(
         name = "{}.base".format(name),
-        **kwargs
+        **kwargs,
     )
 
     _bzd_config_convert(
@@ -318,7 +318,7 @@ def _bzd_config_default_macro_impl(name, visibility, output_json, output_yaml, *
     _bzd_config(
         name = "{}.base".format(name),
         visibility = visibility,
-        **kwargs
+        **kwargs,
     )
 
     _bzd_config_flag(

@@ -83,7 +83,7 @@ def sh_binary_wrapper_impl(ctx, output, binary = None, locations = {}, paths = {
         content = command_pre + command.format(
             root = "$RUNFILES_DIR",
             workspace = "$RUNFILES_DIR/{}".format(ctx.workspace_name),
-            **extra_substitutions
+            **extra_substitutions,
         ),
     )
 

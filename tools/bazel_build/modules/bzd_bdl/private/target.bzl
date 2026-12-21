@@ -111,7 +111,7 @@ def _bdl_target_macro_impl(name, visibility, parent, platform, **kwargs):
         visibility = visibility,
         parent = parent,
         platform = ":{}.platform".format(name) if platform != None else None,
-        **kwargs
+        **kwargs,
     )
 
     native.alias(

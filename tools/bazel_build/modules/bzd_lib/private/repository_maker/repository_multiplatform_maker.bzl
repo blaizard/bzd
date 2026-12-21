@@ -95,7 +95,7 @@ def bzd_repository_multiplatform_maker(name, repositories, expose):
 
         bzd_repository_maker(
             name = repository_name,
-            **repository
+            **repository,
         )
 
         for constraint in compatible_with:

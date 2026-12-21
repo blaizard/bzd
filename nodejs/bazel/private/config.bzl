@@ -69,7 +69,7 @@ def _bzd_nodejs_config_impl(name, visibility, config, expose, **kwargs):
             Label("//nodejs/utils:secret"),
         ],
         visibility = visibility,
-        **kwargs
+        **kwargs,
     )
 
 bzd_nodejs_config = macro(

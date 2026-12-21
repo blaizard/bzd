@@ -20,5 +20,5 @@ def bzd_oci_load(name, image, repository, remote_tags, **kwargs):
         name = name,
         image = image,
         repo_tags = ["{}:{}".format(repository, tag) for tag in remote_tags],
-        **kwargs
+        **kwargs,
     )

@@ -59,7 +59,7 @@ def _bzd_rust_config_impl(name, visibility, config, expose, types, crate_name, *
         srcs = [":{}.generate".format(name)],
         crate_name = crate_name or name.replace("-", "_").replace(".", "_"),
         visibility = visibility,
-        **kwargs
+        **kwargs,
     )
 
 bzd_rust_config = macro(

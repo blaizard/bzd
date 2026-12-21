@@ -76,7 +76,7 @@ def _generator_cc_library_impl(
         ],
         visibility = visibility,
         tags = ["no-clang-tidy"] + (tags or []),
-        **kwargs
+        **kwargs,
     )
 
 generator_cc_library = macro(

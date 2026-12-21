@@ -85,7 +85,7 @@ def _bzd_bundle_binary_impl(name, visibility, compression, executable, bootstrap
         archive = "{}.bundle".format(name),
         visibility = visibility,
         arguments = args,
-        **kwargs
+        **kwargs,
     )
 
 bzd_bundle_binary = macro(

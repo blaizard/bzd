@@ -145,7 +145,7 @@ def _bzd_nodejs_web_binary_impl(name, visibility, srcs, packages, deps, apis, to
         name = name + ".bundle",
         install = name + ".install",
         visibility = visibility,
-        **kwargs
+        **kwargs,
     )
 
     bzd_web_server_binary(

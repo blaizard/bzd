@@ -141,7 +141,7 @@ def _generator_rust_composition_impl(name, visibility, target_name, target, comp
         runner_options = target,
         visibility = visibility,
         testonly = testonly,
-        **kwargs
+        **kwargs,
     )
 
 generator_rust_composition = macro(

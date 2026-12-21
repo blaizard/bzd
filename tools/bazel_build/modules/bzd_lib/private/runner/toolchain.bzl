@@ -33,7 +33,7 @@ def _bzd_make_runner_toolchain_impl(name, visibility, runner, required_options, 
         toolchain_type = Label("//private/runner:toolchain_type"),
         toolchain = ":{}.toolchain".format(name),
         visibility = visibility,
-        **kwargs
+        **kwargs,
     )
 
 bzd_make_runner_toolchain = macro(

@@ -92,7 +92,7 @@ def _generator_cc_composition_impl(name, visibility, target_name, target, compos
         visibility = visibility,
         tags = ["no-clang-tidy"] + (tags or []),
         testonly = testonly,
-        **kwargs
+        **kwargs,
     )
 
 generator_cc_composition = macro(
