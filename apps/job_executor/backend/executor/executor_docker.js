@@ -16,7 +16,7 @@ export default class ExecutorDocker {
 	}
 
 	static async isSupported() {
-		const result = await localCommand(["docker", "--version"], { ignoreFailure: true }).join();
+		const result = await localCommand(["docker", "info"], { ignoreFailure: true }).join();
 		return result.isSuccess();
 	}
 
