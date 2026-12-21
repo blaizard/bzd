@@ -6,7 +6,7 @@ The image entry point, points to the binary.
 load("@bzd_bundle//:defs.bzl", "bzd_bundle_tar")
 load("//:private/oci_image.bzl", "bzd_oci_image")
 
-def bzd_oci_image_from_binary(name, binary, base = Label("@oci_minimal"), layers = None, **kwargs):
+def bzd_oci_image_from_binary(name, binary, base = Label("@oci_minimal"), layers = None, extra_tars = None, **kwargs):
     bzd_bundle_tar(
         name = "{}.package".format(name),
         output = "{}.package.tgz".format(name),
@@ -26,9 +26,9 @@ def bzd_oci_image_from_binary(name, binary, base = Label("@oci_minimal"), layers
         entrypoint = [
             "/.bzd_oci_binary_bootstrap",
         ],
-        tars = [
+        tars = (extra_tars or []) + [
             "{}.package".format(name),
         ],
         base = base,
-        **kwargs
+        **kwargs,
     )
