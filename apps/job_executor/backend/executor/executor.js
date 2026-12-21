@@ -34,12 +34,15 @@ export default class Executor {
 			options,
 		);
 		this.lock = new Lock();
+		this.infoLock = new Lock();
 
 		this.info = {
 			type: this.executor.constructor.type,
 		};
 		this.output = [];
 		this.outputSize = 0;
+		// Number of characters dropped from the front of the output buffer.
+		this.outputOffset = 0;
 		this.event = new Event();
 		this.event.on("output", (data) => {
 			this.output.push(data);
@@ -47,6 +50,7 @@ export default class Executor {
 			while (this.outputSize > this.options.maxOutputSize) {
 				const removed = this.output.shift();
 				this.outputSize -= removed.length;
+				this.outputOffset += removed.length;
 			}
 		});
 	}
@@ -156,6 +160,18 @@ export default class Executor {
 		this.event.trigger("input", JSON.stringify({ type: "stream", value: data }));
 	}
 
+	/// Read buffered output from an absolute character offset.
+	readOutput(offset = 0) {
+		const end = this.outputOffset + this.outputSize;
+		const start = Math.min(Math.max(offset, this.outputOffset), end);
+		return {
+			data: start < end ? this.output.join("").slice(start - this.outputOffset) : "",
+			offset: start,
+			nextOffset: end,
+			truncated: start > offset,
+		};
+	}
+
 	writeToStdout(data) {
 		this.event.trigger("output", data);
 	}
@@ -175,23 +191,23 @@ export default class Executor {
 	}
 
 	async getInfo() {
-		return await this.lock.acquire(async () => {
+		return await this.infoLock.acquire(async () => {
 			const info = await this.executor.getInfo();
-			return await this.updateInfo(info, /*acquire*/ false);
+			return await this._updateInfo(info);
 		});
 	}
 
-	async updateInfo(info, acquire = true) {
-		Object.assign(this.info, info);
-
-		// Save and merge this information with the persistent one.
-		const acquireFct = acquire ? (callback) => this.lock.acquire(callback) : (callback) => callback();
-		await acquireFct(async () => {
-			if (this.maybeContextJob) {
-				this.info = await this.maybeContextJob.updateInfo(this.info);
-			}
+	async updateInfo(info) {
+		return await this.infoLock.acquire(async () => {
+			return await this._updateInfo(info);
 		});
+	}
 
+	async _updateInfo(info) {
+		Object.assign(this.info, info);
+		if (this.maybeContextJob) {
+			this.info = await this.maybeContextJob.updateInfo(this.info);
+		}
 		return this.info;
 	}
 

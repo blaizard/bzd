@@ -4,7 +4,9 @@ import APIv1 from "#bzd/api.json" with { type: "json" };
 import Args from "#bzd/apps/job_executor/backend/args.js";
 import Backend from "#bzd/nodejs/vue/apps/backend.js";
 import Commands from "#bzd/apps/job_executor/backend/commands.js";
+import Status from "#bzd/apps/job_executor/backend/status.js";
 import pathlib from "#bzd/nodejs/utils/pathlib.js";
+import { delayMs } from "#bzd/nodejs/utils/delay.js";
 import { configInstances, configJobs, configSandbox } from "#bzd/apps/job_executor/backend/config_nodejs.js";
 import { FileNotFoundError } from "#bzd/nodejs/db/storage/storage.js";
 
@@ -42,6 +44,48 @@ const Log = LogFactory("backend");
 		.map(([name, job]) => (job.description ? `- ${name}: ${job.description}` : `- ${name}`))
 		.join("\n");
 
+	const jobsArgsDescription = Object.entries(jobs)
+		.map(([name, job]) => {
+			const lines = [`- ${name}:`];
+			const inputs = job.inputs ?? [];
+			if (inputs.length === 0) {
+				lines.push("    No inputs.");
+			}
+			for (const input of inputs) {
+				const details = [input.validation === "mandatory" ? "required" : "optional", input.type ?? "Input"];
+				if (input.caption) {
+					details.push(input.caption);
+				}
+				if (input.default !== undefined) {
+					details.push(`default: ${JSON.stringify(input.default)}`);
+				}
+				if (input.list) {
+					details.push(`choices: ${JSON.stringify(input.list)}`);
+				}
+				lines.push(`    ${input.name} (${details.join(", ")})`);
+			}
+			const example = Object.assign({}, job.default ?? {});
+			for (const input of inputs) {
+				if (example[input.name] === undefined && input.validation === "mandatory") {
+					if (Array.isArray(input.list) && input.list.length > 0) {
+						example[input.name] = input.list[0];
+					} else if (input.type === "File") {
+						example[input.name] = "<file path>";
+					} else {
+						example[input.name] = `<${input.name}>`;
+					}
+				}
+			}
+			if (Object.keys(example).length > 0) {
+				lines.push(`    Example: ${JSON.stringify(example)}`);
+			}
+			if (job.stdin) {
+				lines.push("    Supports stdin: send interactive input with write_session_input.");
+			}
+			return lines.join("\n");
+		})
+		.join("\n");
+
 	backend.mcp.addRoute(
 		"/x/@mcp/jobs",
 		async (tool, args) => {
@@ -60,29 +104,49 @@ const Log = LogFactory("backend");
 						() => {
 							const schema = jobs[args.type];
 							Exception.assertPrecondition(schema, "Job type is not known: {}", args.type);
-							const inputs = Object.assign({}, schema.default, args.args, {
+							return Object.assign({}, schema.default, args.args, {
 								type: args.type,
 							});
-							for (const input of schema.inputs ?? []) {
-								if (input.validation === "mandatory") {
-									const value = inputs[input.name];
-									Exception.assertPrecondition(
-										value !== undefined && value !== null && value !== "",
-										"Missing mandatory argument '{}' for job type '{}'.",
-										input.name,
-										args.type,
-									);
-								}
-							}
-							return inputs;
 						},
 						{ type: "immediately" },
 					);
-					return { id: uid };
+					const info = await commands.getInfo(uid);
+					return {
+						id: uid,
+						status: info.status,
+						type: info.type,
+						args: info.args,
+					};
 				}
 				case "close_session": {
 					const info = await commands.terminate(args.id);
 					return { id: args.id, ...info };
+				}
+				case "read_session_output": {
+					const offset = args.offset ?? 0;
+					const deadline = Date.now() + (args.timeoutS ?? 0) * 1000;
+					let info;
+					let result;
+					do {
+						info = await commands.getInfo(args.id);
+						result = commands.getExecutor(args.id).readOutput(offset);
+						const active = info.status === Status.idle || info.status === Status.running;
+						if (!active || result.data || result.truncated || Date.now() >= deadline) {
+							break;
+						}
+						await delayMs(100);
+					} while (true);
+					return { id: args.id, status: info.status, ...result };
+				}
+				case "write_session_input": {
+					const info = await commands.getInfo(args.id);
+					Exception.assertPrecondition(info.status === Status.running, "Session '{}' is not running.", args.id);
+					commands.getExecutor(args.id).writeToStdin(args.data);
+					return {
+						id: args.id,
+						status: info.status,
+						written: Buffer.byteLength(args.data, "utf8"),
+					};
 				}
 				default:
 					Exception.unreachable("Unsupported tool '{}'", tool);
@@ -108,7 +172,7 @@ const Log = LogFactory("backend");
 							},
 							args: {
 								type: "object",
-								description: "Job inputs keyed by input name.",
+								description: `Job inputs keyed by input name. Required inputs must be non-empty. Schema and example per job type:\n${jobsArgsDescription}`,
 								additionalProperties: true,
 							},
 						},
@@ -127,6 +191,55 @@ const Log = LogFactory("backend");
 							},
 						},
 						required: ["id"],
+						additionalProperties: false,
+					},
+				},
+				read_session_output: {
+					description:
+						"Read output (stdout/stderr) from a session. Use the returned nextOffset as the offset for the next call to read only new output. Set timeoutS > 0 to wait for new output or session termination instead of polling.",
+					parameters: {
+						type: "object",
+						properties: {
+							id: {
+								type: "string",
+								description: "Session (job) identifier.",
+							},
+							offset: {
+								type: "integer",
+								minimum: 0,
+								default: 0,
+								description:
+									"Character offset in the session output to read from, use nextOffset from the previous call.",
+							},
+							timeoutS: {
+								type: "number",
+								minimum: 0,
+								maximum: 60,
+								default: 0,
+								description:
+									"Maximum time in seconds to wait for new output or session termination. Use 0 to return immediately.",
+							},
+						},
+						required: ["id"],
+						additionalProperties: false,
+					},
+				},
+				write_session_input: {
+					description:
+						"Write data to a session's standard input. Include a newline character to submit a line (e.g. 'ls\\n').",
+					parameters: {
+						type: "object",
+						properties: {
+							id: {
+								type: "string",
+								description: "Session (job) identifier.",
+							},
+							data: {
+								type: "string",
+								description: "Data to write verbatim to standard input.",
+							},
+						},
+						required: ["id", "data"],
 						additionalProperties: false,
 					},
 				},

@@ -11,8 +11,10 @@ bzd_nodejs_library(
     ],
     visibility = [
         "//apps/job_executor/backend:__pkg__",
+        "//apps/job_executor/backend/executor:__subpackages__",
     ],
     deps = [
+        "//apps/job_executor/backend:status",
         "//nodejs/core:event",
         "//nodejs/core:exception",
         "//nodejs/core:filesystem",

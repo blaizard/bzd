@@ -61,14 +61,15 @@
         },
         "ubuntu": {
             "args": [
-                "{commands}"
+                "{command}"
             ],
+            "description": "Run an Ubuntu container. 'command' is a single entrypoint command (e.g. 'bash'); send interactive commands with write_session_input.",
             "image": "docker.io/ubuntu:latest",
             "inputs": [
                 {
-                    "caption": "Commands",
-                    "name": "commands",
-                    "type": "Textarea",
+                    "caption": "Entrypoint command (e.g. bash)",
+                    "name": "command",
+                    "type": "Input",
                     "validation": "mandatory"
                 }
             ],

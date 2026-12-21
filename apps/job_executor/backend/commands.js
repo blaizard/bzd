@@ -59,6 +59,17 @@ export default class Commands {
 	}
 
 	async makeFromSchema(contextJob, schema, data) {
+		for (const input of schema.inputs ?? []) {
+			if (input.validation === "mandatory") {
+				const value = data[input.name];
+				Exception.assertPrecondition(
+					value !== undefined && value !== null && value !== "",
+					"Missing mandatory argument '{}' for job type '{}'.",
+					input.name,
+					data.type,
+				);
+			}
+		}
 		const makeArgs = (visitor) => {
 			const updatedData = Object.fromEntries(
 				Object.entries(data).map(([key, value]) => {

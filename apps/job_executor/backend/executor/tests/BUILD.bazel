@@ -1,0 +1,11 @@
+load("@bzd_rules_nodejs//nodejs:defs.bzl", "bzd_nodejs_test")
+
+bzd_nodejs_test(
+    name = "executor",
+    srcs = ["executor_test.js"],
+    main = "executor_test.js",
+    deps = [
+        "//apps/job_executor/backend/executor",
+        "//nodejs/core:exception",
+    ],
+)
