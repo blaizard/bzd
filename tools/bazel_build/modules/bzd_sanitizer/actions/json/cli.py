@@ -11,6 +11,8 @@ def workload(args: tuple[pathlib.Path, pathlib.Path, bool], stdout: typing.TextI
 
 	original = (workspace / path).read_text()
 	formatted = json.dumps(json.loads(original), indent=4, sort_keys=True)
+	if original.endswith("\n"):
+		formatted += "\n"
 
 	if original != formatted:
 		if check:
