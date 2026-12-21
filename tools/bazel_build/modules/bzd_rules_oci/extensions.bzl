@@ -39,8 +39,45 @@ def _load_podman(_module_ctx):
         },
     )
 
+def _load_docker(_module_ctx):
+    bzd_repository_multiplatform_maker(
+        name = "docker",
+        repositories = [
+            {
+                "build_file": "//toolchain:docker.BUILD.bazel",
+                "compatible_with": [
+                    Label("@bzd_platforms//al_isa:linux-x86_64"),
+                ],
+                "http": [
+                    bzd_http_archive(
+                        sha256 = "6813af07af22b513006ef8c5a06ce9de8e19342274fdd300999ebd11ef5501d9",
+                        strip_prefix = "docker",
+                        url = "https://download.docker.com/linux/static/stable/x86_64/docker-29.10.2.tgz",
+                    ),
+                ],
+            },
+            {
+                "build_file": "//toolchain:docker.BUILD.bazel",
+                "compatible_with": [
+                    Label("@bzd_platforms//al_isa:linux-arm64"),
+                ],
+                "http": [
+                    bzd_http_archive(
+                        sha256 = "99b00c61e432feedd1c723fb95c9d8b639e7d46948d527346764f467611d205f",
+                        strip_prefix = "docker",
+                        url = "https://download.docker.com/linux/static/stable/aarch64/docker-29.10.2.tgz",
+                    ),
+                ],
+            },
+        ],
+        expose = {
+            "docker": "docker",
+        },
+    )
+
 def _load_dependencies_impl(module_ctx):
     _load_podman(module_ctx)
+    _load_docker(module_ctx)
 
 load_dependencies = module_extension(
     implementation = _load_dependencies_impl,

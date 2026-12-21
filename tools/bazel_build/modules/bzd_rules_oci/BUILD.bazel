@@ -24,3 +24,9 @@ alias(
     actual = "@podman//:podman",
     visibility = ["//visibility:public"],
 )
+
+alias(
+    name = "docker",
+    actual = "@docker//:docker",
+    visibility = ["//visibility:public"],
+)

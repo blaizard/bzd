@@ -16,7 +16,7 @@ bazel_dep(name = "bzd_bundle", version = "1.0")
 bazel_dep(name = "bzd_platforms", version = "1.0")
 
 load_dependencies = use_extension("//:extensions.bzl", "load_dependencies")
-use_repo(load_dependencies, "podman")
+use_repo(load_dependencies, "docker", "podman")
 
 images = use_extension("//:extensions.bzl", "images")
 images.pull(
