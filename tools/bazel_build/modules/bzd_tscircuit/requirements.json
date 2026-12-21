@@ -1,17 +1,17 @@
 {
     "packages": {
-        "@babel/code-frame@8.1.5": {
+        "@babel/code-frame@8.1.8": {
             "dependencies": [
-                "@babel/helper-validator-identifier@8.1.5",
-                "js-tokens@10.0.2"
+                "@babel/helper-validator-identifier@8.1.8",
+                "js-tokens@10.0.3"
             ],
-            "integrity": "sha512-17l1zOyhEd2QopJWkvr3vhg0r5ocqchm3vGfSYx2ehswZe3TWPwggvv/5YymwNWi5ZXwq/9R/PisbCtQDY9v+A=="
+            "integrity": "sha512-hGrKOLATDcAKhbZEZOvVCXmdPaDKNoD415hYBRtZ8uzfDmibQ9kYYOnemmQ/jQMrcocBrZc2cXuSyEjQB3+6nw=="
         },
-        "@babel/helper-validator-identifier@8.1.5": {
-            "integrity": "sha512-NRlPW1cWEuh3BRjDsro0vFFjKyqRKP4Xkan1CDcYu5igr4mXgnQ3xjWRTBl7gXyEX3UUvZl1MBbPPdqsTvPflg=="
+        "@babel/helper-validator-identifier@8.1.8": {
+            "integrity": "sha512-AsMTyD+ItvJOXOuGcAWztopWLgcJ1lm8EJzuaPLRF73jsQoQav09idG8ytLXKVixDZuaaU/x0Udp8+c9ixlj9w=="
         },
-        "@babel/runtime@7.29.17": {
-            "integrity": "sha512-CvlZdpED5dsu21yK0DfpXksJWt1zeW09lY49hp7P9cA5Qedx/QkwEs1PfluSJjijH9i94oT9LmtgGWlPY8ISzw=="
+        "@babel/runtime@7.29.20": {
+            "integrity": "sha512-Q7uQeXR2XfuvErVZpkPQR71QDIuQ7jNCDgERD8JWLWyREcNj3MGHnt8DMstJPlCnwx5SwNcDsg7ZB/5GqcW+LQ=="
         },
         "@dagrejs/dagre@2.0.4": {
             "dependencies": [
@@ -256,17 +256,20 @@
                 "win32"
             ]
         },
-        "@flatten-js/core@1.6.16": {
+        "@flatten-js/core@1.7.0": {
             "dependencies": [
-                "@flatten-js/interval-tree@2.0.3"
+                "@flatten-js/interval-tree@2.1.1"
             ],
-            "integrity": "sha512-0BaLwUs30QOUSpF5aPpqWmve3Vl36yF2njEf7KkqldrKnH1gLXsfYrPva8VoqmLuW6098IF38rfyRKLcHB7nbQ=="
+            "integrity": "sha512-JnNt6G6ogqv6UPi+xmMSX62EC1ntFoM7PB1iNRsXoNnh9pYzAV6hmytzELNmXzQku2QNaEkE1eJmsK1JdcQuCQ=="
         },
-        "@flatten-js/interval-tree@2.0.3": {
+        "@flatten-js/core@1.7.1": {
             "dependencies": [
-                "tslib@2.9.1"
+                "@flatten-js/interval-tree@2.1.1"
             ],
-            "integrity": "sha512-Lv3eaITqU20WD+5W8L7JeJdjDXC9hfTUEzY0cRLx/sXj1+P3XdK6Fig4UdxvsekakTK8XeOwnpAKEpTI728U4g=="
+            "integrity": "sha512-y5k6tZFxKIhGLm4izKeOnWAoV7W+B5VzgN5r+Cu9AbRSlvusgqBB+IW5fD4fb3kRvh/zDLL0ur3AEKwna1fd/w=="
+        },
+        "@flatten-js/interval-tree@2.1.1": {
+            "integrity": "sha512-eB6GTxpjRHs+Ol4C5q8sCN1/p5P8yf+pWZYwFw9y/Hyb6qtHl8AH7hrT1cnb5UlWKRtAgbBMf29pkiXGDmy2HQ=="
         },
         "@jridgewell/gen-mapping@0.3.13": {
             "dependencies": [
@@ -455,292 +458,292 @@
         "@resvg/resvg-wasm@2.6.2": {
             "integrity": "sha512-FqALmHI8D4o6lk/LRWDnhw95z5eO+eAa6ORjVg09YRR7BkcM6oPHU9uyC0gtQG5vpFLvgpeU4+zEAz2H8APHNw=="
         },
-        "@rollup/plugin-commonjs@29.1.0": {
+        "@rollup/plugin-commonjs@29.1.2": {
             "dependencies": [
-                "@rollup/pluginutils@5.6.0",
+                "@rollup/pluginutils@5.6.1",
                 "commondir@1.0.1",
                 "estree-walker@2.0.2",
                 "fdir@6.5.0",
                 "is-reference@1.2.1",
                 "magic-string@0.30.21",
                 "picomatch@4.0.7",
-                "rollup@4.70.0"
+                "rollup@4.71.1"
             ],
-            "integrity": "sha512-JgYUVs1MX2AtgeaksP4y0wWhc6mVjbGLWElxwycF2uspybSU2Souhsk8FprnhiAdLONVDq6qn9g9vJu6T9g+dw=="
+            "integrity": "sha512-O2DAV5xoOIL2hufphHYOF0rvp08TE3EJ0sxSlBBU1Phmz1t6i6yMVkGEKrH3Yni/6Yu7T/qBkcmD0MWhVb2Kbg=="
         },
         "@rollup/plugin-json@6.2.0": {
             "dependencies": [
-                "@rollup/pluginutils@5.6.0",
-                "rollup@4.70.0"
+                "@rollup/pluginutils@5.6.1",
+                "rollup@4.71.1"
             ],
             "integrity": "sha512-ymyK4zCru6N7F2rbdjb6EbI0IcaF747OjYfT31zCsPMtBjMTTQ+HkYeepKIHWz+7QO+/pj8eWujfQoLMVIADVA=="
         },
-        "@rollup/plugin-node-resolve@16.0.3": {
+        "@rollup/plugin-node-resolve@16.1.0": {
             "dependencies": [
-                "@rollup/pluginutils@5.6.0",
+                "@rollup/pluginutils@5.6.1",
                 "@types/resolve@1.20.2",
                 "deepmerge@4.3.1",
                 "is-module@1.0.0",
                 "resolve@1.22.14",
-                "rollup@4.70.0"
+                "rollup@4.71.1"
             ],
-            "integrity": "sha512-lUYM3UBGuM93CnMPG1YocWu7X802BrNF3jW2zny5gQyLQgRFJhV1Sq0Zi74+dh/6NBx1DxFC4b4GXg9wUCG5Qg=="
+            "integrity": "sha512-5/xBzTRevUxt3oWxHfRHYwjBAy+vzGascjYEi0y0BfpBAKjMM2FWOf6GIvoLg5mMdtJqxgDUINAnoUv2goxxLA=="
         },
-        "@rollup/plugin-typescript@12.3.1": {
+        "@rollup/plugin-typescript@12.4.0": {
             "dependencies": [
-                "@rollup/pluginutils@5.6.0",
+                "@rollup/pluginutils@5.6.1",
                 "resolve@1.22.14",
-                "rollup@4.70.0",
+                "rollup@4.71.1",
                 "tslib@2.9.1",
                 "typescript@5.9.3"
             ],
-            "integrity": "sha512-+dT5iMCxLNOCdaCGvGQpLhBpWdnKlPNMU/hvVLKgQgHuBlRFABi1Y6YxXg7ajqnsHRA53Tkdm3Vu1P+qn9HQ7Q=="
+            "integrity": "sha512-uoPHN8pMUiscraTNDqgGujU4UI5jmmhz9h1GLwJO0OasHBpYInFr0gann+lkCxnna15Ow2kKhxygkEThpJ1DRw=="
         },
-        "@rollup/pluginutils@5.6.0": {
+        "@rollup/pluginutils@5.6.1": {
             "dependencies": [
                 "@types/estree@1.0.11",
                 "estree-walker@2.0.2",
                 "picomatch@4.0.7",
-                "rollup@4.70.0"
+                "rollup@4.71.1"
             ],
-            "integrity": "sha512-sHGIxCuydUbd2Rr3eg5TQqXSIA5Gi7esaC0T+v1Wr4n2jbJMXb9r133pRajV+5HM3dgr0bJIQQPO6ZxXabFTYQ=="
+            "integrity": "sha512-UlITTvTz384lAedpWucinI8jncqZ8tTf4CqupMVwu5NAoLYkugx4qQuw6WhST2gYKjg5UKiklmg32imWF2bX8Q=="
         },
-        "@rollup/rollup-android-arm-eabi@4.70.0": {
+        "@rollup/rollup-android-arm-eabi@4.71.1": {
             "cpu": [
                 "arm"
             ],
-            "integrity": "sha512-GvblXKeO/rBZ4swnV598HlKjmdAx2W7GRP2qhl6I2gRrezdhbeSRsqBeIKuJt73QeuJ/JiHvvlJyRxs8GKlQyg==",
+            "integrity": "sha512-fjrqCsxCK3mDnavo+hryrEbNpQFq2OzxPdYRPbJMnZ6462VKyv2Y+z8fWh/CZq+ET/vFmluDCRn8qkxt3ZpPUQ==",
             "os": [
                 "android"
             ]
         },
-        "@rollup/rollup-android-arm64@4.70.0": {
+        "@rollup/rollup-android-arm64@4.71.1": {
             "cpu": [
                 "arm64"
             ],
-            "integrity": "sha512-OGzaTNjnsR28QV4JAd6cD0ZYGAd9GZ2GZ0HhrVaFjessBfC9nOSE+50pw3eHDL7+wYNrw7hlx5uAuQQakRPSzg==",
+            "integrity": "sha512-iKhyIycmVFTY0brmT7Ht/LzO4yUQQdKowWI7CXpjGXX4RmD7NpifO158LbEneDuOKVnjXCxbBahuNV/CG+oAdg==",
             "os": [
                 "android"
             ]
         },
-        "@rollup/rollup-android-x64@4.70.0": {
+        "@rollup/rollup-android-x64@4.71.1": {
             "cpu": [
                 "x64"
             ],
-            "integrity": "sha512-IJVRwPMkfyV3FNJb0jTviIj1sZA0HNdiTbJ6I/g14vz6k614LveYqa2w/4DYEm7uBxhjNcHRc3eahUAkj2EiHA==",
+            "integrity": "sha512-73+KsBIRg5Q7C8G88LV4kyj5ZNKBa7iUim2/GwcsH3rCUIlDQSORU9DfPvjx2NZhVB1fQBoTxrVOUigS3jcjiQ==",
             "os": [
                 "android"
             ]
         },
-        "@rollup/rollup-darwin-arm64@4.70.0": {
+        "@rollup/rollup-darwin-arm64@4.71.1": {
             "cpu": [
                 "arm64"
             ],
-            "integrity": "sha512-/8jE9aOrnKICUKETafMILaZAlwUVCrBzjpBQdyAnvc8iqq+u/OEtb4MAOImvbWX6d8sa+DZmXcvCKFdaJC2Fww==",
+            "integrity": "sha512-FHyAoBKingANmbD/b0Wjq9MxK4oy3x2j/0ewMthgyG06A44gb7h+BZIVw34hmSvlJdmjxYUWgHfqYSSzw6fqRQ==",
             "os": [
                 "darwin"
             ]
         },
-        "@rollup/rollup-darwin-x64@4.70.0": {
+        "@rollup/rollup-darwin-x64@4.71.1": {
             "cpu": [
                 "x64"
             ],
-            "integrity": "sha512-CIUX1dOnK95f44E1SIpRyrFZd7vq+SginvYn9WeO5Z9GcbQpoo3WHhuX4B/a5FxEhNhj9p+b248rAK7S8evgHg==",
+            "integrity": "sha512-wliuy7lnWh/x108qibnsa/5uRLKSFUhglV9AKMl8yHCzTpINbj95QjfJXSzsWhrTQQj8mA82lBRukQazRxv3mA==",
             "os": [
                 "darwin"
             ]
         },
-        "@rollup/rollup-freebsd-arm64@4.70.0": {
+        "@rollup/rollup-freebsd-arm64@4.71.1": {
             "cpu": [
                 "arm64"
             ],
-            "integrity": "sha512-DjzhXcE2UWhJzPIwA+mBhP/Xsj90TDbftn68bwgcFKk6XIpReE32KiEAq+PtjhLp0+E5OL5xe7e9Ildg6DaCxA==",
+            "integrity": "sha512-/xJZcBAzP+H60LJ4OjZDvsGUoPsDvGgLsabetXTxyiE7uyPSFEM58A0wCQVIWCBL3093xqQ3WQ+m0tVl4PvdrA==",
             "os": [
                 "freebsd"
             ]
         },
-        "@rollup/rollup-freebsd-x64@4.70.0": {
+        "@rollup/rollup-freebsd-x64@4.71.1": {
             "cpu": [
                 "x64"
             ],
-            "integrity": "sha512-CKyJSIxSvQnFvJy0R82iWc33FHG6TfwAa5Gi8Znk6cVaLE3v5jKlzGRPPWEGfShyp+Jn5ztw4DR3FcAePoYylw==",
+            "integrity": "sha512-NteDe2ZJQTNr9zGYnHn/RleLshjjlMp0/aaz9T7PTAl3KnDRx42iSXWqRZrDwJds05y9W3XnaqDii8sox/GAVQ==",
             "os": [
                 "freebsd"
             ]
         },
-        "@rollup/rollup-linux-arm-gnueabihf@4.70.0": {
+        "@rollup/rollup-linux-arm-gnueabihf@4.71.1": {
             "cpu": [
                 "arm"
             ],
-            "integrity": "sha512-eRHSoz8n/o8XFOjVj2J7iocmAyj/6piOQwNFUvW+UAjwuMCMr5378gHZAU/2lm97mpKI6XREWnq2XxVtgTar6Q==",
+            "integrity": "sha512-b3Ac6ceH7MONNLygO0hFACEfm+t4hfquu3Qo9i+Bq34l0Gg1zffBdcut639wx4UhISLnzr+wAN3BmmsWSJcYXw==",
             "os": [
                 "linux"
             ]
         },
-        "@rollup/rollup-linux-arm-musleabihf@4.70.0": {
+        "@rollup/rollup-linux-arm-musleabihf@4.71.1": {
             "cpu": [
                 "arm"
             ],
-            "integrity": "sha512-xAbyPO03iumrEhMOvGxgEEEIaWGcQ3PS4Oc2p6SBckDKQWlXCT5ElMifXFKExMRYwVGhwtqahwBSsNY8XZOypQ==",
+            "integrity": "sha512-ehe7bdOI3lF+t0A1MBfKmfJeB1MsA/+iu7NIGwijFRxfXHD018sfnpTSczhlejfeD5gor40jmgxveBdoaXxL4w==",
             "os": [
                 "linux"
             ]
         },
-        "@rollup/rollup-linux-arm64-gnu@4.70.0": {
+        "@rollup/rollup-linux-arm64-gnu@4.71.1": {
             "cpu": [
                 "arm64"
             ],
-            "integrity": "sha512-eecyn7hwXu/hQsePwnPXxg5MZ0hnqUsyWJM5gRlf/V785jFRKMQf8s5CFXX+wwg3RscHPrEZEJzTP0/HoPUmQQ==",
+            "integrity": "sha512-6Iwen4xKerrzWHUwwyxIERx8YiPce3KXD0buLNrhyx+ErEFBXS7B/c3sMA5q6C2LBy+Qh3G7SgN7wbWgN5QiOQ==",
             "os": [
                 "linux"
             ]
         },
-        "@rollup/rollup-linux-arm64-musl@4.70.0": {
+        "@rollup/rollup-linux-arm64-musl@4.71.1": {
             "cpu": [
                 "arm64"
             ],
-            "integrity": "sha512-jWJ/ikxf8dAUup1/oO4fLRt8woG60mPskzXXpksDdasvew4Xv4Rm0naq4GgEfnTkxBwzZytlCCTctBPgmDxXRg==",
+            "integrity": "sha512-NA+pAfbiFwYlME7qE/BHKWht7/y3wCxpkwSmiJ5OW2+Ofux2hY0smWbSye42Dby8CggXHIDzghUfcI3cvjtSbg==",
             "os": [
                 "linux"
             ]
         },
-        "@rollup/rollup-linux-loong64-gnu@4.70.0": {
+        "@rollup/rollup-linux-loong64-gnu@4.71.1": {
             "cpu": [
                 "loong64"
             ],
-            "integrity": "sha512-MBGd3FcNFDGNrmTKZO+0X0Yxh8bcTUhnJ7J9unZnWjaoaK33q44tHcGvs8xfvz3IzBXQqCd5+R/GnsQZFSbhIw==",
+            "integrity": "sha512-uJxkfNn9TprNzxdvn1E/0oaYzpAkeu9EfIGK6wsAiZj13Xc0neV3/pyBfGkXfF/Ay+le7qBjfhSMVk/V15X9Xw==",
             "os": [
                 "linux"
             ]
         },
-        "@rollup/rollup-linux-loong64-musl@4.70.0": {
+        "@rollup/rollup-linux-loong64-musl@4.71.1": {
             "cpu": [
                 "loong64"
             ],
-            "integrity": "sha512-/zyplj03tx4fz2zye0Kmw9KZDxq10+FvKPlP569atCsuZNIK5/bIPykMrM9uloKUn7p3dyN1uuS9ueKCDWEIIA==",
+            "integrity": "sha512-Tzs+MKtKCwKcHLw1Sd3iRJxK3Lb2dqjbkhA2BPvTjph/UvRBhUwqOjo3hzLxT7j2gh87f1G72JGP0kD6x4KH6w==",
             "os": [
                 "linux"
             ]
         },
-        "@rollup/rollup-linux-ppc64-gnu@4.70.0": {
+        "@rollup/rollup-linux-ppc64-gnu@4.71.1": {
             "cpu": [
                 "ppc64"
             ],
-            "integrity": "sha512-3ECWsI+zNZaykmQfTJwd2ZbcWIFAPTtmts3c7s5+hqczNPWNXHtKSF2TCTFE9sORLNlxBbeSeRIBbnfhwnHBJg==",
+            "integrity": "sha512-b8RrQWKF917qd6tiViqEiIJcEEKHKEoHhaErAwgCdyifYRmAZLG/FWyYGyTas0h6Q1lrU1OuSXqQLL1AzY544g==",
             "os": [
                 "linux"
             ]
         },
-        "@rollup/rollup-linux-ppc64-musl@4.70.0": {
+        "@rollup/rollup-linux-ppc64-musl@4.71.1": {
             "cpu": [
                 "ppc64"
             ],
-            "integrity": "sha512-NY+SkpO1Pzyp78DFLoYie/IyuLlCBF9aQfY2rJ07ldPnKwUZKpgq8zDWc+XyPr+PIisH+ba9alDyrnRdp8tx4g==",
+            "integrity": "sha512-VVndaQZhb1ZSOuh/GeHqyRVJJ+ThYkLfY+drKgOuN6cMo1HTBcbLp5o5QiOXcIA87OpcHqqSLJjhOwKXaDSPVw==",
             "os": [
                 "linux"
             ]
         },
-        "@rollup/rollup-linux-riscv64-gnu@4.70.0": {
+        "@rollup/rollup-linux-riscv64-gnu@4.71.1": {
             "cpu": [
                 "riscv64"
             ],
-            "integrity": "sha512-ytPIUbObMZhb2SfWDe0zHw21UeGDQZKmcwi8/VjkSlMC1ZfGAcFbF+J6NuwzbA1iSlrzphqtoFxjvwQju8evNA==",
+            "integrity": "sha512-LehnrnI6x2L3afZPZltECU5TBDLR8SDqJ9HcgC2C9dsdDUZsaQUhcMiihSt0c13NLSmhStgA7ENT/jn1nMG8Kw==",
             "os": [
                 "linux"
             ]
         },
-        "@rollup/rollup-linux-riscv64-musl@4.70.0": {
+        "@rollup/rollup-linux-riscv64-musl@4.71.1": {
             "cpu": [
                 "riscv64"
             ],
-            "integrity": "sha512-8ZXI9CgOdpxWTyyMeOvcvS0tgu8fogay/5k3lKsBCKrdjpTNux233h9pqCBms29j69ymuqMa++W/Ev+QZpxWtA==",
+            "integrity": "sha512-20fj2AMKQkY20lD4aS12UndiHHAoruJLRPzeGWAOjXWC7OAMNpXkC3Q1bX9vc2KaoHY7z9URHY0lahp5PEGBTg==",
             "os": [
                 "linux"
             ]
         },
-        "@rollup/rollup-linux-s390x-gnu@4.70.0": {
+        "@rollup/rollup-linux-s390x-gnu@4.71.1": {
             "cpu": [
                 "s390x"
             ],
-            "integrity": "sha512-zNXbjDyPVtiM+OhLZnBEw461kAGzO8CsxZZFtA3R3jNRcS2h7mRicnyk55q7opfmc4PtoRlx6sVXdgdmQvFVjQ==",
+            "integrity": "sha512-HyuWTKxamkXkIsl3tubGd+lrxr3popiJ3v96hYBCHLPTbwGymjVD4d/TC5I6K61R9nxX74L92heFu0lub0s6uA==",
             "os": [
                 "linux"
             ]
         },
-        "@rollup/rollup-linux-x64-gnu@4.70.0": {
+        "@rollup/rollup-linux-x64-gnu@4.71.1": {
             "cpu": [
                 "x64"
             ],
-            "integrity": "sha512-HtW1O4zOk0cxfRk4U2WLz1D3K7xYkSFj5uNo3ggK1yCS8qt08q5lQxSwkJifS8QF1TmbkikaY3ScoMt4vITWeg==",
+            "integrity": "sha512-fY3Xg/5OXMbBVGsVkXfHE5qrVeKOFX02+VXhrU0mYXO2583c4cXYaXYpFLuhNFmuXt2xjff074Vwptb3SrojVg==",
             "os": [
                 "linux"
             ]
         },
-        "@rollup/rollup-linux-x64-musl@4.70.0": {
+        "@rollup/rollup-linux-x64-musl@4.71.1": {
             "cpu": [
                 "x64"
             ],
-            "integrity": "sha512-9aB6Dkqnb8mwfPYMyBANIa7ZKycq5OoiPHNLupITZjGjUSq4MbmoyzHlI6wHGlqkEkMD28X0UAaK6eluS4Lgpg==",
+            "integrity": "sha512-XnU6zgMUGg/Wz17ByU7nvBv2ZZ+ckf4dbjlNHf6VoQGOq/B3/w27KOCE9tAHNdnmV79YnfNpxQc1f8bq34k3Ow==",
             "os": [
                 "linux"
             ]
         },
-        "@rollup/rollup-openbsd-x64@4.70.0": {
+        "@rollup/rollup-openbsd-x64@4.71.1": {
             "cpu": [
                 "x64"
             ],
-            "integrity": "sha512-f/xN0d7KOwybHd+LJ7lABmQJj8K3TMYe84abAtFedKU4zEf4YKtTfmvoXoBdj0mUJNg8B4WAz5XFwHTMYxiP0Q==",
+            "integrity": "sha512-zXNu7ZFZpjvGblDH2urAm9Ued6wgY7lULgJ6iQQXljIuT96MkR7aouORtKhq873VWoNwzEMfIA3l2aD9fKSJPQ==",
             "os": [
                 "openbsd"
             ]
         },
-        "@rollup/rollup-openharmony-arm64@4.70.0": {
+        "@rollup/rollup-openharmony-arm64@4.71.1": {
             "cpu": [
                 "arm64"
             ],
-            "integrity": "sha512-74mlWwqMAGL81DC4LpJXt4SEpl0HifPrc73Y/b20j6/c6bBtWTTYhQpFOWHblMdHltatRa6SybkngA9zTVg2wA==",
+            "integrity": "sha512-qOCv9tnXy1SMLkojF1h4hLTZB02CorS3mKzN+a7/q5g7iqZBdVTXzlDk/6yPzvJdaMmamRGLnc+O5kx9ulmcPQ==",
             "os": [
                 "openharmony"
             ]
         },
-        "@rollup/rollup-win32-arm64-msvc@4.70.0": {
+        "@rollup/rollup-win32-arm64-msvc@4.71.1": {
             "cpu": [
                 "arm64"
             ],
-            "integrity": "sha512-WkPg4vzUws5LV+o9jOHwAxNgHvUlER87LLzjJTIs1cjDMedNLDr7t10SK3FzY6c+MkV9EttBlPNas1CFiDPF7Q==",
+            "integrity": "sha512-VDXSfAHbFtFCVAUSxktlj5fjQEjoEfyp4+waR1t/AGV71hJrm/EFT2q2GwExhS7MZ7nFljMPZnld/WBTKBXePQ==",
             "os": [
                 "win32"
             ]
         },
-        "@rollup/rollup-win32-ia32-msvc@4.70.0": {
+        "@rollup/rollup-win32-ia32-msvc@4.71.1": {
             "cpu": [
                 "ia32"
             ],
-            "integrity": "sha512-I7a1WS11NSEY0L18756+ZvMzLJqVwTJ8SLuaA/eUWKk0teoRMFsLeuSy8oQVuX8AwMUMGNwojf2dGpQnCRyByw==",
+            "integrity": "sha512-auU34+gvKT+xKM3Z82q3wpBgQwVsD+XGKt7A66tuLZ126vcmrEDHEKK8ml3OOTGai9bnuqcg8z2jngv9e9nSHw==",
             "os": [
                 "win32"
             ]
         },
-        "@rollup/rollup-win32-x64-gnu@4.70.0": {
+        "@rollup/rollup-win32-x64-gnu@4.71.1": {
             "cpu": [
                 "x64"
             ],
-            "integrity": "sha512-oKaMayyw9uPCMepkkX86Czsi6vIIxcR97LaHbquMj/ZyofuIzZh9775SKrZ2qlOv1GaWn26xVMjY6UTDaNRWyw==",
+            "integrity": "sha512-1/uH2o6WnCEvlNDy58H1bxR6MCFECfBxKPTenBgnVoG5EhC15xjsRYiDri+lnZXdxLMNJ2pSEDH85tML5S9WAA==",
             "os": [
                 "win32"
             ]
         },
-        "@rollup/rollup-win32-x64-msvc@4.70.0": {
+        "@rollup/rollup-win32-x64-msvc@4.71.1": {
             "cpu": [
                 "x64"
             ],
-            "integrity": "sha512-ejNOwS5znjb+RDwxFUs5TEbegNKJKdjOIshIdfkrOwCFnbkANohWViT/7b3FNNimvaW13eevzrzFZrmBJ2IPIg==",
+            "integrity": "sha512-YYcodNoko0rmfbnCZIy5m9TXIHNy1c5AxtQBANLZqvUQCVY5EmV4rZNQes15IIk/xJg9ISV0FVie4IzdWTOe8Q==",
             "os": [
                 "win32"
             ]
         },
-        "@thednp/dommatrix@3.1.4": {
-            "integrity": "sha512-vNI1uA4My/z4Z7btrPsQ9mEV/ZC1bzl2ZdXPIHZiY3U6fHREKDFdNA97Z9VE57dzavgG9FHQZ5EKkpLBbwGx7g=="
+        "@thednp/dommatrix@3.1.7": {
+            "integrity": "sha512-T9Q9+y6p546o5k6vUG+XgSjhKqlm3wPd9OxtS+HhvorJTes0Gev7Bm3jduE/TxoMJGtpXo7o7j7FVUW2MF+v6g=="
         },
         "@tscircuit/alphabet@0.0.25": {
             "dependencies": [
@@ -760,23 +763,23 @@
             ],
             "integrity": "sha512-zF8n02gMfwM+0oo1OkRsQMSErPKslzyMSvko2qpp5GJ0zi4+PsNwYDAMKZ2608vFs88WfDrol2eQr1AirUTCbw=="
         },
-        "@tscircuit/capacity-autorouter@0.0.1165": {
+        "@tscircuit/capacity-autorouter@0.0.1182": {
             "dependencies": [
                 "@tscircuit/solver-utils@0.0.23",
                 "fast-json-stable-stringify@2.1.0",
                 "object-hash@3.0.0",
                 "stack-svgs@0.0.1"
             ],
-            "integrity": "sha512-2f4XAe/qUISQjICpjkqi0pySeapgDxwhXRwTQVz2r9SzUI+YJmXlQDYJFxHmOdcvQLZOyjd2h7lP4k/wqd6IbQ=="
+            "integrity": "sha512-Md1HqG55uZ7Fwt0xOLHa+/R0nfuXezaN6MOVEC3aqdN4jbM964DWHM+3FDubRuBBYIxoeHJTUc8Mowar4quwZA=="
         },
-        "@tscircuit/capacity-autorouter@0.0.1169": {
+        "@tscircuit/capacity-autorouter@0.0.1183": {
             "dependencies": [
                 "@tscircuit/solver-utils@0.0.23",
                 "fast-json-stable-stringify@2.1.0",
                 "object-hash@3.0.0",
                 "stack-svgs@0.0.1"
             ],
-            "integrity": "sha512-O0ubhj0FBvDBrFp4BUfLCoFA5TgR3QuogS/ZhR07/oYaxVOZKRqs1ge6jPRmsYDIWX077Kw/KEjRSU9VbNH4sA=="
+            "integrity": "sha512-6pW9o7TkmIqCr8Etzy1MpPe1haWrgSFEAejcub8QikrzI5f95rdeFMyQKdUQVyiuTWFyeLIROOxuIe3h6Knnnw=="
         },
         "@tscircuit/capacity-autorouter@0.0.718": {
             "dependencies": [
@@ -786,34 +789,34 @@
             ],
             "integrity": "sha512-DxWzF6sa+0ktVgIXaBEBa5jqyQacNaEPMPZFLjb2js0zUj2PcfihfaFBb456RTNDwRqEsjEIrqlvmAknMsiVVw=="
         },
-        "@tscircuit/checks@0.0.284": {
-            "dependencies": [
-                "@flatten-js/core@1.6.16",
-                "@tscircuit/circuit-json-util@0.0.137",
-                "@tscircuit/math-utils@0.0.39",
-                "circuit-json-to-connectivity-map@0.0.38",
-                "circuit-json@0.0.565",
-                "flatbush@4.9.0",
-                "typescript@5.9.3"
-            ],
-            "integrity": "sha512-g1atTprRDC+rh8Rm9RIBvm7jMTX/rPNdldi7FQtcsMX/VJu4n2npNcwIOGI2Te7ryW98967BEZb86tIeBVFYXA=="
-        },
         "@tscircuit/checks@0.0.286": {
             "dependencies": [
-                "@flatten-js/core@1.6.16",
+                "@flatten-js/core@1.7.1",
                 "@tscircuit/circuit-json-util@0.0.137",
                 "@tscircuit/math-utils@0.0.39",
                 "circuit-json-to-connectivity-map@0.0.38",
-                "circuit-json@0.0.565",
-                "flatbush@4.9.0",
+                "circuit-json@0.0.574",
+                "flatbush@4.10.0",
                 "typescript@5.9.3"
             ],
             "integrity": "sha512-cn74OxctNmaKN3VZ2tzBC8WDqNmDL+zwZIQP8EtDaggLEARyT0b9EOfLSunYuQ4oDiqbgdBGp1K1DIcTpPrVqg=="
         },
+        "@tscircuit/checks@0.0.287": {
+            "dependencies": [
+                "@flatten-js/core@1.7.1",
+                "@tscircuit/circuit-json-util@0.0.137",
+                "@tscircuit/math-utils@0.0.39",
+                "circuit-json-to-connectivity-map@0.0.38",
+                "circuit-json@0.0.574",
+                "flatbush@4.10.0",
+                "typescript@5.9.3"
+            ],
+            "integrity": "sha512-SfO7tau72gG1XfRDzZxYNNmfFId6YQtnO0VjzA+qMxkkNBLhLgCErB8HjtcIkM5XJ6O36KtYePmM8I5GnJ8M5w=="
+        },
         "@tscircuit/circuit-json-util@0.0.135": {
             "dependencies": [
-                "@flatten-js/core@1.6.16",
-                "circuit-json@0.0.565",
+                "@flatten-js/core@1.7.1",
+                "circuit-json@0.0.574",
                 "parsel-js@1.2.3",
                 "transformation-matrix@3.1.0",
                 "zod@3.25.76"
@@ -822,8 +825,8 @@
         },
         "@tscircuit/circuit-json-util@0.0.137": {
             "dependencies": [
-                "@flatten-js/core@1.6.16",
-                "circuit-json@0.0.565",
+                "@flatten-js/core@1.7.1",
+                "circuit-json@0.0.574",
                 "parsel-js@1.2.3",
                 "transformation-matrix@3.1.0",
                 "zod@3.25.76"
@@ -832,7 +835,7 @@
         },
         "@tscircuit/cli@0.1.2490": {
             "dependencies": [
-                "tscircuit@0.0.3313",
+                "tscircuit@0.0.3379",
                 "typescript@5.9.3"
             ],
             "integrity": "sha512-xeE+Fq9bgFnTLuOjec0dW2JrP+8bIy3gnwThkT9By7uN8w1VDMsu+fcSuoUbvLVlzT5/dy457otnBhu82f+asA=="
@@ -854,12 +857,12 @@
         "@tscircuit/core@0.0.2293": {
             "dependencies": [
                 "@dagrejs/dagre@2.0.4",
-                "@flatten-js/core@1.6.16",
+                "@flatten-js/core@1.7.1",
                 "@jscad/modeling@2.13.0",
                 "@lume/kiwi@0.4.4",
                 "@tscircuit/cableprinter@0.0.6",
-                "@tscircuit/capacity-autorouter@0.0.1169",
-                "@tscircuit/checks@0.0.286",
+                "@tscircuit/capacity-autorouter@0.0.1183",
+                "@tscircuit/checks@0.0.287",
                 "@tscircuit/circuit-json-util@0.0.137",
                 "@tscircuit/create-fdm-enclosure@0.0.7",
                 "@tscircuit/footprinter@0.0.452",
@@ -868,7 +871,7 @@
                 "@tscircuit/matchpack@0.0.100",
                 "@tscircuit/math-utils@0.0.39",
                 "@tscircuit/modelprinter@0.0.37",
-                "@tscircuit/props@0.0.748",
+                "@tscircuit/props@0.0.755",
                 "@tscircuit/schematic-match-adapt@0.0.22",
                 "bpc-graph@0.0.67",
                 "calculate-cell-boundaries@0.0.25",
@@ -876,7 +879,7 @@
                 "circuit-json-to-bpc@0.0.14",
                 "circuit-json-to-connectivity-map@0.0.38",
                 "circuit-json-to-spice@0.0.53",
-                "circuit-json@0.0.565",
+                "circuit-json@0.0.574",
                 "css-select@5.1.0",
                 "format-si-unit@0.0.12",
                 "gl-matrix@3.4.4",
@@ -886,24 +889,24 @@
                 "performance-now@2.1.0",
                 "poppygl@0.0.38",
                 "react-reconciler@0.32.0",
-                "schematic-symbols@0.0.251",
+                "schematic-symbols@0.0.252",
                 "spicets@0.0.6",
-                "svg-path-commander@2.4.0",
+                "svg-path-commander@2.4.4",
                 "transformation-matrix@2.16.1",
                 "typescript@5.9.3",
                 "zod@3.25.76"
             ],
             "integrity": "sha512-IXDjigTUqhvRWTZZuBwftrs4dxGLSphzDiz1gQgH4OewaSmWol0LaDFvyvuBVLhYXXbUBAl8hU0U5Pvkgp2KtQ=="
         },
-        "@tscircuit/core@0.0.2499": {
+        "@tscircuit/core@0.0.2548": {
             "dependencies": [
                 "@dagrejs/dagre@2.0.4",
-                "@flatten-js/core@1.6.16",
+                "@flatten-js/core@1.7.0",
                 "@jscad/modeling@2.13.0",
                 "@lume/kiwi@0.4.4",
                 "@tscircuit/cableprinter@0.0.6",
-                "@tscircuit/capacity-autorouter@0.0.1169",
-                "@tscircuit/checks@0.0.286",
+                "@tscircuit/capacity-autorouter@0.0.1183",
+                "@tscircuit/checks@0.0.287",
                 "@tscircuit/circuit-json-util@0.0.137",
                 "@tscircuit/create-fdm-enclosure@0.0.7",
                 "@tscircuit/footprinter@0.0.452",
@@ -912,7 +915,7 @@
                 "@tscircuit/matchpack@0.0.100",
                 "@tscircuit/math-utils@0.0.39",
                 "@tscircuit/modelprinter@0.0.37",
-                "@tscircuit/props@0.0.748",
+                "@tscircuit/props@0.0.755",
                 "@tscircuit/schematic-match-adapt@0.0.22",
                 "bpc-graph@0.0.67",
                 "calculate-cell-boundaries@0.0.25",
@@ -920,7 +923,7 @@
                 "circuit-json-to-bpc@0.0.14",
                 "circuit-json-to-connectivity-map@0.0.38",
                 "circuit-json-to-spice@0.0.53",
-                "circuit-json@0.0.565",
+                "circuit-json@0.0.574",
                 "css-select@5.1.0",
                 "format-si-unit@0.0.12",
                 "gl-matrix@3.4.4",
@@ -930,58 +933,14 @@
                 "performance-now@2.1.0",
                 "poppygl@0.0.38",
                 "react-reconciler@0.32.0",
-                "schematic-symbols@0.0.251",
+                "schematic-symbols@0.0.252",
                 "spicets@0.0.6",
-                "svg-path-commander@2.4.0",
+                "svg-path-commander@2.4.4",
                 "transformation-matrix@2.16.1",
                 "typescript@5.9.3",
                 "zod@3.25.76"
             ],
-            "integrity": "sha512-BbF1BTDzSk43T+XKZWZzoGa1YtSlB4lX1wg3nittERwzuW2Bx2zIyhxLzTtpAy/6UMK2rauR/cOPulw2CxvY5w=="
-        },
-        "@tscircuit/core@0.0.2502": {
-            "dependencies": [
-                "@dagrejs/dagre@2.0.4",
-                "@flatten-js/core@1.6.16",
-                "@jscad/modeling@2.13.0",
-                "@lume/kiwi@0.4.4",
-                "@tscircuit/cableprinter@0.0.6",
-                "@tscircuit/capacity-autorouter@0.0.1169",
-                "@tscircuit/checks@0.0.286",
-                "@tscircuit/circuit-json-util@0.0.137",
-                "@tscircuit/create-fdm-enclosure@0.0.7",
-                "@tscircuit/footprinter@0.0.452",
-                "@tscircuit/infgrid-ijump-astar@0.0.35",
-                "@tscircuit/manifold-2d@0.0.8",
-                "@tscircuit/matchpack@0.0.100",
-                "@tscircuit/math-utils@0.0.39",
-                "@tscircuit/modelprinter@0.0.37",
-                "@tscircuit/props@0.0.748",
-                "@tscircuit/schematic-match-adapt@0.0.22",
-                "bpc-graph@0.0.67",
-                "calculate-cell-boundaries@0.0.25",
-                "calculate-packing@0.0.90",
-                "circuit-json-to-bpc@0.0.14",
-                "circuit-json-to-connectivity-map@0.0.38",
-                "circuit-json-to-spice@0.0.53",
-                "circuit-json@0.0.565",
-                "css-select@5.1.0",
-                "format-si-unit@0.0.12",
-                "gl-matrix@3.4.4",
-                "jscad-fiber@0.0.93",
-                "jscad-planner@0.0.21",
-                "nanoid@5.1.16",
-                "performance-now@2.1.0",
-                "poppygl@0.0.38",
-                "react-reconciler@0.32.0",
-                "schematic-symbols@0.0.251",
-                "spicets@0.0.6",
-                "svg-path-commander@2.4.0",
-                "transformation-matrix@2.16.1",
-                "typescript@5.9.3",
-                "zod@3.25.76"
-            ],
-            "integrity": "sha512-qc3ivjGAv0cH+Fn8IN/OS/JyuQUgcNMpbLepRe5ySAMPA8p1CP32YqoNHC+T+BQ3CD9eh376syoJte4+dFdR6w=="
+            "integrity": "sha512-EpGsm3axO/JAI9jQOo8sJ5IFSV1jyiSVhDff6LS811MOtp1EgYuzhvfe6zKtRdWaEQMWw0FPDxzXMA7PdXVAPw=="
         },
         "@tscircuit/create-fdm-enclosure@0.0.6": {
             "dependencies": [
@@ -1003,34 +962,25 @@
             ],
             "integrity": "sha512-e8NkreGCBmHACoDgI1FGFC1UVkt9UEMVTLQhJUxqp9dIA0MvLrXgaMrpMPU1FyNLkOHDy95Y75CSY+k4ffFmKQ=="
         },
-        "@tscircuit/eval@0.0.1875": {
+        "@tscircuit/eval@0.0.1895": {
             "dependencies": [
-                "@tscircuit/core@0.0.2502",
-                "circuit-json@0.0.565",
+                "@tscircuit/core@0.0.2548",
+                "circuit-json@0.0.574",
                 "typescript@5.9.3",
                 "zod@3.25.76"
             ],
-            "integrity": "sha512-g6FuBMj4HiUmI/ce7MeumBKJywMVhUdGCNUwEekFb7j47nyN9UZPI+L6G9DdDBugjo89Du9AcLg9AQmAnu+N1A=="
+            "integrity": "sha512-XH2iFKTTAi+u4YG6yKSo+wB4yw+3p/xTBDWhEZWGqamm9yQWU+fVNJE8FG69Dvq6aI6vnZ/e1qQmNBcUcbMCiQ=="
         },
-        "@tscircuit/eval@0.0.1876": {
+        "@tscircuit/eval@0.0.1898": {
             "dependencies": [
-                "@tscircuit/core@0.0.2502",
-                "circuit-json@0.0.565",
+                "@tscircuit/core@0.0.2548",
+                "circuit-json@0.0.574",
                 "typescript@5.9.3",
                 "zod@3.25.76"
             ],
-            "integrity": "sha512-vmnNvJgfM8ZG6DM6wMLeOAWGTlN/hJrFAX9Fyp5bcLZzpUsUKXcoBp7TxNXp7o9ClMHYeVa8DCZ/SC1Up+kzUg=="
+            "integrity": "sha512-NSkOXg4gWt/U2LTLw29f3lHFN3q7U12Z/J8VoKMeAVzRReU3e/FxOF39f+QEQYszljOhX7gU89VhwecJqyeZ4Q=="
         },
-        "@tscircuit/eval@0.0.1878": {
-            "dependencies": [
-                "@tscircuit/core@0.0.2502",
-                "circuit-json@0.0.565",
-                "typescript@5.9.3",
-                "zod@3.25.76"
-            ],
-            "integrity": "sha512-hMnFLa6cX0V7FtMgQAe6L0qRy8bkAmNIE1417UnDzK8hejl/Ew6qrnf4uzR5fpmRYDedBvDtjy1WNbBQi9V1uA=="
-        },
-        "@tscircuit/fanout-solver@0.0.104": {
+        "@tscircuit/fanout-solver@0.0.108": {
             "dependencies": [
                 "@tscircuit/capacity-autorouter@0.0.718",
                 "@tscircuit/math-utils@0.0.39",
@@ -1038,12 +988,12 @@
                 "graphics-debug@0.0.99",
                 "typescript@5.9.3"
             ],
-            "integrity": "sha512-kUnMhNbYAluF223AYE6GN134/9t+qbPSnbYR6uIxzyKJMZdWCRA6EZaY0hgLYTOPXJp/nNR9FRM0jVR3tVgMSA=="
+            "integrity": "sha512-NPZPWvurlpEGN9XQ2fBvNlmTyX0sSZ5QHr1ynMFd4qF5W/sdA7frUNnKzNHFoxd5zmHaR2OWz68TN123bYxZ6w=="
         },
         "@tscircuit/footprinter@0.0.451": {
             "dependencies": [
                 "@tscircuit/mm@0.0.8",
-                "circuit-json@0.0.565",
+                "circuit-json@0.0.574",
                 "zod@3.25.76"
             ],
             "integrity": "sha512-Rpafg5M3Ovp/WrnNxMu5K2CJcWaK7TS3YFkbHULh6c/4nZbl8amTG7qUg9RmQ8iMiDN+XloP/jyyrbkjK+in3A=="
@@ -1051,27 +1001,27 @@
         "@tscircuit/footprinter@0.0.452": {
             "dependencies": [
                 "@tscircuit/mm@0.0.8",
-                "circuit-json@0.0.565",
+                "circuit-json@0.0.574",
                 "zod@3.25.76"
             ],
             "integrity": "sha512-ek5cpUGz5iI3FLHznW+vsSC2kh6YlMAQVUan89+mozhdhJdm4Cs2dV7r6PJfIveJlqb2RWNvYDBKo+kKjdMEUA=="
         },
         "@tscircuit/image-utils@0.0.10": {
             "dependencies": [
-                "@flatten-js/core@1.6.16",
+                "@flatten-js/core@1.7.1",
                 "color-diff@1.4.0",
                 "fast-png@8.0.0",
-                "svg-path-commander@2.4.0",
+                "svg-path-commander@2.4.4",
                 "transformation-matrix@2.16.1"
             ],
             "integrity": "sha512-2ivIRhGTnMy7a0q6fm2bk/f6cv6ZVwnF7fav+ceXPkTJYOSnzijFVtN696veyCXuiU1/Ck1QiosvWwcgeBPstw=="
         },
         "@tscircuit/image-utils@0.0.8": {
             "dependencies": [
-                "@flatten-js/core@1.6.16",
+                "@flatten-js/core@1.7.1",
                 "color-diff@1.4.0",
                 "fast-png@8.0.0",
-                "svg-path-commander@2.4.0",
+                "svg-path-commander@2.4.4",
                 "transformation-matrix@2.16.1"
             ],
             "integrity": "sha512-/a/dyd0Ly+YSk73pNXi0M02nfaiZ1NQ8PVNDBTOHHESyTOrNHiVAT+NWxsWi44gHZ/ivLegAmjxSSbSSGfU+sQ=="
@@ -1095,11 +1045,11 @@
             ],
             "integrity": "sha512-urjpAgrBmAJdwshQoOI1ZRldjwGUsuLSpjOwmo1d6x4mmPKliYdpJDnaBfrhPIN7JVkQ11LFx8rMw/bDzjnKJw=="
         },
-        "@tscircuit/krt-wasm@0.1.10": {
+        "@tscircuit/krt-wasm@0.1.12": {
             "dependencies": [
-                "tscircuit@0.0.3313"
+                "tscircuit@0.0.3379"
             ],
-            "integrity": "sha512-3DSfKT7jKOAaUL1gIfEaNx1z22Cav8DFXDG16w/pYVu7Rfc9x1VP6BDDPhJyv6iCRt6tBlI64xxxSOIbKtnhlg=="
+            "integrity": "sha512-CpB3X5kPQvlot6wGD6MAv9XWnhr6EHGyOSVc+xBbGbhmBtWZjJXjCWuj5nRJ1/SE0cjQN2SKDbCwrfgVhjlUZg=="
         },
         "@tscircuit/manifold-2d@0.0.6": {
             "integrity": "sha512-kYny1hDwPHOwRfMQtbfLh0nvCQ7nM91kkHy7pnj1UrqM6rcgDymZVCZB7ib5Cx1aZFIs8xCCF7lA51tq+giDcw=="
@@ -1152,39 +1102,39 @@
         },
         "@tscircuit/ngspice-spice-engine@0.0.30": {
             "dependencies": [
-                "@tscircuit/props@0.0.748",
-                "circuit-json@0.0.565",
+                "@tscircuit/props@0.0.755",
+                "circuit-json@0.0.574",
                 "spicets@0.0.6",
                 "typescript@5.9.3"
             ],
             "integrity": "sha512-CAhp/KVqzRXkdvy2Ue3Kx++ng45J5JErh+NqpY6qVjL6MDBYlzH6RxXPxkL/oBhBzLukDXavX1YXzQFiJYSWCA=="
         },
-        "@tscircuit/props@0.0.747": {
+        "@tscircuit/props@0.0.754": {
             "dependencies": [
-                "circuit-json@0.0.565",
+                "circuit-json@0.0.574",
                 "react@19.1.0",
                 "zod@3.25.76"
             ],
-            "integrity": "sha512-TwN0j7uTvYuQngD7OVwlEggfJm+n4k1KIsD5YCAeOtqfiiWb5HuY0km5vDAAehyEa9UXnw8SXo+e3PuiYKtfyw=="
+            "integrity": "sha512-iF8YpVfIosz4atlQc+WmJx647gewKYeoTZ3eOR+Br6391iFxkXShE5ynBAqdbhEapyqS0R9znziz7/r+i5Om3Q=="
         },
-        "@tscircuit/props@0.0.748": {
+        "@tscircuit/props@0.0.755": {
             "dependencies": [
-                "circuit-json@0.0.565",
+                "circuit-json@0.0.574",
                 "react@19.1.0",
                 "zod@3.25.76"
             ],
-            "integrity": "sha512-hg5kvyhWFJuF7NmuaiT3r9pdEZqCS13OB4Q3wGjYl60XDSdkux0wk2aJmueoQQBMAZzSAlGkZpp1hzwXpulyzA=="
+            "integrity": "sha512-eA/H2MDgHRt9bRE83qBt+H+/yZZ2W+93sS0WoP8RFF1+oh2c/hCPbVa+IXkYUHQ80M+g2McYySSGe7sz++0bvg=="
         },
-        "@tscircuit/runframe@0.0.3368": {
+        "@tscircuit/runframe@0.0.3400": {
             "dependencies": [
                 "@tscircuit/core@0.0.2293",
-                "@tscircuit/eval@0.0.1875",
+                "@tscircuit/eval@0.0.1895",
                 "@tscircuit/solver-utils@0.0.16",
                 "debug@4.4.3",
                 "format-si-unit@0.0.12",
                 "schematic-symbols@0.0.251"
             ],
-            "integrity": "sha512-lMQJp/WMI3Ga5wC/U7ujCVC5Uzs3Srap7DEojeQdQsHsOYnYqOewiasw2JyK7flhz5lC+Ylz4RgVepys1qSJZQ=="
+            "integrity": "sha512-cOz9fcBsqGrjw0HAO9ZOWiIQBpUeLwYpkNDtcAPcWN5VGnP8UYEKbTNMQEYZy/+Bv7OsxKZGAMWHTl6sqQahGQ=="
         },
         "@tscircuit/schematic-corpus@0.0.114": {
             "dependencies": [
@@ -1207,7 +1157,7 @@
         "@tscircuit/simple-3d-svg@0.0.41": {
             "dependencies": [
                 "fast-xml-parser@5.12.1",
-                "fflate@0.8.3"
+                "fflate@0.8.4"
             ],
             "integrity": "sha512-2iwhHhMLElq5t0fcC0Gr7cCpZhEOAKh+6NN0NIJ9YWUCcsB7UN8uYko7jqNTxDlYOe6E0ZYaDZWsQ3amOZ3dlw=="
         },
@@ -1242,7 +1192,7 @@
         },
         "@tscircuit/soup-util@0.0.41": {
             "dependencies": [
-                "circuit-json@0.0.565",
+                "circuit-json@0.0.574",
                 "parsel-js@1.2.3",
                 "transformation-matrix@3.1.0",
                 "zod@3.25.76"
@@ -1255,35 +1205,38 @@
         "@types/history@4.7.11": {
             "integrity": "sha512-qjDJRrmvBMiTx+jyLxvLfJU7UznFuokDv4f3WRuriHKERccVpFU+8XMQUAbDzoiJCsmexxRExQeMwwCdamSKDA=="
         },
-        "@types/node@22.20.7": {
+        "@types/node@22.20.8": {
             "dependencies": [
                 "undici-types@6.21.0"
             ],
-            "integrity": "sha512-F/Mcc4pD3YwXQCG50hb8BjB5RmrOere6hge7n2XHf0V8tpkZOVEjwYv9Ql7n0MpMn8Bv7+q12P9w6UHsBm0Sfw=="
+            "integrity": "sha512-HIbu2jGjtyPQptTmB/D/rtGXwdz5ZRxQ9AkMJCT/t7jNNg/+91X+pOBGV9/PC1Qt78QXrnptUfkssoDQyWgsAA=="
         },
         "@types/react-router-dom@5.3.3": {
             "dependencies": [
                 "@types/history@4.7.11",
                 "@types/react-router@5.1.20",
-                "@types/react@19.3.3"
+                "@types/react@19.3.4"
             ],
             "integrity": "sha512-kpqnYK4wcdm5UaWI3fLcELopqLrHgLqNsdpHauzlQktfkHL3npOSwtj1Uz9oKBAzs7lFtVkV8j83voAz2D8fhw=="
         },
         "@types/react-router@5.1.20": {
             "dependencies": [
                 "@types/history@4.7.11",
-                "@types/react@19.3.3"
+                "@types/react@19.3.4"
             ],
             "integrity": "sha512-jGjmu/ZqS7FjSH6owMcD5qpq19+1RS9DeVRqfl1FeBMxTDQAGwlMWOcs52NDoXaNKyG3d1cYQFMs9rCrb88o9Q=="
         },
-        "@types/react@19.3.3": {
+        "@types/react@19.3.4": {
             "dependencies": [
                 "csstype@3.2.4"
             ],
-            "integrity": "sha512-K8uWpJc4teiuOPdiP1umjeA9rGMgVPiXuoL66fcS1QlwBT1WMqY8PORmub9FadopIs+RCW6siYEs7Lpq+vDlog=="
+            "integrity": "sha512-T+yZThgNTZ3fbdj82vUZZMO8JtHd6YiHXHhd65LkIyi8wrWmc3rMXgQsFM0M7AqNqkr+A0Yvvg9+Do6MlK5GbA=="
         },
         "@types/resolve@1.20.2": {
             "integrity": "sha512-60BCwRFOZCQhDncwQdxxeOEEkbc5dIMccYLwbxsS4TUNeVECQ/pBJ0j09mrHOl/JJvpRPGwO9SvE4nR2Nb/a4Q=="
+        },
+        "@xmldom/xmldom@0.9.12": {
+            "integrity": "sha512-5AXjrcMClTryPe9LgZrygpB1lj7s0S9E0+W+AHaVKAVyHanafK86iPSvG5xHVSp/jC+VH1UXu0TAEmY279xH7A=="
         },
         "abort-controller@3.0.0": {
             "dependencies": [
@@ -1323,17 +1276,17 @@
             ],
             "integrity": "sha512-FTiCpNxtwiZZHEZbcbTIcZjERVICn9yq/pDFkTl95/AxzD1naBctN7YO68riM/gLSDY7sdrMby8hofADYuuqOA=="
         },
-        "bun-types@1.4.5": {
+        "bun-types@1.5.0": {
             "dependencies": [
-                "@types/node@22.20.7",
+                "@types/node@22.20.8",
                 "undici-types@6.21.0"
             ],
-            "integrity": "sha512-ECHn+9dhL3wv0G6u0+7dQvrnaimXiRDxxerYBmhTaLyJEEuvTPWk2Fye3XIf5Y++JIIiHKfQw4Z7V5D8KuiXbg=="
+            "integrity": "sha512-HRxf3tNMrtEtkN0nxmBQYyMGxXufB67mFDxuDqxjvBsPsl7w1sdegPZbB7m8I57YhK+wMCNQt3yaKI4NFATr6w=="
         },
         "calculate-cell-boundaries@0.0.25": {
             "dependencies": [
                 "@tscircuit/solver-utils@0.0.19",
-                "lucide-react@1.87.0",
+                "lucide-react@1.94.0",
                 "react-dom@18.3.1",
                 "react@18.3.1",
                 "typescript@5.9.3"
@@ -1362,7 +1315,7 @@
         "circuit-json-to-bpc@0.0.13": {
             "dependencies": [
                 "bpc-graph@0.0.67",
-                "circuit-json@0.0.565",
+                "circuit-json@0.0.574",
                 "typescript@5.9.3"
             ],
             "integrity": "sha512-3wSMtPa6tJkiBQN4tsm7f0Mb7Wp90X2c8dNbULoDVE4mGGoFqP1DXqBlyvvZZl+4SjqznzQQ0EioLe2SCQTOcg=="
@@ -1370,7 +1323,7 @@
         "circuit-json-to-bpc@0.0.14": {
             "dependencies": [
                 "bpc-graph@0.0.67",
-                "circuit-json@0.0.565",
+                "circuit-json@0.0.574",
                 "typescript@5.9.3"
             ],
             "integrity": "sha512-jcgWTgkFepJzSbX8LOk+ZcuZFLVun7EVslfRF1LnZK5pPFWhfSMWE+PJUTDBGIikgs3mYZ4IIZSkjpmMfXvFhA=="
@@ -1399,9 +1352,9 @@
                 "@tscircuit/cableprinter@0.0.6",
                 "@tscircuit/circuit-json-util@0.0.137",
                 "@tscircuit/footprinter@0.0.452",
-                "circuit-json@0.0.565",
-                "circuit-to-svg@0.0.475",
-                "earcut@3.2.4",
+                "circuit-json@0.0.574",
+                "circuit-to-svg@0.0.481",
+                "earcut@3.2.5",
                 "gl-matrix@3.4.4",
                 "jscad-electronics@0.0.243",
                 "jscad-planner@0.0.19",
@@ -1415,8 +1368,8 @@
             "dependencies": [
                 "@tscircuit/circuit-json-util@0.0.137",
                 "@tscircuit/soup-util@0.0.41",
-                "circuit-json@0.0.565",
-                "papaparse@5.7.1",
+                "circuit-json@0.0.574",
+                "papaparse@5.7.2",
                 "typescript@5.9.3"
             ],
             "integrity": "sha512-8zKl6jNSvhLcVfOz4D7pGyEyNlzZ5WedPPGxEKikhDVANJ7n10ecruszHb6krqsIsNS8yGPJUlQM0RBZ+dXjtQ=="
@@ -1431,7 +1384,7 @@
             "dependencies": [
                 "@tscircuit/circuit-json-util@0.0.137",
                 "circuit-json-to-connectivity-map@0.0.22",
-                "circuit-json@0.0.565",
+                "circuit-json@0.0.574",
                 "spicets@0.0.6",
                 "typescript@5.9.3"
             ],
@@ -1441,41 +1394,54 @@
             "dependencies": [
                 "@tscircuit/circuit-json-util@0.0.137",
                 "circuit-json-to-connectivity-map@0.0.22",
-                "circuit-json@0.0.565",
+                "circuit-json@0.0.574",
                 "spicets@0.0.6",
                 "typescript@5.9.3"
             ],
             "integrity": "sha512-H35B7VWX2YcdT53yNGU97tp6R0vaQzAXUsqzs1TNP/6TMe5QjE6Fixojbh99hjJ9sj6jGB1QC3ZLJB/LSNrciQ=="
         },
-        "circuit-json@0.0.564": {
+        "circuit-json@0.0.574": {
             "dependencies": [
                 "format-si-unit@0.0.14"
             ],
-            "integrity": "sha512-PTE4iMyPApHpQjnZAFSrB2wL3gtyjFnlYSuMDQjCilNjlO1EZs/wQ+oEQQGcJsRmESDprxxh2U/ELR+I1lPwBw=="
+            "integrity": "sha512-kNZIYpPDabPitZnlBGe3i3igx8RNmwqEtmK5YUQm3mjaBFW0i71VoA0Qej5yv0l2zOS4NnF5kg3NqLuZtIgTpw=="
         },
-        "circuit-json@0.0.565": {
-            "dependencies": [
-                "format-si-unit@0.0.14"
-            ],
-            "integrity": "sha512-dAvuQGYfSCYBiY85NULHnoKYacEVPwTl5ocoShVVLQb9zdPRq3rgaixrHIFtwF2I1dctHS3/V1GjdWDB6ywsfQ=="
-        },
-        "circuit-to-svg@0.0.475": {
+        "circuit-to-svg@0.0.477": {
             "dependencies": [
                 "@tscircuit/alphabet@0.0.27",
                 "@tscircuit/circuit-json-util@0.0.137",
-                "@types/node@22.20.7",
-                "bun-types@1.4.5",
+                "@types/node@22.20.8",
+                "bun-types@1.5.0",
                 "calculate-elbow@0.0.12",
                 "circuit-json-to-connectivity-map@0.0.38",
-                "circuit-json@0.0.565",
+                "circuit-json@0.0.574",
                 "color@5.0.3",
                 "debug@4.4.3",
-                "schematic-symbols@0.0.251",
-                "svg-path-commander@2.4.0",
+                "schematic-symbols@0.0.252",
+                "svg-path-commander@2.4.4",
                 "svgson@5.3.1",
                 "transformation-matrix@2.16.1"
             ],
-            "integrity": "sha512-ZXNsfyodpTR51yc6nY55ZeQWtlvfNh1UdOpRPDuRkBU5kNm8451vk4AlaoXopL+WSvuAoErDdEQanWmXxkKecg=="
+            "integrity": "sha512-Yb+/1ypZBSSm9KhIrH+E6E0EgPJM96czIif7f1OVknqNCpAgClbd4O5KSO7u1xJjVLpZ+BfhtUg4xLRhfoGtNg=="
+        },
+        "circuit-to-svg@0.0.481": {
+            "dependencies": [
+                "@tscircuit/alphabet@0.0.27",
+                "@tscircuit/circuit-json-util@0.0.137",
+                "@types/node@22.20.8",
+                "bun-types@1.5.0",
+                "calculate-elbow@0.0.12",
+                "circuit-json-to-connectivity-map@0.0.38",
+                "circuit-json@0.0.574",
+                "color@5.0.3",
+                "debug@4.4.3",
+                "mathjax-full@3.2.2",
+                "schematic-symbols@0.0.252",
+                "svg-path-commander@2.4.4",
+                "svgson@5.3.1",
+                "transformation-matrix@2.16.1"
+            ],
+            "integrity": "sha512-1e7iDdbDxEu1FIFoTvpbBovs86vKXmmvTU2I4a+9jIwC+3q+7jbI9RGJPuUM3s4MkzRFFfX9FWKkrURZIxYWqw=="
         },
         "color-convert@2.0.1": {
             "dependencies": [
@@ -1527,6 +1493,9 @@
         },
         "comlink@4.4.2": {
             "integrity": "sha512-OxGdvBmJuNKSCMO4NTl1L47VRp6xn2wG4F/2hYzB6tiCb709otOxtEYCSvK80PtjODfXXZu8ds+Nw5kVCjqd2g=="
+        },
+        "commander@13.1.0": {
+            "integrity": "sha512-/rFeCpNJQbhSZjGVwO9RFV3xPqbnERS8MmIQzCtD/zl6gpJuV/bMLuN92oG3F7d8oDEHHRrujSXNUr8fpjntKw=="
         },
         "commander@4.1.1": {
             "integrity": "sha512-NOKm8xhkzAjzFx8B2v5OAHT+u5pRQc2UCa2Vq9jYL/31o2wi9mxBA7LIFs3sV5VSC49z6pEhfbMULvShKj26WA=="
@@ -1600,8 +1569,8 @@
             ],
             "integrity": "sha512-6kZKyUajlDuqlHKVX1w7gyslj9MPIXzIFiz/rGu35uC1wMi+kMhQwGhl4lt9unC9Vb9INnY9Z3/ZA3+FhASLaw=="
         },
-        "earcut@3.2.4": {
-            "integrity": "sha512-FHc6yNpnTORB0tM5kmZ03iD2mDuNakDE2lvf4Hw1XkfxtEHIGVi01B/GqUSwx+NcC1WGjidAfpTXzeALtPtfpg=="
+        "earcut@3.2.5": {
+            "integrity": "sha512-JCdBMrEv2uwB6KF3cX8SHsJNuMEY5KGrDxwYhTnLijK0TFLg6MfigJQSHAyrOMYaQk+T7FTSvlqWvW3OQZXCcA=="
         },
         "entities@4.5.0": {
             "integrity": "sha512-V0hjH4dGPh9Ao5p0MoRY6BVqtwCjhz6vI5LT8AJ55H+4g9/4vbHx1I54fS0XuclLhDHArPQCiMjDxjaL8fPxhw=="
@@ -1640,6 +1609,9 @@
             ],
             "integrity": "sha512-HKVLS8dvII+xoKW9kmqxbRKrnWEXfJJr/FZhhJmiqIB0e053QNYFqOBouTMO/k5sID4MvCiUCvv8b9M4h32wIA=="
         },
+        "esm@3.2.25": {
+            "integrity": "sha512-U1suiZ2oDVWv4zPO56S0NcR5QriEahGtdN2OR6FiOG4WJvcjBVFB0qI4+eKoWFH483PKGuLuu6V8Z4T5g63UVA=="
+        },
         "estree-walker@2.0.2": {
             "integrity": "sha512-Rfkk/Mp/DL7JVje3u18FxFujQlTNR2q6QfMSMB7AvCBx91NGj/ba3kCfza0f6dVDbw7YlRf/nDrn7pQrCCyQ/w=="
         },
@@ -1657,8 +1629,8 @@
         },
         "fast-png@8.0.0": {
             "dependencies": [
-                "fflate@0.8.3",
-                "iobuffer@6.0.1"
+                "fflate@0.8.4",
+                "iobuffer@6.0.2"
             ],
             "integrity": "sha512-gCysNasJ8KEMgfdYIKd/wTDo6ENK1PWT0RJO7O+0pgmuHPw2O6tA1WvdxFRJoLf9V8yFYpG0FA1YgI8X97OhJA=="
         },
@@ -1686,11 +1658,11 @@
             ],
             "integrity": "sha512-tIbYtZbucOs0BRGqPJkshJUYdL+SDH7dVM8gjy+ERp3WAUjLEFJE+02kanyHtwjWOnwrKYBiwAmM0p4kLJAnXg=="
         },
-        "fflate@0.8.3": {
-            "integrity": "sha512-tbZNuJrLwGUp3zshBtdy4W+ORxZuIh8a5ilyIEQDC5rY1f3U20JMry0Ll3WBzU58EZKsEuJFXhb5gwv8CsPvgA=="
+        "fflate@0.8.4": {
+            "integrity": "sha512-31zLjOeUJqsPvFbeH42HtJbWsD1yuoqmx8qkBr34rC7FbWbN8R8wdFydoXLcT2zM+LjOdXZxUQ6e7lcub5vuoQ=="
         },
-        "flatbush@4.9.0": {
-            "integrity": "sha512-rEnIhaT0LPOgg7RdrHWy6wE4D4bZuUwJ92lz0r3/eAgRzRBEyFftFUg+9CtTmnRVQ7Q3Ub93vUdNj8/9n9b5fA=="
+        "flatbush@4.10.0": {
+            "integrity": "sha512-YO9i4RB4mkB+zVtuywtfFtfN192bgllytr0ioHk0b9CrFvBzCF8lA6+VeqtSHnNwNRqq+7Fzi4sCheLVHKeMsQ=="
         },
         "format-si-unit@0.0.12": {
             "dependencies": [
@@ -1761,8 +1733,8 @@
         "ieee754@1.2.1": {
             "integrity": "sha512-dcyqhDvX1C46lXZcVqCpK+FtMRQVdIMN6/Df5js2zouUsqG7I6sFxitIC+7KYK29KdXOLHdu9zL4sFnoVQnqaA=="
         },
-        "iobuffer@6.0.1": {
-            "integrity": "sha512-SZWYkWNfjIXIBYSDpXDYIgshqtbOPsi4lviawAEceR1Kqk+sHDlcQjWrzNQsii80AyBY0q5c8HCTNjqo74ul+Q=="
+        "iobuffer@6.0.2": {
+            "integrity": "sha512-8mz68JGQGY0HMoh3l5HlV1WT1X0Ulb2HBxxU0mjBWa5cyAQPck36ykMjAKdZsco3ycil2TP0Ap7+PWsqgTHYng=="
         },
         "is-arrayish@0.3.4": {
             "integrity": "sha512-m6UrgzFVUYawGBh1dUsWR5M2Clqic9RVXC/9f8ceNlv2IcO9j9J/z8UoCLPqtsPBFNzEpfR3xftohbfqDx8EQA=="
@@ -1770,11 +1742,11 @@
         "is-buffer@1.1.6": {
             "integrity": "sha512-NcdALwpXkTm5Zvvbk7owOUSvVvBKDgKP5/ewfXEznmQFfs4ZRmanOeKBTjRVjka3QFoN6XJ+9F3USqfHqTaU5w=="
         },
-        "is-core-module@2.18.0": {
+        "is-core-module@2.19.0": {
             "dependencies": [
                 "hasown@2.0.4"
             ],
-            "integrity": "sha512-qyax9fgaKOEC4qK8WZn7Q4IcoZC9RC1O1fFxRcRTq/oMMkWT/uXpqpXa12kzWR409zAt1drYN9N9BO26UmBCmw=="
+            "integrity": "sha512-9RFA8t3DI4yJRmG7MC+rbUmT7pRwW+YdIUdHqSmXgsjNdFNRqqWmlZm8iVxqL6SvuGXFK+MUhGZVPa68KUbZHw=="
         },
         "is-module@1.0.0": {
             "integrity": "sha512-51ypPSPCoTEIN9dy5Oy+h4pShgJmPCygKfyRCISBI+JoWT/2oJvK8QPxmwv7b/p239jXrm9M1mlQbyKJ5A152g=="
@@ -1791,8 +1763,8 @@
         "jpeg-js@0.4.4": {
             "integrity": "sha512-WZzeDOEtTOBK4Mdsar0IqEU5sMr3vSV2RqkAIzUEV2BHnUfKGyswWFPFwK5EeDo93K3FohSHbLAjj0s1Wzd+dg=="
         },
-        "js-tokens@10.0.2": {
-            "integrity": "sha512-DXL98F5NsFBwDz7kcb4UUlrg9ePDgBCPjK4inUYi5gahxsTrKNW8Oh6F3WAuh7hntbP41EL/DkUYccRsDfLQLQ=="
+        "js-tokens@10.0.3": {
+            "integrity": "sha512-hnxC4JqFGFv1VxK/R5b7j+0IrrwQlaGkMk/QDe6Ft3J58/5EPrsIMuvjwoxGwtemG98IKH0XtgE1nBOxfImggA=="
         },
         "js-tokens@4.0.0": {
             "integrity": "sha512-RdJUflcE3cUzKiMqQgsCu06FPu9UdIJO0beYbPhHN4k6apgJtifcoCtT9bcxOpYBtpD2kCM6Sbzg4CausW/PKQ=="
@@ -1803,7 +1775,7 @@
                 "@tscircuit/footprinter@0.0.452",
                 "@tscircuit/jscad@0.0.6",
                 "@tscircuit/mm@0.0.8",
-                "earcut@3.2.4",
+                "earcut@3.2.5",
                 "jscad-fiber@0.0.93",
                 "react-dom@19.1.0",
                 "react@19.1.0",
@@ -1868,17 +1840,23 @@
             ],
             "integrity": "sha512-WYpxR5l+7BBzdEXyRgEsyKo2ZdJg8lE52rWzV5gNGlLi/z0s8I/oVXL9mj6RODeGzp0Eyu9HFk+yb+WtiqL6sw=="
         },
-        "kicad-to-circuit-json@0.0.170": {
+        "kicad-to-circuit-json@0.0.172": {
             "dependencies": [
                 "typescript@5.9.3"
             ],
-            "integrity": "sha512-XYf3LlBp9cswUxmAX7biEYB0o4bIx77ZBuRQhLeKJS/gRYiepboVEBLdW3yd7EplvulTN5BmNwqFdEUNJ2pOoQ=="
+            "integrity": "sha512-SCFvRxtoZm/lEDriTdrxJTu4CHxTBkaXJuz+9evg0dT0pl8ELufgN5KdiSybuYf1SEvCUOBkMX8iuUU7nZ0o5w=="
         },
         "kicadts@0.0.66": {
             "dependencies": [
                 "typescript@5.9.3"
             ],
             "integrity": "sha512-t8re+5fBbSAf6forwz7vzTMlSoqYPH6vqp67exDi7gKXnmJtad0GgDDe4EfbDmc4yNc9SFXW7w+7ReTGvj4u3w=="
+        },
+        "kicadts@0.0.67": {
+            "dependencies": [
+                "typescript@5.9.3"
+            ],
+            "integrity": "sha512-NjZbemyW8TxqnEE3+f+akxZ9k6lWI269a+iE0RXqktJCc2wGdHu8oPsBHp/WFeR+irdR0qT5FG3haghOyWz73A=="
         },
         "kind-of@3.2.2": {
             "dependencies": [
@@ -1895,12 +1873,12 @@
             ],
             "integrity": "sha512-lyuxPGr/Wfhrlem2CL/UcnUc1zcqKAImBDzukY7Y5F/yQiNdko6+fRLevlw1HgMySw7f611UIY408EtxRSoK3Q=="
         },
-        "lucide-react@1.87.0": {
+        "lucide-react@1.94.0": {
             "dependencies": [
-                "@types/react@19.3.3",
+                "@types/react@19.3.4",
                 "react@19.1.0"
             ],
-            "integrity": "sha512-SknCZh7z3kMrElgPqccejETuS8GQwm69UoISu9XyeyXZIXdVUmrBukvbfAsy81JwrrojoiyZmnYRo/uzABIpFw=="
+            "integrity": "sha512-24k8ZpNKUwjFWDVjNwywaE6Do7tWZNidqAk2oRWxvRd8u6xVOnmrcqUHpnwAJey76Kv3HHGZb0F/doLvuunJSQ=="
         },
         "magic-string@0.30.21": {
             "dependencies": [
@@ -1908,11 +1886,26 @@
             ],
             "integrity": "sha512-vd2F4YUyEXKGcLHoq+TEyCjxueSeHnFxyyjNp80yg0XV4vUhnDer/lvvlqM/arB5bXQN5K2/3oinyCRyx8T2CQ=="
         },
+        "mathjax-full@3.2.2": {
+            "dependencies": [
+                "esm@3.2.25",
+                "mhchemparser@4.2.1",
+                "mj-context-menu@0.6.1",
+                "speech-rule-engine@4.1.6"
+            ],
+            "integrity": "sha512-+LfG9Fik+OuI8SLwsiR02IVdjcnRCy5MufYLi0C3TdMT56L/pjB0alMVGgoWJF8pN9Rc7FESycZB9BMNWIid5w=="
+        },
+        "mhchemparser@4.2.1": {
+            "integrity": "sha512-kYmyrCirqJf3zZ9t/0wGgRZ4/ZJw//VwaRVGA75C4nhE60vtnIzhl9J9ndkX/h6hxSN7pjg/cE0VxbnNM+bnDQ=="
+        },
         "minicssgrid@0.0.9": {
             "dependencies": [
                 "typescript@5.9.3"
             ],
             "integrity": "sha512-brXSEhKa4rhPsEseOOjiNOfnAII0H0FfUU008A6rN2qJ3B6z3r4vK5l1BbEiUqeaSko7OK24ssFiiU5cixmG2A=="
+        },
+        "mj-context-menu@0.6.1": {
+            "integrity": "sha512-7NO5s6n10TIV96d4g2uDpG7ZDpIhMh0QNfGdJw/W47JswFcosz457wqz/b5sAKvl12sxINGFCn80NZHKwxQEXA=="
         },
         "ms@2.1.3": {
             "integrity": "sha512-6FlzubTLZG3J2a/NVCAleEhjzq5oxgHyaCU9yYXvcLsvoVaHJq/s5xXI6/XXP6tz7R9xAOtHnSO/tXtF3WRTlA=="
@@ -1949,8 +1942,8 @@
         "opentype.js@0.4.11": {
             "integrity": "sha512-GthxucX/6aftfLdeU5Ho7o7zmQcC8uVtqdcelVq12X++ndxwBZG8Xb5rFEKT7nEcWDD2P1x+TNuJ70jtj1Mbpw=="
         },
-        "papaparse@5.7.1": {
-            "integrity": "sha512-qOR+UDWv6D3hMxnWWOk0ZpBdCkd+kw5Yh7aXOaNSQU8A+73EA2bhW7EiUix/hY0yulUi5FRvt7PpYSI2VDvY0g=="
+        "papaparse@5.7.2": {
+            "integrity": "sha512-yRPSoKeuvndaxIyK7YYBQ0ZA9OvF7DkDIH4PYB5Ro7lUi3nB8hQhqELHlJ1DwyrTa25jORyhyiG0OsN1RbBdhA=="
         },
         "parsel-js@1.2.3": {
             "integrity": "sha512-kJHFmSNnujpusFfVEXjNaoJ09VYHF8Ih0aVUn7Clu+Ug8AFoA2wx7Ezh17JfW4+vhm/lauAd9A+//uFkmydZtQ=="
@@ -1975,13 +1968,13 @@
         },
         "polished@4.3.1": {
             "dependencies": [
-                "@babel/runtime@7.29.17"
+                "@babel/runtime@7.29.20"
             ],
             "integrity": "sha512-OBatVyC/N7SCW/FaDHrSd+vn0o5cS855TOmYi4OkdWUMSJCET/xip//ch8xGUvtr3i44X9LVyWwQlRMTN3pwSA=="
         },
         "poppygl@0.0.38": {
             "dependencies": [
-                "earcut@3.2.4",
+                "earcut@3.2.5",
                 "fast-png@8.0.0",
                 "gl-matrix@3.4.4",
                 "pureimage@0.4.20",
@@ -2072,7 +2065,7 @@
         "resolve@1.22.14": {
             "dependencies": [
                 "es-errors@1.3.0",
-                "is-core-module@2.18.0",
+                "is-core-module@2.19.0",
                 "path-parse@1.0.7",
                 "supports-preserve-symlinks-flag@1.0.0"
             ],
@@ -2080,48 +2073,48 @@
         },
         "rollup-plugin-dts@6.5.1": {
             "dependencies": [
-                "@babel/code-frame@8.1.5",
+                "@babel/code-frame@8.1.8",
                 "@jridgewell/remapping@2.3.5",
                 "@jridgewell/sourcemap-codec@1.6.0",
                 "convert-source-map@2.0.0",
                 "magic-string@0.30.21",
-                "rollup@4.70.0",
+                "rollup@4.71.1",
                 "typescript@5.9.3"
             ],
             "integrity": "sha512-jODTXp3H7MK/Ur/ErtsrQ0G1GvaCmc3du+y5pNrdBMf6d7HlL2Nd/N6TkEr+f75CkUj01zEoEd7y2elH0eHi1Q=="
         },
-        "rollup@4.70.0": {
+        "rollup@4.71.1": {
             "dependencies": [
-                "@rollup/rollup-android-arm-eabi@4.70.0",
-                "@rollup/rollup-android-arm64@4.70.0",
-                "@rollup/rollup-android-x64@4.70.0",
-                "@rollup/rollup-darwin-arm64@4.70.0",
-                "@rollup/rollup-darwin-x64@4.70.0",
-                "@rollup/rollup-freebsd-arm64@4.70.0",
-                "@rollup/rollup-freebsd-x64@4.70.0",
-                "@rollup/rollup-linux-arm-gnueabihf@4.70.0",
-                "@rollup/rollup-linux-arm-musleabihf@4.70.0",
-                "@rollup/rollup-linux-arm64-gnu@4.70.0",
-                "@rollup/rollup-linux-arm64-musl@4.70.0",
-                "@rollup/rollup-linux-loong64-gnu@4.70.0",
-                "@rollup/rollup-linux-loong64-musl@4.70.0",
-                "@rollup/rollup-linux-ppc64-gnu@4.70.0",
-                "@rollup/rollup-linux-ppc64-musl@4.70.0",
-                "@rollup/rollup-linux-riscv64-gnu@4.70.0",
-                "@rollup/rollup-linux-riscv64-musl@4.70.0",
-                "@rollup/rollup-linux-s390x-gnu@4.70.0",
-                "@rollup/rollup-linux-x64-gnu@4.70.0",
-                "@rollup/rollup-linux-x64-musl@4.70.0",
-                "@rollup/rollup-openbsd-x64@4.70.0",
-                "@rollup/rollup-openharmony-arm64@4.70.0",
-                "@rollup/rollup-win32-arm64-msvc@4.70.0",
-                "@rollup/rollup-win32-ia32-msvc@4.70.0",
-                "@rollup/rollup-win32-x64-gnu@4.70.0",
-                "@rollup/rollup-win32-x64-msvc@4.70.0",
+                "@rollup/rollup-android-arm-eabi@4.71.1",
+                "@rollup/rollup-android-arm64@4.71.1",
+                "@rollup/rollup-android-x64@4.71.1",
+                "@rollup/rollup-darwin-arm64@4.71.1",
+                "@rollup/rollup-darwin-x64@4.71.1",
+                "@rollup/rollup-freebsd-arm64@4.71.1",
+                "@rollup/rollup-freebsd-x64@4.71.1",
+                "@rollup/rollup-linux-arm-gnueabihf@4.71.1",
+                "@rollup/rollup-linux-arm-musleabihf@4.71.1",
+                "@rollup/rollup-linux-arm64-gnu@4.71.1",
+                "@rollup/rollup-linux-arm64-musl@4.71.1",
+                "@rollup/rollup-linux-loong64-gnu@4.71.1",
+                "@rollup/rollup-linux-loong64-musl@4.71.1",
+                "@rollup/rollup-linux-ppc64-gnu@4.71.1",
+                "@rollup/rollup-linux-ppc64-musl@4.71.1",
+                "@rollup/rollup-linux-riscv64-gnu@4.71.1",
+                "@rollup/rollup-linux-riscv64-musl@4.71.1",
+                "@rollup/rollup-linux-s390x-gnu@4.71.1",
+                "@rollup/rollup-linux-x64-gnu@4.71.1",
+                "@rollup/rollup-linux-x64-musl@4.71.1",
+                "@rollup/rollup-openbsd-x64@4.71.1",
+                "@rollup/rollup-openharmony-arm64@4.71.1",
+                "@rollup/rollup-win32-arm64-msvc@4.71.1",
+                "@rollup/rollup-win32-ia32-msvc@4.71.1",
+                "@rollup/rollup-win32-x64-gnu@4.71.1",
+                "@rollup/rollup-win32-x64-msvc@4.71.1",
                 "@types/estree@1.0.11",
                 "fsevents@2.3.3"
             ],
-            "integrity": "sha512-V1dVvJBzbdrXiSRLPhOYBEXsLRDFrRODkNsQSc7cK87XOAMStuDJySBaVmETdmzCHXvKaQ+8PeZ8fJ+bF3S4iw=="
+            "integrity": "sha512-5Wu/klxqKQmw8Nm0fihfD8bLQjvHMxaqp1sfJlfWg1mMkKpHcvxeBte2r3Jl1H9Dedm+BheVRtF6Arfsy0+0AQ=="
         },
         "s-expression@3.1.1": {
             "integrity": "sha512-VMsW7sIvixXfIDmDll7XCePMYYY52UlUtA7OlFQUovqj3XtQ2UkZkjjAvnSFW8o+SbswzUEeCBMmpAx9LS3qrg=="
@@ -2144,11 +2137,25 @@
             ],
             "integrity": "sha512-zmJuevtR2jRaKavE16+c1wnHwdpWyCqxCySiMNK4Kyg2uVyoGtV9mqqMpbWIrBpbIN/2VMiIk8L3pogSxnfZGg=="
         },
+        "schematic-symbols@0.0.252": {
+            "dependencies": [
+                "typescript@5.9.3"
+            ],
+            "integrity": "sha512-Xh6P+tytBrJK7X3bt5MpjrWSSqsETxKaXaGF7aMNm18brOxom3G16/OkVU4nuuvFMisXK8MA3/4yjPFAJsHvkw=="
+        },
         "simple-swizzle@0.2.4": {
             "dependencies": [
                 "is-arrayish@0.3.4"
             ],
             "integrity": "sha512-nAu1WFPQSMNr2Zn9PGSZK9AGn4t/y97lEm+MXTtUDwfP0ksAIX4nO+6ruD9Jwut4C49SB1Ws+fbXsm/yScWOHw=="
+        },
+        "speech-rule-engine@4.1.6": {
+            "dependencies": [
+                "@xmldom/xmldom@0.9.12",
+                "commander@13.1.0",
+                "wicked-good-xpath@1.3.0"
+            ],
+            "integrity": "sha512-+9Neh8cUwn9LOXSP3zryGBfMtfPRlD5hYlFfRvPhPqYLNIBXuRwEpBR9e1tpZ6LX9yAEo/4zxusXetykF2gH8g=="
         },
         "spicets@0.0.6": {
             "dependencies": [
@@ -2195,11 +2202,11 @@
         "supports-preserve-symlinks-flag@1.0.0": {
             "integrity": "sha512-ot0WnXS9fgdkgIcePe6RHNk1WA8+muPa6cSjeR3V8K27q9BB1rTE3R1p7Hv0z1ZyAc8s6Vvv8DIyWf681MAt0w=="
         },
-        "svg-path-commander@2.4.0": {
+        "svg-path-commander@2.4.4": {
             "dependencies": [
-                "@thednp/dommatrix@3.1.4"
+                "@thednp/dommatrix@3.1.7"
             ],
-            "integrity": "sha512-adcNMyhgdL+7Ruhwapx/c799NtNMk1+A3uyQYvg3H3biwBFaekhqvWx7iMB1RpYKMxlOdgu9OMhcvkWZsqHtbA=="
+            "integrity": "sha512-Tl2FyCuq16Wtr+D+pljVarhxsO2l3Sl2NFGkLEpiwcOzhmqwgKDKcJmNNx3iQKrzaqONsaHS+A143VTnKtFuFA=="
         },
         "svgson@5.3.1": {
             "dependencies": [
@@ -2239,25 +2246,25 @@
         "ts-interface-checker@0.1.13": {
             "integrity": "sha512-Y/arvbn+rrz3JCKl9C4kVNfTfSm2/mEp5FSz5EsZSANGPSlQrpRI5M4PKF+mJnE52jOO90PnPSc3Ur3bTQw0gA=="
         },
-        "tscircuit@0.0.3313": {
+        "tscircuit@0.0.3379": {
             "dependencies": [
                 "@dagrejs/dagre@2.0.4",
-                "@flatten-js/core@1.6.16",
+                "@flatten-js/core@1.7.0",
                 "@lume/kiwi@0.4.4",
                 "@resvg/resvg-js@2.6.2",
-                "@rollup/plugin-commonjs@29.1.0",
+                "@rollup/plugin-commonjs@29.1.2",
                 "@rollup/plugin-json@6.2.0",
-                "@rollup/plugin-node-resolve@16.0.3",
-                "@rollup/plugin-typescript@12.3.1",
+                "@rollup/plugin-node-resolve@16.1.0",
+                "@rollup/plugin-typescript@12.4.0",
                 "@tscircuit/alphabet@0.0.25",
-                "@tscircuit/capacity-autorouter@0.0.1165",
-                "@tscircuit/checks@0.0.284",
+                "@tscircuit/capacity-autorouter@0.0.1182",
+                "@tscircuit/checks@0.0.286",
                 "@tscircuit/circuit-json-util@0.0.137",
                 "@tscircuit/copper-pour-solver@0.0.74",
-                "@tscircuit/core@0.0.2499",
+                "@tscircuit/core@0.0.2548",
                 "@tscircuit/create-fdm-enclosure@0.0.6",
-                "@tscircuit/eval@0.0.1876",
-                "@tscircuit/fanout-solver@0.0.104",
+                "@tscircuit/eval@0.0.1898",
+                "@tscircuit/fanout-solver@0.0.108",
                 "@tscircuit/footprinter@0.0.451",
                 "@tscircuit/image-utils@0.0.8",
                 "@tscircuit/infer-cable-insertion-point@0.0.5",
@@ -2269,8 +2276,8 @@
                 "@tscircuit/miniflex@0.0.4",
                 "@tscircuit/modelprinter@0.0.37",
                 "@tscircuit/ngspice-spice-engine@0.0.30",
-                "@tscircuit/props@0.0.747",
-                "@tscircuit/runframe@0.0.3368",
+                "@tscircuit/props@0.0.754",
+                "@tscircuit/runframe@0.0.3400",
                 "@tscircuit/schematic-match-adapt@0.0.18",
                 "@tscircuit/simple-3d-svg@0.0.41",
                 "@tscircuit/solver-utils@0.0.16",
@@ -2285,13 +2292,13 @@
                 "circuit-json-to-pnp-csv@0.0.20",
                 "circuit-json-to-simple-3d@0.0.9",
                 "circuit-json-to-spice@0.0.52",
-                "circuit-json@0.0.564",
-                "circuit-to-svg@0.0.475",
+                "circuit-json@0.0.574",
+                "circuit-to-svg@0.0.477",
                 "comlink@4.4.2",
                 "connectivity-map@1.0.1",
                 "css-select@5.1.0",
                 "debug@4.4.3",
-                "flatbush@4.9.0",
+                "flatbush@4.10.0",
                 "format-si-unit@0.0.12",
                 "gl-matrix@3.4.4",
                 "graphics-debug@0.0.99",
@@ -2306,29 +2313,29 @@
                 "react-dom@19.1.0",
                 "react@19.1.0",
                 "rollup-plugin-dts@6.5.1",
-                "rollup@4.70.0",
+                "rollup@4.71.1",
                 "s-expression@3.1.1",
-                "schematic-symbols@0.0.251",
+                "schematic-symbols@0.0.252",
                 "spicets@0.0.6",
                 "spicey@0.0.14",
                 "sucrase@3.35.1",
-                "svg-path-commander@2.4.0",
+                "svg-path-commander@2.4.4",
                 "transformation-matrix@2.16.1",
                 "tslib@2.9.1",
                 "typescript@5.9.3",
                 "zod@3.25.76"
             ],
-            "integrity": "sha512-lhd3Jexo9xIViI2CRJTbgw1tJDfIqkCisteDFhHEpvekpQfUkmqkvXHoeePOb2bzP4BT9hXkRLYBtemAztuTYg=="
+            "integrity": "sha512-ZGRUDqr2j97OKWB1wJ1ZZ1KB0A1T/MKnGYf+Nj45XI5fyUtDTsxFER12hbXyXtUlV4c0T965YifWTmziYsvGpQ=="
         },
         "tslib@2.9.1": {
             "integrity": "sha512-a4Ux9VKuIMHsOS7ENbEq6hK2ZGYIT27Rtl0E4eD9KqwxhKiQeMZE/9xb3IdYwWaSOyIBQLExhQgXDTYoiCxnWA=="
         },
-        "tsx@4.23.15": {
+        "tsx@4.23.16": {
             "dependencies": [
                 "esbuild@0.28.2",
                 "fsevents@2.3.3"
             ],
-            "integrity": "sha512-Yiex1Ovn8z2xPpOWckIiysV1SSyRMY9BkLF++q0yKiDxCqRhosKfMg3janKkiLBwZ5c/YryloKwGZcrEmtwxKw=="
+            "integrity": "sha512-AdAQF29QXfohymtFo7DAJVTfkiWrfPNVxlfs0vrS9Sly/FZfPBJRG308k51LNHY6lxPCdjIlxKwCGVY2kyqmKA=="
         },
         "typescript@5.9.3": {
             "integrity": "sha512-jl1vZzPDinLr9eUt3J/t7V6FgNEw9QjvBPdysz9KfQDD41fQrC2Y4vKQdiaUpFT4bXlb1RHhLpp8wtm6M5TgSw=="
@@ -2342,6 +2349,9 @@
                 "transformation-matrix@3.1.0"
             ],
             "integrity": "sha512-Ng938MFw/1kmxqQYORBIzC50KAekVLLtY3aepGbrzHehoNvbE75afOo3APxGk+kR3cVKKc3H8fW6vjbNY5J5tw=="
+        },
+        "wicked-good-xpath@1.3.0": {
+            "integrity": "sha512-Gd9+TUn5nXdwj/hFsPVx5cuHHiF5Bwuc30jZ4+ronF1qHK5O7HD0sgmXWSEgwKquT3ClLoKPVbO6qGwVwLzvAw=="
         },
         "xml-lexer@0.2.2": {
             "dependencies": [
@@ -2364,58 +2374,58 @@
         }
     },
     "top_level": {
-        "@flatten-js/core": "@flatten-js/core@1.6.16",
+        "@flatten-js/core": "@flatten-js/core@1.7.1",
         "@resvg/resvg-js": "@resvg/resvg-js@2.6.2",
         "@resvg/resvg-wasm": "@resvg/resvg-wasm@2.6.2",
-        "@rollup/plugin-commonjs": "@rollup/plugin-commonjs@29.1.0",
+        "@rollup/plugin-commonjs": "@rollup/plugin-commonjs@29.1.2",
         "@rollup/plugin-json": "@rollup/plugin-json@6.2.0",
-        "@rollup/plugin-node-resolve": "@rollup/plugin-node-resolve@16.0.3",
+        "@rollup/plugin-node-resolve": "@rollup/plugin-node-resolve@16.1.0",
         "@tscircuit/alphabet": "@tscircuit/alphabet@0.0.27",
-        "@tscircuit/checks": "@tscircuit/checks@0.0.286",
+        "@tscircuit/checks": "@tscircuit/checks@0.0.287",
         "@tscircuit/circuit-json-util": "@tscircuit/circuit-json-util@0.0.137",
         "@tscircuit/cli": "@tscircuit/cli@0.1.2490",
         "@tscircuit/copper-pour-solver": "@tscircuit/copper-pour-solver@0.0.75",
-        "@tscircuit/eval": "@tscircuit/eval@0.0.1878",
+        "@tscircuit/eval": "@tscircuit/eval@0.0.1898",
         "@tscircuit/footprinter": "@tscircuit/footprinter@0.0.452",
         "@tscircuit/image-utils": "@tscircuit/image-utils@0.0.10",
         "@tscircuit/infer-cable-insertion-point": "@tscircuit/infer-cable-insertion-point@0.0.5",
-        "@tscircuit/krt-wasm": "@tscircuit/krt-wasm@0.1.10",
+        "@tscircuit/krt-wasm": "@tscircuit/krt-wasm@0.1.12",
         "@tscircuit/manifold-2d": "@tscircuit/manifold-2d@0.0.8",
         "@tscircuit/math-utils": "@tscircuit/math-utils@0.0.39",
         "@tscircuit/miniflex": "@tscircuit/miniflex@0.0.4",
         "@tscircuit/mm": "@tscircuit/mm@0.0.9",
-        "@tscircuit/props": "@tscircuit/props@0.0.748",
+        "@tscircuit/props": "@tscircuit/props@0.0.755",
         "@tscircuit/solver-utils": "@tscircuit/solver-utils@0.0.25",
         "@tscircuit/soup-util": "@tscircuit/soup-util@0.0.41",
         "calculate-elbow": "calculate-elbow@0.0.13",
         "calculate-packing": "calculate-packing@0.0.90",
-        "circuit-json": "circuit-json@0.0.565",
+        "circuit-json": "circuit-json@0.0.574",
         "circuit-json-to-connectivity-map": "circuit-json-to-connectivity-map@0.0.38",
         "circuit-json-to-gltf": "circuit-json-to-gltf@0.0.169",
         "circuit-json-to-spice": "circuit-json-to-spice@0.0.53",
-        "circuit-to-svg": "circuit-to-svg@0.0.475",
+        "circuit-to-svg": "circuit-to-svg@0.0.481",
         "comlink": "comlink@4.4.2",
         "debug": "debug@4.4.3",
-        "earcut": "earcut@3.2.4",
-        "flatbush": "flatbush@4.9.0",
+        "earcut": "earcut@3.2.5",
+        "flatbush": "flatbush@4.10.0",
         "format-si-unit": "format-si-unit@0.0.14",
         "gl-matrix": "gl-matrix@3.4.4",
         "graphics-debug": "graphics-debug@0.0.101",
         "jscad-planner": "jscad-planner@0.0.21",
-        "kicad-to-circuit-json": "kicad-to-circuit-json@0.0.170",
-        "kicadts": "kicadts@0.0.66",
+        "kicad-to-circuit-json": "kicad-to-circuit-json@0.0.172",
+        "kicadts": "kicadts@0.0.67",
         "minicssgrid": "minicssgrid@0.0.9",
         "nanoid": "nanoid@6.0.2",
         "performance-now": "performance-now@2.1.0",
         "react": "react@19.1.0",
-        "rollup": "rollup@4.70.0",
-        "schematic-symbols": "schematic-symbols@0.0.251",
+        "rollup": "rollup@4.71.1",
+        "schematic-symbols": "schematic-symbols@0.0.252",
         "spicey": "spicey@0.0.14",
         "sucrase": "sucrase@3.35.1",
         "transformation-matrix": "transformation-matrix@3.1.0",
-        "tscircuit": "tscircuit@0.0.3313",
+        "tscircuit": "tscircuit@0.0.3379",
         "tslib": "tslib@2.9.1",
-        "tsx": "tsx@4.23.15",
+        "tsx": "tsx@4.23.16",
         "typescript": "typescript@5.9.3",
         "zod": "zod@3.25.76"
     }
