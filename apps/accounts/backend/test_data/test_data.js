@@ -1,19 +1,13 @@
 import LogFactory from "#bzd/nodejs/core/log.js";
 import ExceptionFactory from "#bzd/nodejs/core/exception.js";
-import {
-	scopeSelfBasicRead,
-	scopeSelfSubscriptionsRead,
-	scopeAdminApplications,
-} from "#bzd/apps/accounts/backend/users/scopes.js";
 import { PaymentRecurrency } from "#bzd/nodejs/payment/payment.js";
 
 const Log = LogFactory("test", "data");
 const Exception = ExceptionFactory("test", "data");
 
 export default class TestData {
-	constructor(users, applications, payment) {
+	constructor(users, payment) {
 		this.users = users;
-		this.applications = applications;
 		this.payment = payment;
 		this.adminEmail = "admin@admin.com";
 	}
@@ -35,10 +29,6 @@ export default class TestData {
 			};
 		}
 		await this.users.applyUsers(users);
-
-		await this.applications.create("localhost", "http://localhost:8081/", [scopeSelfBasicRead]);
-		await this.applications.create("artifacts", "http://localhost:8081/", [scopeSelfBasicRead, scopeAdminApplications]);
-		await this.applications.create("screen-recorder", "http://localhost:8081/", [scopeSelfSubscriptionsRead]);
 	}
 
 	async run() {

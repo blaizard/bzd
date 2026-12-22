@@ -16,6 +16,7 @@ import TokenInfo from "#bzd/apps/accounts/backend/users/token.js";
 import TestData from "#bzd/apps/accounts/backend/test_data/test_data.js";
 import { configUrl } from "#bzd/apps/accounts/config_nodejs.js";
 import {
+	configApplications,
 	configKvs,
 	configEmail,
 	configGoogleCaptchaSecretKey,
@@ -69,7 +70,7 @@ const Log = LogFactory("backend");
 	await users.applyUsers(configUsers());
 
 	// Applications
-	const applications = new Applications(keyValueStore);
+	const applications = new Applications(configApplications());
 
 	// Rate limiting
 	let refreshLimiter;
@@ -338,7 +339,7 @@ const Log = LogFactory("backend");
 	// ---- tests data ----
 
 	if (program.opts().testData) {
-		const testData = new TestData(users, applications, payment);
+		const testData = new TestData(users, payment);
 		await testData.install();
 		await testData.run();
 		// This allows http and https interoperability.

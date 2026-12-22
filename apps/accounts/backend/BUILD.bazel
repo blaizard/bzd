@@ -19,6 +19,7 @@ bzd_nodejs_config(
     name = "config_nodejs",
     config = ":config",
     expose = {
+        "applications": "configApplications",
         "email": "configEmail",
         "googleCaptchaSecretKey": "configGoogleCaptchaSecretKey",
         "idp": "configIdp",

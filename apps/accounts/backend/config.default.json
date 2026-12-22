@@ -1,4 +1,25 @@
 {
+    "applications": {
+        "artifacts": {
+            "redirect": "http://localhost:8081/",
+            "scopes": [
+                "/self/basic/r",
+                "/applications"
+            ]
+        },
+        "localhost": {
+            "redirect": "http://localhost:8081/",
+            "scopes": [
+                "/self/basic/r"
+            ]
+        },
+        "screen-recorder": {
+            "redirect": "http://localhost:8081/",
+            "scopes": [
+                "/self/subscriptions/r"
+            ]
+        }
+    },
     "email": {
         "from": "hello@dummy.com",
         "type": "stub"
