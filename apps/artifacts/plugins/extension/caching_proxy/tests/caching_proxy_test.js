@@ -1,10 +1,13 @@
+import { createHash } from "crypto";
+import Http from "http";
+
 import ExceptionFactory, { ExceptionPrecondition } from "#bzd/nodejs/core/exception.js";
 import Plugin from "#bzd/apps/artifacts/plugins/storage/backend.js";
 import PluginTester from "#bzd/apps/artifacts/backend/plugin_tester.js";
 
 const Exception = ExceptionFactory("test", "caching-proxy");
 
-describe("CachingProxy SSRF", () => {
+describe("CachingProxy", () => {
 	let tester;
 
 	afterEach(async () => {
@@ -111,5 +114,43 @@ describe("CachingProxy SSRF", () => {
 			);
 		}
 		Exception.assert(response === null || response.status !== 400, "The allow-listed target must not return 400.");
+	});
+
+	it("replaces a corrupt cached entry", async () => {
+		const server = Http.createServer((_, response) => {
+			response.writeHead(200, { "Content-Type": "text/plain" });
+			response.end("fresh");
+		});
+		await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+		const port = server.address().port;
+		try {
+			const url = `http://127.0.0.1:${port}/`;
+			const cacheKey = createHash("md5").update(url).digest("hex").slice(0, 32);
+			tester = new PluginTester();
+			tester.register("cache", Plugin, {
+				storage: {
+					type: "memory",
+					data: {
+						[`127.0.0.1-${port}`]: {
+							[cacheKey]: "",
+						},
+					},
+					write: true,
+				},
+				cachingProxy: {
+					allowList: [`127.0.0.1:${port}`],
+				},
+			});
+			await tester.start();
+
+			const response = await tester.send("cache", "get", `/@caching-proxy/http/127.0.0.1:${port}/`, {});
+			Exception.assertEqual(response.status, 200);
+			Exception.assertEqual(response.data, "fresh");
+		} finally {
+			await new Promise((resolve) => {
+				server.close(resolve);
+				server.closeAllConnections?.();
+			});
+		}
 	});
 });

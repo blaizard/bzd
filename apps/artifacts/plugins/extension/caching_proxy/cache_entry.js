@@ -1,4 +1,6 @@
-import { Transform, Readable } from "stream";
+import { Readable } from "stream";
+
+export class CacheEntryError extends Error {}
 
 // Store/read an entry on/from disk with the following format:
 // - 4-byte length metadata
@@ -22,56 +24,46 @@ export function buildCacheEntryStream(metadata, readStream) {
 	);
 }
 
-export class CacheEntryReader extends Transform {
-	constructor(onMetadata) {
-		super();
-		this.phase = "length";
-		this.buffer = Buffer.alloc(0);
-		this.metaLen = 0;
-		this.onMetadata = onMetadata;
-	}
-
-	_transform(chunk, _enc, cb) {
-		// Pass-through
-		if (this.phase == "body") {
-			this.push(chunk);
-			return cb();
+export async function readCacheEntry(readStream) {
+	const iterator = readStream[Symbol.asyncIterator]();
+	let buffer = Buffer.alloc(0);
+	while (true) {
+		const { value, done } = await iterator.next();
+		if (done) {
+			throw new CacheEntryError("Truncated cache entry");
 		}
-
-		this.buffer = Buffer.concat([this.buffer, chunk]);
-
-		if (this.phase == "length" && this.buffer.length >= 4) {
-			this.metaLen = this.buffer.readUInt32BE(0);
-			this.buffer = this.buffer.slice(4);
-			this.phase = "meta";
+		buffer = Buffer.concat([buffer, value]);
+		if (buffer.length < 4) {
+			continue;
 		}
-
-		if (this.phase == "meta" && this.buffer.length >= this.metaLen) {
-			const metaBuf = this.buffer.slice(0, this.metaLen);
-			const rest = this.buffer.slice(this.metaLen);
-
-			let meta;
-			try {
-				meta = JSON.parse(metaBuf.toString("utf8"));
-			} catch (e) {
-				return cb(new Error("Corrupt metadata: " + e.message));
-			}
-
-			this.onMetadata(meta);
-			this.buffer = Buffer.alloc(0);
-			this.phase = "body";
-
-			if (rest.length > 0) {
-				this.push(rest);
-			}
+		const metadataLength = buffer.readUInt32BE(0);
+		const bodyOffset = 4 + metadataLength;
+		if (buffer.length < bodyOffset) {
+			continue;
 		}
-		cb();
-	}
-
-	_flush(cb) {
-		if (this.phase != "body") {
-			return cb(new Error("Truncated cache entry"));
+		let metadata;
+		try {
+			metadata = JSON.parse(buffer.subarray(4, bodyOffset).toString("utf8"));
+		} catch (e) {
+			readStream.destroy();
+			throw new CacheEntryError("Corrupt metadata: " + e.message);
 		}
-		cb();
+		const remaining = buffer.subarray(bodyOffset);
+		const bodyStream = Readable.from(
+			(async function* () {
+				if (remaining.length > 0) {
+					yield remaining;
+				}
+				while (true) {
+					const { value, done } = await iterator.next();
+					if (done) {
+						return;
+					}
+					yield value;
+				}
+			})(),
+		);
+		bodyStream.on("close", () => readStream.destroy());
+		return { metadata, bodyStream };
 	}
 }

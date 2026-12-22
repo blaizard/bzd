@@ -6,7 +6,8 @@ import { HttpClient } from "#bzd/nodejs/core/http/client.js";
 import { assertUrlSafe } from "#bzd/nodejs/core/http/client/ssrf.js";
 import {
 	buildCacheEntryStream,
-	CacheEntryReader,
+	CacheEntryError,
+	readCacheEntry,
 } from "#bzd/apps/artifacts/plugins/extension/caching_proxy/cache_entry.js";
 import { teeReadStream } from "#bzd/nodejs/core/stream.js";
 import Permissions from "#bzd/nodejs/db/storage/permissions.js";
@@ -101,6 +102,10 @@ async function fetchFile(context, url, headers, allowList) {
 
 function sendErrorFromException(context, url, error) {
 	const message = "Error while fetching " + url + ": " + error.message;
+	if (context.isResponseSent()) {
+		Log.warning("Response already sent to client; {}", message);
+		return;
+	}
 	try {
 		context.sendStatus(500, message);
 	} catch (e) {
@@ -165,65 +170,64 @@ export default function extensionCachingProxy(plugin, options, provider, endpoin
 
 		try {
 			const readStream = await storage.read(pathList);
+			const { metadata, bodyStream } = await readCacheEntry(readStream);
+			sendMetadata(context, metadata);
 			globalMetadataUpdate[pathList.join("/")] = Date.now();
-			const transform = new CacheEntryReader((metadata) => {
-				sendMetadata(context, metadata);
-			});
-			await context.sendStream(readStream, transform);
+			await context.sendStream(bodyStream);
+			return;
 		} catch (e) {
-			// If the file does not exist.
-			if (e instanceof FileNotFoundError) {
-				const [metadata, readStream] = await fetchFile(context, url, headersRequest, allowList);
-				if (metadata.status < 200 || metadata.status >= 300) {
-					Log.warning("Fetching {} failed with HTTP code {}, ignoring.", url, metadata.status);
-					try {
-						await context.sendStream(readStream);
-					} catch (e) {
-						sendErrorFromException(context, url, e);
-					}
-				} else {
-					// Fetch a local copy and save it to the storage.
-					const maybeLock = await plugin.locks.tryLock(pathList.join("/"));
-					if (maybeLock) {
-						Log.info("Fetching {} {}", url, metadata.status);
-						const temporaryPath = pathList.with(-1, "." + pathList.at(-1) + ".temp");
-						const [streamSend, streamWrite] = teeReadStream(readStream);
-						const promiseSend = context.sendStream(streamSend);
-						const promiseWrite = storage.write(
-							temporaryPath,
-							buildCacheEntryStream(metadata, streamWrite),
-							/*mkdir*/ true,
-						);
-						try {
-							await Promise.all([promiseSend, promiseWrite]);
-							await storage.move(temporaryPath, pathList);
-							globalMetadataUpdate[pathList.join("/")] = Date.now();
-						} catch (e) {
-							// Destroy all the pipes first.
-							readStream.destroy();
-							streamSend.destroy();
-							streamWrite.destroy();
-							// Prevent Unhandled Promise Rejections.
-							await Promise.all([promiseSend.catch(() => {}), promiseWrite.catch(() => {})]);
-							// Only after cleanup, delete the files and report the error.
-							await storage.tryDelete(temporaryPath);
-							await storage.tryDelete(pathList);
-							sendErrorFromException(context, url, e);
-						} finally {
-							await maybeLock.unlock();
-						}
-					}
-					// If the file is already being fetched.
-					else {
-						try {
-							await context.sendStream(readStream);
-						} catch (e) {
-							sendErrorFromException(context, url, e);
-						}
-					}
-				}
-			} else {
+			if (e instanceof CacheEntryError) {
+				Log.warning("Removing corrupt cache entry for {}: {}", url, e.message);
+				await storage.tryDelete(pathList);
+			} else if (!(e instanceof FileNotFoundError)) {
 				sendErrorFromException(context, url, e);
+				return;
+			}
+		}
+
+		const [metadata, readStream] = await fetchFile(context, url, headersRequest, allowList);
+		if (metadata.status < 200 || metadata.status >= 300) {
+			Log.warning("Fetching {} failed with HTTP code {}, ignoring.", url, metadata.status);
+			try {
+				await context.sendStream(readStream);
+			} catch (e) {
+				sendErrorFromException(context, url, e);
+			}
+		} else {
+			// Fetch a local copy and save it to the storage.
+			const maybeLock = await plugin.locks.tryLock(pathList.join("/"));
+			if (maybeLock) {
+				Log.info("Fetching {} {}", url, metadata.status);
+				const temporaryPath = pathList.with(-1, "." + pathList.at(-1) + ".temp");
+				const [streamSend, streamWrite] = teeReadStream(readStream);
+				const promiseSend = context.sendStream(streamSend);
+				const promiseWrite = storage.write(temporaryPath, buildCacheEntryStream(metadata, streamWrite), /*mkdir*/ true);
+				try {
+					await Promise.all([promiseSend, promiseWrite]);
+					await storage.move(temporaryPath, pathList);
+					globalMetadataUpdate[pathList.join("/")] = Date.now();
+				} catch (e) {
+					// Destroy all the pipes first.
+					readStream.destroy();
+					streamSend.destroy();
+					streamWrite.destroy();
+					// Prevent Unhandled Promise Rejections.
+					await Promise.all([promiseSend.catch(() => {}), promiseWrite.catch(() => {})]);
+					// Only after cleanup, delete the files and report the error.
+					await storage.tryDelete(temporaryPath);
+					await storage.tryDelete(pathList);
+					sendErrorFromException(context, url, e);
+				} finally {
+					await maybeLock.unlock();
+				}
+			}
+			// If the file is already being fetched.
+			else {
+				try {
+					await context.sendStream(readStream);
+				} catch (e) {
+					sendErrorFromException(context, url, e);
+				}
 			}
 		}
 	});
