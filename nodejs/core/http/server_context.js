@@ -168,7 +168,7 @@ export class HttpServerContext extends HttpServerContextCommon {
 	}
 
 	isResponseSent() {
-		return this.response.headersSent || this.response.writableEnded;
+		return this.response.headersSent || this.response.writableEnded || this.response.destroyed;
 	}
 
 	getBody() {
