@@ -82,6 +82,7 @@ const Log = LogFactory("backend");
 		async (context, identity, query = {}) => {
 			const user = await users.resolveIdentity(identity);
 			if (user === null) {
+				Log.warning("Unknown identity: {:?}", identity);
 				throw backend.authentication.httpErrorUnauthorized(/*requestAuthentication*/ false);
 			}
 			await backend.authentication.loginWithVerifiedIdentity(
