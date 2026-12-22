@@ -33,9 +33,7 @@ export default class Applications {
 	}
 
 	async dump() {
-		return Object.fromEntries(
-			Object.entries(this.applications).map(([uid, application]) => [uid, application.data()]),
-		);
+		return Object.fromEntries(Object.entries(this.applications).map(([uid, application]) => [uid, application.data()]));
 	}
 
 	installRest(api) {
