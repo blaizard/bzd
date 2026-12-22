@@ -143,6 +143,18 @@ export default class StorageDisk extends Storage {
 		return copyStream(writeStream, readStream);
 	}
 
+	async _moveImpl(sourcePathList, destinationPathList, mkdir) {
+		if (mkdir) {
+			await this.mkdir(destinationPathList.slice(0, -1));
+		}
+		const sourcePath = await this._getFullPath(sourcePathList);
+		if (!(await this.options.fs.exists(sourcePath))) {
+			throw new FileNotFoundError(sourcePath);
+		}
+		const destinationPath = await this._getFullPath(destinationPathList);
+		await this.options.fs.move(sourcePath, destinationPath);
+	}
+
 	async _deleteImpl(pathList) {
 		const path = await this._getFullPath(pathList);
 		if (!(await this.options.fs.exists(path))) {

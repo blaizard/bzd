@@ -338,6 +338,18 @@ export default class FileSystem {
 		return new Stats(entry);
 	}
 
+	/// Rename/move a file from one path to another.
+	async move(pathFrom, pathTo) {
+		await this.options.wait();
+		const from = Pathlib.path(pathFrom);
+		const to = Pathlib.path(pathTo);
+		const fromParent = this._toEntry(from.parent, _Policy.mustExists | _Policy.directory);
+		Exception.assert(from.name in fromParent.children, "The file '{}' doesn't exists.", pathFrom);
+		const toParent = this._toEntry(to.parent, _Policy.mustExists | _Policy.directory);
+		toParent.children[to.name] = fromParent.children[from.name];
+		delete fromParent.children[from.name];
+	}
+
 	/// Delete a file
 	async unlink(path) {
 		await this.options.wait();

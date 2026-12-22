@@ -61,6 +61,16 @@ describe("StorageDisk", () => {
 		});
 	});
 
+	describe("move", () => {
+		it("moves a file within the storage root", async () => {
+			const storage = await StorageDisk.make("root", { fs: new Filesystem(), write: true });
+			await storage.writeFromChunk(["source.txt"], "content");
+			await storage.move(["source.txt"], ["destination.txt"]);
+			Exception.assertEqual(await storage.is(["source.txt"]), false);
+			Exception.assertEqual(await storage.readToString(["destination.txt"]), "content");
+		});
+	});
+
 	describe("symlink escape prevention", () => {
 		let storage = null;
 

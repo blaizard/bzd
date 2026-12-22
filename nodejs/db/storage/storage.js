@@ -152,6 +152,10 @@ export class Storage extends AsyncInitialize {
 
 	/// Move a file to the given destination.
 	async move(source, destination, mkdir = false) {
+		Exception.assert(this.writeAccess === true, "This storage doesn't have write access.");
+		if (typeof this._moveImpl == "function") {
+			return this._moveImpl(toPathList(source), toPathList(destination), mkdir);
+		}
 		await this.copy(source, destination, mkdir);
 		return this.delete(source);
 	}
