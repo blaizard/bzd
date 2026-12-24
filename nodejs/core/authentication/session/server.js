@@ -49,8 +49,6 @@ export default class SessionAuthenticationServer extends AuthenticationServer {
 			tokenAccessExpiresIn: 5 * 60,
 			// Reuse a token that has x seconds left.
 			tokenAccessExpiresInReuse: 60,
-			// Time in seconds after which the SSO refresh token will expire.
-			tokenRefreshSSOExpiresIn: 2 * 60,
 			// Time in seconds after which the refresh token will expire.
 			tokenRefreshShortTermExpiresIn: 30 * 60,
 			// Time in seconds after which the refresh token will expire.
@@ -210,10 +208,12 @@ export default class SessionAuthenticationServer extends AuthenticationServer {
 		return await this._issueSession(context, new Session(uid, scopes), identifier, persistent);
 	}
 
+	_getRefreshTokenTimeout(persistent) {
+		return persistent ? this.options.tokenRefreshLongTermExpiresIn : this.options.tokenRefreshShortTermExpiresIn;
+	}
+
 	async _issueSession(context, session, identifier, persistent) {
-		const timeoutS = persistent
-			? this.options.tokenRefreshLongTermExpiresIn
-			: this.options.tokenRefreshShortTermExpiresIn;
+		const timeoutS = this._getRefreshTokenTimeout(persistent);
 		const refreshToken = await this._makeRefreshToken(identifier, session, timeoutS);
 
 		context.setCookie(
@@ -236,8 +236,8 @@ export default class SessionAuthenticationServer extends AuthenticationServer {
 		return accessToken;
 	}
 
-	async _makeSSOTokenImpl(identifier, session) {
-		return await this._makeRefreshToken(identifier, session, this.options.tokenRefreshSSOExpiresIn);
+	async _makeSSOTokenImpl(identifier, session, persistent) {
+		return await this._makeRefreshToken(identifier, session, this._getRefreshTokenTimeout(persistent));
 	}
 
 	async _makeRefreshToken(identifier, session, timeoutS) {

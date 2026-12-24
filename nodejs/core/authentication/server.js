@@ -79,10 +79,11 @@ export default class AuthenticationServer {
 	/// \param identifier The identifier name associated with this session.
 	/// \param session The current session.
 	/// \param scopes The scopes requested.
-	async makeSSOToken(identifier, session, scopes) {
+	/// \param persistent If the connection should be persistent or not.
+	async makeSSOToken(identifier, session, scopes, persistent = false) {
 		Exception.assertPreconditionResult(session.getScopes().checkValid(scopes));
 		const ssoSession = new Session(session.getUid(), scopes);
-		return await this._makeSSOTokenImpl(identifier, ssoSession);
+		return await this._makeSSOTokenImpl(identifier, ssoSession, persistent);
 	}
 
 	/// Preload an application token.

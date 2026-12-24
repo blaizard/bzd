@@ -86,7 +86,7 @@ class RouterManager {
 		this.path = Path.makeFromLocation(this.options.hash);
 		this.fallback = null;
 		this.uid = 0;
-		this.updateState(getQueryAsDict());
+		this.updateState(getQueryAsDict(), /*preserveHash*/ true);
 		this.installPlugins(...this.options.plugins);
 	}
 
@@ -183,7 +183,7 @@ class RouterManager {
 		delete this.routers[uid];
 	}
 
-	updateState(query) {
+	updateState(query, preserveHash = false) {
 		// Update the url
 		const queryStr = Object.keys(query).length
 			? "?" +
@@ -192,7 +192,7 @@ class RouterManager {
 					.join("&")
 			: "";
 		const state = this.options.hash ? queryStr + "#" + this.path.route : this.path.route + queryStr;
-		history.pushState(null, null, state);
+		history.pushState(null, null, !this.options.hash && preserveHash ? state + window.location.hash : state);
 
 		// Call the hook.
 		this.options.onRouteUpdate(this.path.route);

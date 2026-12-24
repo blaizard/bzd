@@ -85,6 +85,35 @@ describe("SessionAuthenticationServer", () => {
 		});
 	});
 
+	describe("makeSSOToken", () => {
+		it("uses the short-term timeout by default and the long-term timeout when persistent", async () => {
+			const saved = [];
+			const server = new SessionAuthenticationServer({
+				saveRefreshToken: async (session, hash, timeoutS, identifier, rolling) => {
+					saved.push({
+						identifier: identifier,
+						rolling: rolling,
+						timeoutS: timeoutS,
+					});
+				},
+				removeRefreshToken: async () => {},
+			});
+			const session = new Session("uid-sso", ["/self/basic/r"]);
+			const token = await server.makeSSOToken("artifacts", session, ["/self/basic/r"]);
+			await server.makeSSOToken("artifacts", session, ["/self/basic/r"], /*persistent*/ true);
+			Exception.assert(token.startsWith("uid-sso_"), "The token must contain the uid, got: {}", token);
+			Exception.assertEqual(saved.length, 2);
+			Exception.assertEqual(saved[0].identifier, "artifacts");
+			Exception.assertEqual(saved[0].rolling, true);
+			Exception.assertEqual(saved[0].timeoutS, server.options.tokenRefreshShortTermExpiresIn);
+			Exception.assert(
+				saved[0].timeoutS > server.options.tokenAccessExpiresIn,
+				"The SSO token timeout must exceed the access token timeout.",
+			);
+			Exception.assertEqual(saved[1].timeoutS, server.options.tokenRefreshLongTermExpiresIn);
+		});
+	});
+
 	describe("refresh", () => {
 		it("sets the access_token cookie when the refresh token comes from the request", async () => {
 			const server = new SessionAuthenticationServer({
