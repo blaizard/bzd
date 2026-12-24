@@ -8,15 +8,19 @@
 				<th>Status</th>
 				<th>Duration</th>
 				<th>Arguments</th>
-				<th></th>
+				<th v-if="$authentication.isAuthenticated"></th>
 			</tr>
-			<tr v-for="(info, jobId) in jobs" class="job" @click="goToJob(jobId)">
+			<tr
+				v-for="(info, jobId) in jobs"
+				:class="['job', { interactive: $authentication.isAuthenticated }]"
+				@click="handleRowClick(jobId)"
+			>
 				<td class="job-id">{{ jobId }}</td>
 				<td class="type">{{ info.type }}</td>
 				<td class="status">{{ getStatus(info) }}</td>
 				<td class="duration">{{ getDuration(info.timestampStart, info.timestampStop) }}</td>
 				<td class="args">{{ info.args ? info.args.join(" ") : "" }}</td>
-				<td class="actions">
+				<td v-if="$authentication.isAuthenticated" class="actions">
 					<a
 						v-if="isStartManually(jobId)"
 						@click.stop="start(jobId)"
@@ -36,14 +40,16 @@
 			</tr>
 		</table>
 
-		<h1>Create a new job</h1>
-		<Form
-			v-loading="loading"
-			v-model="value"
-			:description="formDescription"
-			@submit="handleSubmitInputs"
-			:all="true"
-		></Form>
+		<template v-if="$authentication.isAuthenticated">
+			<h1>Create a new job</h1>
+			<Form
+				v-loading="loading"
+				v-model="value"
+				:description="formDescription"
+				@submit="handleSubmitInputs"
+				:all="true"
+			></Form>
+		</template>
 	</div>
 </template>
 
@@ -70,7 +76,20 @@
 			tooltip: DirectiveTooltip,
 		},
 		mounted() {
-			this.fetchJobsSchema().then(() => this.fetchJobs());
+			this.fetchJobs();
+		},
+		watch: {
+			"$authentication.isAuthenticated": {
+				handler(isAuthenticated) {
+					if (isAuthenticated) {
+						this.fetchJobsSchema();
+					} else {
+						this.schema = {};
+						this.value = {};
+					}
+				},
+				immediate: true,
+			},
 		},
 		beforeUnmount() {
 			clearTimeout(this.instanceTimeout);
@@ -171,6 +190,11 @@
 				});
 				delete this.jobs[id];
 			},
+			handleRowClick(id) {
+				if (this.$authentication.isAuthenticated) {
+					this.goToJob(id);
+				}
+			},
 			goToJob(id) {
 				this.$router.dispatch("/job/" + id);
 				this.value = {};
@@ -201,9 +225,11 @@
 <style lang="scss" scoped>
 	.jobs {
 		.job {
-			&:hover {
-				background-color: #eee;
-				cursor: pointer;
+			&.interactive {
+				&:hover {
+					background-color: #eee;
+					cursor: pointer;
+				}
 			}
 			.actions {
 				width: 0;

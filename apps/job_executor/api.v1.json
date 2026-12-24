@@ -84,7 +84,6 @@
         },
         "/jobs": {
             "get": {
-                "authentication": [],
                 "documentation": "Get the list of jobs.",
                 "response": {
                     "type": "json",
