@@ -2,7 +2,7 @@ import Crypto from "crypto";
 import Jwt from "jsonwebtoken";
 
 import { HttpClient } from "#bzd/nodejs/core/http/client.js";
-import ExceptionFactory from "#bzd/nodejs/core/exception.js";
+import ExceptionFactory, { ExceptionPrecondition } from "#bzd/nodejs/core/exception.js";
 import LogFactory from "#bzd/nodejs/core/log.js";
 import ValidationSchema from "#bzd/nodejs/core/validation_schema.js";
 
@@ -262,17 +262,19 @@ export default class OidcAuthentication {
 		rest.handle("get", this.callbackPath_, async function () {
 			const context = this;
 			try {
-				let flow;
-				try {
-					flow = Jwt.verify(context.getCookie(authentication.flowCookie_, null), authentication.options.clientSecret, {
-						algorithms: ["HS256"],
-					});
-				} catch {
-					Exception.errorPrecondition("Invalid OIDC flow cookie.");
-				}
-				context.deleteCookie(authentication.flowCookie_, authentication._cookieOptions(context));
 				const error = context.getQuery("error", null, String);
 				Exception.assertPrecondition(!error, "OIDC authentication error: '{}'.", error);
+				const rawFlow = context.getCookie(authentication.flowCookie_, null);
+				Exception.assertPrecondition(rawFlow, "Missing OIDC flow cookie.");
+				let flow;
+				try {
+					flow = Jwt.verify(rawFlow, authentication.options.clientSecret, {
+						algorithms: ["HS256"],
+					});
+				} catch (e) {
+					Exception.errorPrecondition("Invalid OIDC flow cookie: {}", e.message);
+				}
+				context.deleteCookie(authentication.flowCookie_, authentication._cookieOptions(context));
 				const state = context.getQuery("state", "", String);
 				Exception.assertPrecondition(flow.state === state, "OIDC state mismatch.");
 				const identity = await authentication.exchangeCode({
@@ -283,7 +285,7 @@ export default class OidcAuthentication {
 				const redirectUrl = await authentication.options.onAuthenticated(context, identity, flow.query);
 				context.redirect(redirectUrl);
 			} catch (e) {
-				Log.warning("OIDC authentication failed: {}", e);
+				Log.warning("OIDC authentication failed: {}", e instanceof ExceptionPrecondition ? e.message : e);
 				context.deleteCookie(authentication.flowCookie_, authentication._cookieOptions(context));
 				context.sendStatus(401, "Unauthorized");
 			}

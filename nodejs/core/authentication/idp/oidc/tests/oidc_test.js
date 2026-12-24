@@ -379,6 +379,24 @@ describe("OidcAuthentication", () => {
 			Exception.assertEqual(callbackContext.getCookie("oidc_flow", null), null);
 		});
 
+		it("rejects a callback without a flow cookie", async () => {
+			const routes = makeRoutes();
+			const context = MockServerContext.make({
+				query: { state: "state", code: "code-123" },
+			});
+			await routes["get /auth/oidc/callback"].call(context);
+			Exception.assertEqual(context.response.status, 401);
+		});
+
+		it("rejects an error callback without a flow cookie", async () => {
+			const routes = makeRoutes();
+			const context = MockServerContext.make({
+				query: { error: "access_denied", state: "state" },
+			});
+			await routes["get /auth/oidc/callback"].call(context);
+			Exception.assertEqual(context.response.status, 401);
+		});
+
 		it("rejects a tampered flow cookie", async () => {
 			const routes = makeRoutes();
 			const context = MockServerContext.make({
