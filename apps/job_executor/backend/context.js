@@ -90,6 +90,13 @@ class ContextJob {
 		return [this.prefix_, "sandbox"];
 	}
 
+	/// Get the full path list for a given sandbox-relative path.
+	getSandboxPath(pathList) {
+		const path = pathlib.path(pathList);
+		Exception.assertPrecondition(!path.isAbsolute(), "The path '{}' must not be absolute.", pathList);
+		return [...this.getPrefixData(), ...path.normalize.parts];
+	}
+
 	/// Initialize the current job context.
 	async initialize() {
 		await this.context_.storage.mkdir(this.getPrefixData());
@@ -110,19 +117,19 @@ class ContextJob {
 	}
 
 	async metadata(pathList) {
-		return await this.context_.storage.metadata([...this.getPrefixData(), ...pathList]);
+		return await this.context_.storage.metadata(this.getSandboxPath(pathList));
 	}
 
 	async write(pathList, stream) {
-		return await this.context_.storage.write([...this.getPrefixData(), ...pathList], stream, /*mkdir*/ true);
+		return await this.context_.storage.write(this.getSandboxPath(pathList), stream, /*mkdir*/ true);
 	}
 
 	async read(pathList) {
-		return await this.context_.storage.read([...this.getPrefixData(), ...pathList]);
+		return await this.context_.storage.read(this.getSandboxPath(pathList));
 	}
 
 	async list(pathList, maxOrPaging, includeMetadata) {
-		return await this.context_.storage.list([...this.getPrefixData(), ...pathList], maxOrPaging, includeMetadata);
+		return await this.context_.storage.list(this.getSandboxPath(pathList), maxOrPaging, includeMetadata);
 	}
 }
 

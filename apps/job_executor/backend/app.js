@@ -361,13 +361,12 @@ const Log = LogFactory("backend");
 		async function (inputs) {
 			const contextJob = commands.getContext(inputs.id);
 			try {
-				const pathList = inputs.path.split("/");
-				const metadata = await contextJob.metadata(pathList);
+				const metadata = await contextJob.metadata(inputs.path);
 				if (metadata.size) {
 					this.setHeader("Content-Length", metadata.size);
 				}
 				this.setHeader("Content-Disposition", 'attachment; filename="' + encodeURI(metadata.name) + '"');
-				return await contextJob.read(pathList);
+				return await contextJob.read(inputs.path);
 			} catch (e) {
 				if (e instanceof FileNotFoundError) {
 					throw this.httpError(404, "Not Found");
