@@ -85,12 +85,13 @@ const Log = LogFactory("backend");
 				Log.warning("Unknown identity: {:?}", identity);
 				throw backend.authentication.httpErrorUnauthorized(/*requestAuthentication*/ false);
 			}
+			const persistent = query.persistent === "true";
 			await backend.authentication.loginWithVerifiedIdentity(
 				context,
 				user.getUid(),
 				user.getScopes().toList(),
 				type,
-				/*persistent*/ true,
+				persistent,
 			);
 			const redirectUrl = new URL(baseUrl + "/login");
 			if (query.application) {
@@ -99,6 +100,7 @@ const Log = LogFactory("backend");
 			if (query.redirect) {
 				redirectUrl.searchParams.set("redirect", query.redirect);
 			}
+			redirectUrl.searchParams.set("persistent", String(persistent));
 			return redirectUrl.href;
 		};
 	const authenticationIdps = Object.entries(configIdp()).map(([type, idpConfig]) =>
@@ -153,6 +155,10 @@ const Log = LogFactory("backend");
 			}
 			// If the token is expired
 			if (maybeToken.isExpired()) {
+				return false;
+			}
+			// Ensure the token does not carry scopes the user no longer has.
+			if (maybeUser.getScopes().checkValid(maybeToken.getScopes().toList()).hasError()) {
 				return false;
 			}
 
@@ -288,6 +294,7 @@ const Log = LogFactory("backend");
 			inputs.application,
 			session,
 			application.getScopes().toList(),
+			inputs.persistent === "true",
 		);
 
 		return {

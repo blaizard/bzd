@@ -36,9 +36,11 @@ export default class AccountsAuthenticationClient extends SessionAuthenticationC
 
 		// Check if login from a SSO token can be done.
 		const url = new URL(window.location.href);
-		const maybeSSOToken = url.searchParams.get("sso_token");
+		const hashParams = new URLSearchParams(url.hash.replace(/^#/, ""));
+		const maybeSSOToken = hashParams.get("sso_token");
 		if (maybeSSOToken) {
-			url.searchParams.delete("sso_token");
+			hashParams.delete("sso_token");
+			url.hash = hashParams.size ? hashParams.toString() : "";
 			window.history.replaceState({}, null, url.href);
 			rest.loginWithSSO(maybeSSOToken).catch((e) => Exception.error(e));
 		}

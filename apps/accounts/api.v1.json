@@ -44,7 +44,8 @@
                 "request": {
                     "type": "query",
                     "validation": {
-                        "application": "mandatory"
+                        "application": "mandatory",
+                        "persistent": ""
                     }
                 },
                 "response": {
