@@ -8,7 +8,6 @@
 			:class="{ 'view-log-nowrap': !wrap }"
 			ref="scrollContainer"
 			@scroll="handleScroll"
-			@mouseleave="onLogLeave"
 			v-loading="loading"
 		>
 			<table>
@@ -29,7 +28,7 @@
 						v-for="(line, index) in lines"
 						:key="index"
 						:class="[lineClass(line[1]), { 'view-log-line-hovered': hoveredIndex === index }]"
-						@mouseenter="onRowHover(line[0])"
+						@click="onRowClick(line[0])"
 					>
 						<td v-if="isLegacy(line[1])" colspan="5" class="view-log-message">{{ line[1] }}</td>
 						<template v-else>
@@ -137,11 +136,8 @@
 		},
 		emits: ["update:configuration", "fetch", "timestamp", "hover"],
 		methods: {
-			onRowHover(timestamp) {
+			onRowClick(timestamp) {
 				this.$emit("hover", timestamp);
-			},
-			onLogLeave() {
-				this.$emit("hover", null);
 			},
 			handleScroll() {
 				const container = this.$refs.scrollContainer;

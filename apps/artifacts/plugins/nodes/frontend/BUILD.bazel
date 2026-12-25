@@ -17,6 +17,7 @@ bzd_nodejs_library(
 bzd_nodejs_library(
     name = "view",
     srcs = [
+        "timeline_slider.vue",
         "view.vue",
         "view_dashboard.vue",
         "view_graph.vue",

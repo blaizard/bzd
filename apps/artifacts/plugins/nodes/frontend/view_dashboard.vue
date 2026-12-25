@@ -14,15 +14,13 @@
 		</div>
 		<Form :description="formDescription" v-model="options"></Form>
 		<div class="timeline" v-if="ready">
-			<input
-				class="timeline-slider"
-				type="range"
-				min="0"
-				:max="timelineMax"
-				step="1"
-				:value="timelinePosition"
-				@input="onTimelineInput"
-				aria-label="Current timestamp"
+			<TimelineSlider
+				:modelValue="timelineRatio"
+				:startLabel="timeRangeLabels[0]"
+				:endLabel="timeRangeLabels[1]"
+				:currentLabel="timelineCurrentLabel"
+				:live="hoverTimestamp === null"
+				@update:modelValue="onTimelineUpdate"
 			/>
 		</div>
 		<div class="components" v-loading="loading" ref="componentContainer">
@@ -60,6 +58,7 @@
 	import ViewGraph from "#bzd/apps/artifacts/plugins/nodes/frontend/view_graph.vue";
 	import ViewImage from "#bzd/apps/artifacts/plugins/nodes/frontend/view_image.vue";
 	import ViewLog from "#bzd/apps/artifacts/plugins/nodes/frontend/view_log.vue";
+	import TimelineSlider from "#bzd/apps/artifacts/plugins/nodes/frontend/timeline_slider.vue";
 	import Form from "#bzd/nodejs/vue/components/form/form.vue";
 	import Utils from "#bzd/apps/artifacts/common/utils.js";
 	import { timestampUs } from "#bzd/nodejs/utils/timestamp.js";
@@ -72,13 +71,11 @@
 
 	const optionsStorageKey = "bzd-artifacts-plugin-nodes-view-dashboard-options";
 
-	/// The number of positions available on the timeline slider.
-	const timelineSteps = 1000;
-
 	export default {
 		mixins: [Base, Component],
 		components: {
 			Form,
+			TimelineSlider,
 		},
 		directives: {
 			loading: DirectiveLoading,
@@ -221,59 +218,58 @@
 			ready() {
 				return this.timeRange[0] !== null && this.timeRange[1] !== null;
 			},
-			timelineMax() {
-				return timelineSteps;
-			},
-			timelinePosition() {
+			timelineRatio() {
 				if (!this.ready) {
-					return timelineSteps;
+					return 1;
 				}
 				const [timestampOldest, timestampNewest] = this.timeRange;
 				const timestamp = Math.min(Math.max(this.hoverTimestamp ?? timestampNewest, timestampOldest), timestampNewest);
 				const period = timestampNewest - timestampOldest;
 				if (period <= 0) {
-					return timelineSteps;
+					return 1;
 				}
-				return Math.round(((timestamp - timestampOldest) / period) * timelineSteps);
+				return (timestamp - timestampOldest) / period;
 			},
-			timeRangeString() {
+			timeRangeLabels() {
 				const [timestampOldest, timestampNewest] = this.timeRange;
-				if (timestampOldest === null && timestampNewest === null) {
-					return "...";
-				}
-				const result = [
+				return [
 					timestampOldest ? dateToDefaultString(timestampOldest / 1000) : "?",
 					timestampNewest ? dateToDefaultString(timestampNewest / 1000) : "?",
 				];
-				return result.join(" - ");
+			},
+			timelineCurrentLabel() {
+				if (this.hoverTimestamp === null) {
+					return "Live";
+				}
+				return dateToDefaultString(this.hoverTimestamp / 1000);
 			},
 			formDescription() {
-				return [
+				const description = [
 					{
 						type: "Dropdown",
 						name: "interval",
 						list: Object.keys(this.intervalOptions),
 					},
-					{
-						type: "Message",
-						value: this.displayedDashboards.length > 0 ? this.timeRangeString : "No dashboards",
-						align: "center",
-					},
 				];
+				if (this.displayedDashboards.length === 0) {
+					description.push({
+						type: "Message",
+						value: "No dashboards",
+						align: "center",
+					});
+				}
+				return description;
 			},
 		},
 		methods: {
 			/// Update the cursor timestamp from the timeline slider position.
-			onTimelineInput(event) {
-				const position = Number(event.target.value);
-				if (position >= timelineSteps) {
+			onTimelineUpdate(ratio) {
+				if (ratio >= 1) {
 					this.hoverTimestamp = null;
 					return;
 				}
 				const [timestampOldest, timestampNewest] = this.timeRange;
-				this.hoverTimestamp = Math.round(
-					timestampOldest + (position / timelineSteps) * (timestampNewest - timestampOldest),
-				);
+				this.hoverTimestamp = Math.round(timestampOldest + ratio * (timestampNewest - timestampOldest));
 			},
 			/// Anchor the timestamp extrapolation on the newest timestamp fetched by a dashboard.
 			onTimestamp(timestamp) {
@@ -499,24 +495,7 @@
 	}
 
 	.timeline {
-		display: flex;
-		flex-direction: row;
-		align-items: center;
 		padding: 4px 0;
-
-		.timeline-slider {
-			flex: 1;
-			min-width: 0;
-			cursor: pointer;
-			accent-color: $bzdGraphColorGray;
-			opacity: 0.4;
-			transition: opacity 0.2s;
-
-			&:hover,
-			&:focus {
-				opacity: 1;
-			}
-		}
 	}
 
 	.components {

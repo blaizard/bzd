@@ -74,7 +74,7 @@
 					options: {
 						responsive: true,
 						maintainAspectRatio: false,
-						onHover: (event, _activeElements, chart) => {
+						onClick: (event, _activeElements, chart) => {
 							const value = chart.scales.x.getValueForPixel(event.x);
 							if (typeof value === "number" && !Number.isNaN(value)) {
 								this.$emit("hover", value * 1000);
@@ -126,6 +126,10 @@
 								title: {
 									display: true,
 									text: "Time",
+								},
+								ticks: {
+									maxRotation: 0,
+									minRotation: 0,
 								},
 							},
 							y: {
@@ -315,11 +319,6 @@
 						ctx.lineTo(pixel, bottom);
 						ctx.stroke();
 						ctx.restore();
-					},
-					beforeEvent(chart, args) {
-						if (args.event.type === "mouseout") {
-							component.$emit("hover", null);
-						}
 					},
 				};
 			},

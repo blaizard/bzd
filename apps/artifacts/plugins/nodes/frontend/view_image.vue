@@ -1,11 +1,6 @@
 <template>
 	<div class="view-image" v-loading="!image && loading">
-		<div
-			v-if="image"
-			class="view-image-frame"
-			@mouseenter="$emit('hover', image.timestamp)"
-			@mouseleave="$emit('hover', null)"
-		>
+		<div v-if="image" class="view-image-frame" @click="$emit('hover', image.timestamp)">
 			<div
 				v-if="image.thumbnail"
 				class="view-image-placeholder"
