@@ -30,7 +30,7 @@ function _unitsToString(
     let unitIndex = startIndex;
 
     // Scale UP
-    while (value > unitList[unitIndex][2]) {
+    while (Math.abs(value) > unitList[unitIndex][2]) {
         if (!unitList[unitIndex + 1]) {
             break;
         }
@@ -39,7 +39,7 @@ function _unitsToString(
     }
 
     // Scale DOWN
-    while (value > 0 && value < 1 && unitIndex > 0) {
+    while (value !== 0 && Math.abs(value) < 1 && unitIndex > 0) {
         unitIndex--;
         value *= unitList[unitIndex][2];
     }
@@ -105,19 +105,35 @@ export class UnitToStringFactory {
             ["Y", "Y", 1000],
         ],
     };
-    static presetUCUMMetricsNo10Forward: UnitPreset = {
+    static presetUCUMMetrics1000: UnitPreset = {
         prefixes: {
-            "": 0,
-            k: 1,
-            M: 2,
-            G: 3,
-            T: 4,
-            P: 5,
-            E: 6,
-            Z: 7,
-            Y: 8,
+            y: 0,
+            z: 1,
+            a: 2,
+            f: 3,
+            p: 4,
+            n: 5,
+            u: 6,
+            m: 7,
+            "": 8,
+            k: 9,
+            M: 10,
+            G: 11,
+            T: 12,
+            P: 13,
+            E: 14,
+            Z: 15,
+            Y: 16,
         },
         unitList: [
+            ["y", "y", 1000],
+            ["z", "z", 1000],
+            ["a", "a", 1000],
+            ["f", "f", 1000],
+            ["p", "p", 1000],
+            ["n", "n", 1000],
+            ["μ", "μ", 1000],
+            ["m", "m", 1000],
             ["", "", 1000],
             ["k", "k", 1000],
             ["M", "M", 1000],
@@ -194,9 +210,12 @@ const UCUMToFormatter: Record<string, (value: number, decimalPoints?: number) =>
     ]),
 );
 const UCUMToPresets: Record<string, UnitPreset> = {
-    Hz: UnitToStringFactory.presetUCUMMetricsNo10Forward,
+    Hz: UnitToStringFactory.presetUCUMMetrics1000,
     By: Object.assign({ unit: "B" }, UnitToStringFactory.presetUCUMBinary),
     g: UnitToStringFactory.presetUCUMMetrics,
+    A: UnitToStringFactory.presetUCUMMetrics1000,
+    V: UnitToStringFactory.presetUCUMMetrics1000,
+    W: UnitToStringFactory.presetUCUMMetrics1000,
 };
 const maxUCUMToPresetsLength = Math.max(...Object.keys(UCUMToPresets).map((unit) => unit.length));
 

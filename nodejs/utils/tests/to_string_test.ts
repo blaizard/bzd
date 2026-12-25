@@ -39,6 +39,28 @@ describe("ToString", () => {
             Exception.assertEqual(UCUMToString(2048, "KiBy"), "2.0MiB");
             Exception.assertEqual(UCUMToString(0.25, "%"), "25.0%");
             Exception.assertEqual(UCUMToString(20, "Cel"), "20.0°C");
+            Exception.assertEqual(UCUMToString(0.5, "Hz"), "500.0mHz");
+        });
+
+        it("Voltage and power", () => {
+            Exception.assertEqual(UCUMToString(230, "V"), "230.0V");
+            Exception.assertEqual(UCUMToString(0.001, "V"), "1.0mV");
+            Exception.assertEqual(UCUMToString(0.000001, "V"), "1.0μV");
+            Exception.assertEqual(UCUMToString(-230, "V"), "-230.0V");
+            Exception.assertEqual(UCUMToString(85, "W"), "85.0W");
+            Exception.assertEqual(UCUMToString(0.001, "W"), "1.0mW");
+            Exception.assertEqual(UCUMToString(0.000001, "W"), "1.0μW");
+            Exception.assertEqual(UCUMToString(1500, "W"), "1.5kW");
+            Exception.assertEqual(UCUMToString(-1500, "W"), "-1.5kW");
+            Exception.assertEqual(UCUMToString(-0.001, "W"), "-1.0mW");
+            Exception.assertEqual(UCUMToString(0, "W"), "0.0W");
+        });
+
+        it("Current", () => {
+            Exception.assertEqual(UCUMToString(10, "A"), "10.0A");
+            Exception.assertEqual(UCUMToString(0.001, "A"), "1.0mA");
+            Exception.assertEqual(UCUMToString(-2, "A"), "-2.0A");
+            Exception.assertEqual(UCUMToString(1500, "A"), "1.5kA");
         });
 
         it("Composed", () => {
