@@ -452,7 +452,8 @@
 		}
 
 		&.bzd-dock {
-			.bzd-layout-content-wrapper {
+			.bzd-layout-content-wrapper,
+			.bzd-layout-footer {
 				margin-left: $menuWidth;
 			}
 		}
