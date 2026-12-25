@@ -14,6 +14,24 @@
                 "response": {
                     "type": "stream"
                 }
+            },
+            "put": {
+                "authentication": [],
+                "documentation": "Upload or replace the content of a specific file.",
+                "request": {
+                    "type": "query",
+                    "validation": {
+                        "id": "",
+                        "path": "mandatory"
+                    }
+                },
+                "response": {
+                    "type": "json",
+                    "validation": {
+                        "id": "mandatory",
+                        "path": "mandatory"
+                    }
+                }
             }
         },
         "/files/{id}": {

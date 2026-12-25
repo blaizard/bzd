@@ -15,6 +15,9 @@ const mcpSchemaDescriptor = {
 				type: "string",
 			},
 		},
+		instructions: {
+			type: "string",
+		},
 		tools: {
 			type: "object",
 			additionalProperties: {
@@ -159,6 +162,9 @@ export default class MCPServer {
 						capabilities: capabilities,
 						serverInfo: { name: "bzd-mcp", version: "1.0.0" },
 					};
+					if (schema.instructions) {
+						response.result.instructions = schema.instructions;
+					}
 				} else if (method === "tools/list") {
 					const tools = Object.entries(schema.tools || {}).map(([name, tool]) => {
 						return {

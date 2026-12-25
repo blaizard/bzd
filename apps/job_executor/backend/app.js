@@ -99,6 +99,24 @@ const Log = LogFactory("backend");
 						}),
 					};
 				}
+				case "list_files": {
+					const path = args.path ?? "";
+					let result;
+					try {
+						result = await commands.getContext(args.id).list(path, args.paging ?? 50, true);
+					} catch (e) {
+						if (e instanceof FileNotFoundError) {
+							throw Exception.makePreconditionException("File not found: '{}'", path);
+						}
+						throw e;
+					}
+					return {
+						id: args.id,
+						path: path,
+						data: result.data(),
+						next: result.getNextPaging(),
+					};
+				}
 				case "create_session": {
 					const uid = await schedule(
 						() => {
@@ -153,10 +171,54 @@ const Log = LogFactory("backend");
 			}
 		},
 		{
+			instructions: [
+				"Use list_files to browse the sandbox of a job.",
+				"To download a file, use the REST API: GET /api/v1/file/{id}?path=<sandbox-relative-path>.",
+				"To upload or replace a file, use the REST API: PUT /api/v1/file/{id}?path=<sandbox-relative-path> with the raw file content as the request body.",
+				"Paths are relative to the job sandbox; absolute paths and paths escaping the sandbox are rejected.",
+				"REST endpoints use the same authentication as the web API.",
+			].join("\n"),
 			tools: {
 				sessions: {
 					description:
 						"List all sessions (jobs) with their id, status, type, arguments, scheduler, and timing information.",
+				},
+				list_files: {
+					description:
+						"List files and directories in the sandbox of a session at a given path. Use the REST API to download (GET /api/v1/file/{id}?path=<path>) or upload (PUT /api/v1/file/{id}?path=<path>) file contents.",
+					parameters: {
+						type: "object",
+						properties: {
+							id: {
+								type: "string",
+								description: "Session (job) identifier.",
+							},
+							path: {
+								type: "string",
+								default: "",
+								description: "Sandbox-relative directory path, empty for the sandbox root.",
+							},
+							paging: {
+								type: ["integer", "object"],
+								properties: {
+									page: {
+										type: "integer",
+										minimum: 0,
+									},
+									max: {
+										type: "integer",
+										minimum: 1,
+									},
+								},
+								additionalProperties: false,
+								default: 50,
+								description:
+									"Pagination setting: either the maximum number of entries (default 50) or a pagination object {page, max} from a previous next field.",
+							},
+						},
+						required: ["id"],
+						additionalProperties: false,
+					},
 				},
 				create_session: {
 					description: "Create and run a new session (job).",
@@ -373,6 +435,22 @@ const Log = LogFactory("backend");
 				}
 				throw e;
 			}
+		},
+		{
+			timeoutS: 10 * 60, // 10min timeout
+		},
+	);
+
+	backend.rest.handle(
+		"put",
+		"/file/{id}",
+		async function (inputs) {
+			const contextJob = commands.getContext(inputs.id);
+			await contextJob.write(inputs.path, this.getBodyStream());
+			return {
+				id: inputs.id,
+				path: inputs.path,
+			};
 		},
 		{
 			timeoutS: 10 * 60, // 10min timeout

@@ -173,6 +173,22 @@ describe("MCPServer", () => {
 			Exception.assertEqual(result.serverInfo.version, "1.0.0");
 		});
 
+		it("should initialize with instructions when provided", async () => {
+			const mockChannel = new MockHttpServer();
+			const mcpServer = new MCPServer({ channel: mockChannel });
+			const schema = {
+				instructions: "Use this server responsibly.",
+				tools: {},
+			};
+			mcpServer.addRoute("/mcp", async () => {}, schema);
+			await mockChannel.start();
+			const response = await mockChannel.send("post", "/mcp", {
+				data: { jsonrpc: "2.0", id: 1, method: "initialize" },
+			});
+			const result = JSON.parse(response.data).result;
+			Exception.assertEqual(result.instructions, "Use this server responsibly.");
+		});
+
 		it("should initialize with empty capabilities when no tools", async () => {
 			const mockChannel = new MockHttpServer();
 			const mcpServer = new MCPServer({ channel: mockChannel });
