@@ -102,7 +102,7 @@ export default class Github {
 			}
 
 			if (status == "in-progress") {
-				context.timeoutMs = 60 * 1000; // Refresh every minutes
+				context.timeoutMs = 60 * 1000; // Refresh every minute
 			}
 
 			return {

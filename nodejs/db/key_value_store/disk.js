@@ -11,7 +11,7 @@ import KeyValueStore from "./key_value_store.js";
 
 const Log = LogFactory("db", "kvs", "disk");
 
-/// Key value store for low demanding application, that persists on the local disk.
+/// Key value store for low demanding applications, that persists on the local disk.
 export default class KeyValueStoreDisk extends KeyValueStore {
 	constructor(path, options) {
 		super();

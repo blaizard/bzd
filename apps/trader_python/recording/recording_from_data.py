@@ -30,7 +30,7 @@ class RecordingPairFromData(RecordingPair):
 		volume: float,
 		events: typing.Iterable[Event],
 	) -> None:
-		"""Add a OHLC entry."""
+		"""Add an OHLC entry."""
 
 		self.addOHLCObject(
 			OHLC(
@@ -45,7 +45,7 @@ class RecordingPairFromData(RecordingPair):
 		)
 
 	def addOHLCObject(self, ohlc: OHLC, ignoreEqual: bool = False) -> None:
-		"""Add a OHLC object entry."""
+		"""Add an OHLC object entry."""
 
 		index = bisect.bisect_left(self.prices, ohlc.timestamp, key=lambda x: x.timestamp)
 		if index != len(self.prices) and self.prices[index].timestamp == ohlc.timestamp:

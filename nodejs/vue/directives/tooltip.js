@@ -236,7 +236,7 @@ export default function (el, binding) {
 
 	// Add async function if any.
 	// We cannot use an event here as when called multiple times,
-	// multiple event will be associated.
+	// multiple events will be associated.
 	if (config.async) {
 		el.onceAsync = config.async;
 	}

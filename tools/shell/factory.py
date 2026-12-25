@@ -30,7 +30,7 @@ class Factory(ABC):
 
 	@staticmethod
 	def copyTree(source: pathlib.Path, destination: pathlib.Path, symlinks: bool = False) -> None:
-		"""Copy a files into a directory."""
+		"""Copy files into a directory."""
 
 		for item in os.listdir(source):
 			s = source / item

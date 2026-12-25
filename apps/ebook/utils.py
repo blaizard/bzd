@@ -56,7 +56,7 @@ def clusteringDimensions(dimensions: list[tuple[int, int]], tolerance: float) ->
 def estimatePageDPIs(
 	dimensions: list[tuple[int, int]],
 ) -> list[float] | None:
-	"""Calculate the DPI of each pages based on the most common page size."""
+	"""Calculate the DPI of each page based on the most common page size."""
 
 	@dataclass
 	class DPIPageEntry:
@@ -119,7 +119,7 @@ def estimatePageDPIs(
 		f"Estimating page type '{dpiMatch.name}' with DPI {int(dpi)} from most common dimensions {int(width)}x{int(height)} ({count} times)."
 	)
 
-	# Check every pages, identify outliers and estimate the DPI per pages.
+	# Check every page, identify outliers and estimate the DPI per page.
 	dpiPerPage: list[float] = []
 	area = width * height
 	for index, (pageWidth, pageHeight) in enumerate(dimensions):

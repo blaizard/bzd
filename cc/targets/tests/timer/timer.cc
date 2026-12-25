@@ -51,7 +51,7 @@ TEST_ASYNC(Timer, MultiDelay)
 
 	for (int i = 0; i < 10; ++i)
 	{
-		// Check that multiple delay can be called simultaneously.
+		// Check that multiple delays can be called simultaneously.
 		const auto result = co_await bzd::async::all(timer.delay(bzd::units::Millisecond{test.template random<int, 1, 10>()}),
 													 timer.delay(bzd::units::Millisecond{test.template random<int, 1, 10>()}),
 													 timer.delay(bzd::units::Millisecond{test.template random<int, 1, 10>()}),

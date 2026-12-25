@@ -148,7 +148,7 @@ export default class Context {
 		if (maybeUid !== null) {
 			return maybeUid;
 		}
-		// Loop until we find an UID not used.
+		// Loop until we find a UID not used.
 		while (++this.uid in this.jobs) {}
 		return this.uid;
 	}

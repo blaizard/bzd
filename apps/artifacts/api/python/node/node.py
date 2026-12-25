@@ -318,7 +318,7 @@ class Node(ArtifactsBase):
 		keys: bool | None = None,
 		fresh: bool | None = None,
 	) -> typing.Any:
-		"""Get data from the nodes remote volumes.."""
+		"""Get data from the nodes remote volumes."""
 
 		uri = self._makeURI(uid=uid, volume=volume, path=path)
 		headers = {}

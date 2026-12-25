@@ -559,7 +559,7 @@ export default class PersistenceDisk {
 			// Wait until the write is completed
 			await promiseWrite;
 
-			// This is the critical part, delete the delta files and replace the current data file this one.
+			// This is the critical part, delete the delta files and replace the current data file with this one.
 			if (!(await this.savepointReplaceData(tempPath, savepointVersion, id))) {
 				Log.warning("The savepoint version differ, meaning that something interfere in parallel");
 			}

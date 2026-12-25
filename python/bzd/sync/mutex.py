@@ -38,7 +38,7 @@ class Mutex:
 
 		Note that initially a blocking variant was used but has some limitation for implementing
 		the timeout. The timeout was using the signal library which is not allowed outside of the
-		main thread, therefore this implementation raise the error: 'signal only works in main thread of the main interpreter'
+		main thread, therefore this implementation raises the error: 'signal only works in main thread of the main interpreter'
 		"""
 
 		def createLockFileTimestamp() -> tuple[int, float]:

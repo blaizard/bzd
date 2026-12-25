@@ -83,7 +83,7 @@ export default class PersistenceTimeSeries {
 	async _initialize() {
 		// Load the index
 		this.persistenceIndex = await PersistenceDisk.make(this.path, this.optionsIndex);
-		// Quick check to see if the index need to be rebuilt
+		// Quick check to see if the index needs to be rebuilt
 		// There seems to be an issue if it is not rebuilt (test fails sporadically)
 		if ((await this.persistenceIndex.get()).version != VERSION) {
 			await this.rebuildIndex();
@@ -432,9 +432,9 @@ export default class PersistenceTimeSeries {
 	/**
 	 * Get the current data file path for this timestamp
 	 *
-	 * If no file exists, create a new if 'forWrite' is set.
+	 * If no file exists, create a new one if 'forWrite' is set.
 	 *
-	 * \param timestamp The timestamp associated with the metadata the user wants to acquired.
+	 * \param timestamp The timestamp associated with the metadata the user wants to acquire.
 	 * \param forWrite If set, it will create a file if needed. If not set, it needs to ensure that the timestamp is
 	 * valid. \param mode The search mode if no exact match.
 	 *

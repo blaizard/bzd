@@ -82,7 +82,7 @@ class SandboxDirectory:
 
 
 def createSiblingOutput(reference: pathlib.Path) -> pathlib.Path:
-	"""Generate the name of a siblings file."""
+	"""Generate the name of a sibling file."""
 
 	def generateExtra() -> typing.Generator[str, None, None]:
 		yield ""

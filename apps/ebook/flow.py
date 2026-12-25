@@ -78,7 +78,7 @@ class FlowRegistry:
 				assert actionName in self.actions, f"The action named '{actionName}' does not exists."
 
 	def restoreOrReset(self, directory: pathlib.Path, flow: FlowSchemaType, provider: Provider) -> "Flow":
-		"""Restore a flow if a previous state exists, other starts from scratch."""
+		"""Restore a flow if a previous state exists, otherwise starts from scratch."""
 
 		if Flow.stateJson(directory).exists():
 			try:

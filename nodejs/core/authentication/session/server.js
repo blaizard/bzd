@@ -260,7 +260,7 @@ export default class SessionAuthenticationServer extends AuthenticationServer {
 				const timeoutS = sessionData.expiration - this._getTimestamp();
 				// If too old, do not consider anymore, as this array is ordered.
 				if (timeoutS >= this.options.tokenAccessExpiresInReuse) {
-					// If the session has the same scopes, reuse it1
+					// If the session has the same scopes, reuse it
 					if (session.getScopes().sameAs(sessionData.scopes)) {
 						return {
 							token: this._makeToken(session.getUid(), hash),

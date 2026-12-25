@@ -7,7 +7,7 @@ const Exception = ExceptionFactory("lock-file");
 
 /// Simple file based lock.
 ///
-/// This lock is meant to work across processes and with unsynchronized clock between the file system and the current process.
+/// This lock is meant to work across processes and with an unsynchronized clock between the file system and the current process.
 export default class LockFile {
 	static Status = Object.freeze({
 		// It is unlocked.

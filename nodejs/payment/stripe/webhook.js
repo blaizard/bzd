@@ -45,9 +45,9 @@ export default class StripePaymentWebhook extends PaymentInterface {
 
 		const self = this;
 
-		/// This webhook must be setup in https://dashboard.stripe.com/webhooks
+		/// This webhook must be set up in https://dashboard.stripe.com/webhooks
 		///
-		/// The following events must be setup:
+		/// The following events must be set up:
 		/// - checkout.session.completed
 		/// - invoice.payment_succeeded
 		rest.handle("post", "/stripe", async function (inputs) {

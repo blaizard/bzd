@@ -145,7 +145,7 @@ export default class KeyValueStore extends AsyncInitialize {
 			await this.set(bucket, "entry2", { a: 42 });
 			Exception.assertEqual(await this.get(bucket, "entry2"), { a: 42 });
 
-			// Read unexisting entry.
+			// Read non-existing entry.
 			Exception.assertEqual(await this.get(bucket, "entry3", "not present"), "not present");
 			Exception.assert(!(await this.is(bucket, "entry3")));
 			Exception.assert(await this.is(bucket, "entry1"));

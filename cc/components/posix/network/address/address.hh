@@ -50,7 +50,7 @@ private:
 	}
 
 private:
-	// Use an union here to avoid using reinterpret_cast, this will prevent the usage of constexpr.
+	// Use a union here to avoid using reinterpret_cast, this will prevent the usage of constexpr.
 	union {
 		::sockaddr storageErased_;
 		::sockaddr_storage storage_;

@@ -41,7 +41,7 @@
 		},
 		computed: {
 			metadata() {
-				// The most recent entry get the metadata
+				// The most recent entry gets the metadata
 				if (this.value) {
 					return {
 						expires: this.value[0][2],

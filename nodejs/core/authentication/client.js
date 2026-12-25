@@ -6,7 +6,7 @@ export default class AuthenticationClient {
 	constructor(options, defaultOptions = {}) {
 		this.options = Object.assign(
 			{
-				// Callback that will be triggered if the user attempt to access
+				// Callback that will be triggered if the user attempts to access
 				// a route that requires authentication without it.
 				unauthorizedCallback: null,
 				// Callback to be called each time the authentication status changes.

@@ -55,8 +55,8 @@ Expressions:
 - Can be used in config:
 	- var = MyInterface&;
 	- literals are static constexpr.
-	- Anything that reference a variable is reference.
-	- Builtins and struct are copy.
+	- Anything that references a variable is a reference.
+	- Builtins and structs are copied.
 - Can be used in function parameters (declaration):
 	- 
 """

@@ -159,7 +159,7 @@ export class HttpClient {
 		if (options.throwOnResponseError && (result.code < 200 || result.code > 299)) {
 			let dataPreview = result.data;
 			// This has 2 roles, print a readable message, but also consume the stream so that
-			// the TCP socket does not remains open and the program doesn't hang.
+			// the TCP socket does not remain open and the program doesn't hang.
 			if (options.expect == "stream") {
 				dataPreview = (await peekReadStream(result.data, 1024, 1000)).toString();
 			}

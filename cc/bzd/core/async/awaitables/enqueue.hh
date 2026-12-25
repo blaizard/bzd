@@ -138,7 +138,7 @@ public: // Coroutine specializations.
 
 		// This defines the cancellation to pass to the executables.
 		auto maybeToken = promise.getCancellationToken();
-		// Attach the token to the parent if both exists.
+		// Attach the token to the parent if both exist.
 		if (maybeToken.hasValue())
 		{
 			token_.attachTo(maybeToken.valueMutable());

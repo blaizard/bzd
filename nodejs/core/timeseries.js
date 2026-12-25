@@ -10,12 +10,12 @@ export default class TimeSeries {
 		this.options = Object.assign(
 			{
 				/**
-				 * Only entries with distinct timestamp are allowed.
+				 * Only entries with distinct timestamps are allowed.
 				 */
 				unique: false,
 				/**
 				 * Used only if unique is set. It is called to resolve a conflict when 2 or more entries
-				 * with the same timestamp are found, this function purpose is to merge these entries into one
+				 * with the same timestamp are found, this function's purpose is to merge these entries into one
 				 * and return it.
 				 */
 				uniqueMerge: (a /*b, timestamp*/) => a,

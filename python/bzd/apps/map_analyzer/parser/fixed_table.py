@@ -56,7 +56,7 @@ class _Row:
 
 class FixedTable:
 	"""
-	A fixed table is a table which columns have a fixed width across the rows.
+	A fixed table is a table whose columns have a fixed width across the rows.
 	"""
 
 	def __init__(

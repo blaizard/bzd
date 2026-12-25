@@ -7,7 +7,7 @@ class BuiltinsBtl:
 
 	@staticmethod
 	def merge(*args: typing.Any) -> typing.Any:
-		"""Group multiple container together."""
+		"""Group multiple containers together."""
 
 		assert len(args) > 1, "The builtin function 'merge' requires at least 2 arguments."
 		first = args[0]

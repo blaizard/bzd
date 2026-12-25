@@ -42,7 +42,7 @@ class EventsFactory {
 	let events = {};
 	let layout = [];
 
-	// Get the plugin type of an UID.
+	// Get the plugin type of a UID.
 	const uidToType = (uid, mustExist) => {
 		Exception.assertPrecondition(uid in plugins, "The plugin '{}' does not exists.", uid);
 		if (!("source.type" in plugins[uid].config)) {

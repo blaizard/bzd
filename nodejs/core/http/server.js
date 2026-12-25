@@ -59,7 +59,7 @@ export default class HttpServer {
 	}
 
 	/**
-	 * If any of the certificate file is set, assume SSL is to be used.
+	 * If any of the certificate files are set, assume SSL is to be used.
 	 */
 	_isSSL() {
 		return Boolean(this.config.key || this.config.cert || this.config.ca);
@@ -349,7 +349,7 @@ export default class HttpServer {
 		});
 	}
 
-	/// \brief Add one or multiple custom route to the web server.
+	/// \brief Add one or multiple custom routes to the web server.
 	///
 	/// \param type The type of HTTP request (get, post, put, delete or patch).
 	/// \param uri The endpoint to which the request should match.

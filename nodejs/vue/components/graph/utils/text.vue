@@ -7,7 +7,7 @@
 <script>
 	/**
 	 * Print a text at specific coordinates, where x and y are the top-left anchor coordinates.
-	 * This is needed as SVG text don't support yet alignment-baseline
+	 * This is needed as SVG text doesn't support alignment-baseline yet
 	 */
 	export default {
 		props: {
