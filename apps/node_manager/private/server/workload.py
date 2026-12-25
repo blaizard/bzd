@@ -21,30 +21,27 @@ class Workload:
 	def __init__(
 		self,
 		logger: Logger | None = None,
-		defaultTerminationPeriodS: float | None = None,
-		terminationGracePeriodS: int = 300,
+		terminationPeriodS: float = 300,
 		terminateFn: typing.Callable[[], None] = lambda: None,
 		clockFn: typing.Callable[[], float] = time.monotonic,
 	) -> None:
 		"""Initialize the workload class.
 
 		Args:
-			terminationGracePeriodS: Period in seconds until which the server will be terminated.
+			terminationPeriodS: Period in seconds of inactivity before the server is terminated.
 			terminateFn: Termination callback.
 			clockFn: Time provider.
 		"""
 
 		self.logger = logger or Logger("workload")
-		self.terminationGracePeriodS_ = terminationGracePeriodS
+		self.terminationPeriodS_ = terminationPeriodS
 		self.leases_: dict[str, Lease] = {}
 		self.uidCounter_ = 0
 		self.terminateFn_ = terminateFn
 		self.clockFn_ = clockFn
 		self.lock_ = threading.Lock()
 		self.shutingDown_ = False
-		self.terminationTimestamp_: float | None = (
-			None if defaultTerminationPeriodS is None else (self.clockFn_() + defaultTerminationPeriodS)
-		)
+		self.terminationTimestamp_: float | None = self.clockFn_() + terminationPeriodS
 
 	def terminate(self) -> None:
 		"""Terminate and handle wake up to a fresh state."""
@@ -54,7 +51,7 @@ class Workload:
 
 		self.terminateFn_()
 
-		self.logger.info("Waking up from suspend.")
+		self.logger.info("Termination did not complete, resetting state.")
 		self.terminationTimestamp_ = None
 		self.uidCounter_ = 0
 		self.leases_ = {}
@@ -75,6 +72,7 @@ class Workload:
 				name=name,
 				expiry=self.clockFn_() + ttl,
 			)
+			self.terminationTimestamp_ = None
 		return leaseId
 
 	def heartBeat(self, leaseId: str, ttl: int) -> bool:
@@ -117,7 +115,7 @@ class Workload:
 		# Set the termination period if unset.
 		now = self.clockFn_()
 		if self.terminationTimestamp_ is None:
-			self.terminationTimestamp_ = now + self.terminationGracePeriodS_
+			self.terminationTimestamp_ = now + self.terminationPeriodS_
 
 		# If the termination period is expired, call terminate.
 		with self.lock_:
@@ -138,7 +136,7 @@ class Workload:
 		if self.terminationTimestamp_ is None:
 			with self.lock_:
 				maxExpiry = max([now] + [lease.expiry for lease in self.leases_.values()])
-			expectedDownTime = maxExpiry + self.terminationGracePeriodS_
+			expectedDownTime = maxExpiry + self.terminationPeriodS_
 		else:
 			expectedDownTime = self.terminationTimestamp_
 		return max(expectedDownTime - now, 0)

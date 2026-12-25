@@ -50,7 +50,11 @@ if __name__ == "__main__":
 	)
 	parser.add_argument("--config", type=pathlib.Path, help="Configuration for the manager.")
 	parser.add_argument(
-		"--default-termination-period", type=float, default=3 * 60 * 60, help="The default termination period in seconds."
+		"--auto-termination",
+		nargs=2,
+		metavar=("<period>", "<type>"),
+		default=(3 * 60 * 60, "suspend"),
+		help="Automatic termination: <period in seconds> <shutdown|suspend>.",
 	)
 	parser.add_argument(
 		"uid",
@@ -61,16 +65,23 @@ if __name__ == "__main__":
 
 	args = parser.parse_args()
 
+	terminationFns = {
+		"shutdown": handlerShutdown,
+		"suspend": handlerSuspend,
+	}
+	autoTerminationPeriodS = float(args.auto_termination[0])
+	terminationFn = terminationFns[args.auto_termination[1]]
+
 	logger = Logger("node_manager").handlers(LoggerHandlerStderr())
 
 	def terminateFn() -> None:
-		logger.info("Suspending in 5s...")
+		logger.info(f"Terminating in 5s ({args.auto_termination[1]})...")
 		time.sleep(5)
-		asyncio.run(handlerSuspend())
+		asyncio.run(terminationFn())
 
 	# Instantiate the monitor.
 	config = Config(path=args.config)
-	workload = Workload(terminateFn=terminateFn, defaultTerminationPeriodS=args.default_termination_period, logger=logger)
+	workload = Workload(terminateFn=terminateFn, terminationPeriodS=autoTerminationPeriodS, logger=logger)
 	monitor = Monitor(config=config, workload=workload if args.power else None)
 
 	if args.uid is None:

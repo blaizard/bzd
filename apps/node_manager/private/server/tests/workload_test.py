@@ -17,7 +17,7 @@ class TestWorkload(unittest.IsolatedAsyncioTestCase):
 		def terminateFn() -> None:
 			self.terminated = True
 
-		self.workload = Workload(terminationGracePeriodS=self.gracePeriod, clockFn=clockFn, terminateFn=terminateFn)
+		self.workload = Workload(terminationPeriodS=self.gracePeriod, clockFn=clockFn, terminateFn=terminateFn)
 
 	def testRegister(self) -> None:
 		leaseId = self.workload.register(name="test", ttl=100)
@@ -196,11 +196,9 @@ class TestWorkload(unittest.IsolatedAsyncioTestCase):
 		def terminateFn() -> None:
 			self.terminated = True
 
-		# Initialize with a default termination period of 500s.
+		# Initialize with a termination period of 500s.
 		# Current time is 1000.0, so termination should be at 1500.0.
-		workload = Workload(
-			defaultTerminationPeriodS=500, terminationGracePeriodS=self.gracePeriod, clockFn=clockFn, terminateFn=terminateFn
-		)
+		workload = Workload(terminationPeriodS=500, clockFn=clockFn, terminateFn=terminateFn)
 
 		self.assertEqual(workload.plannedDownTime(), 500)
 
@@ -214,7 +212,7 @@ class TestWorkload(unittest.IsolatedAsyncioTestCase):
 		self.currentTime = 1501
 		workload.terminationWatcher()
 		self.assertTrue(self.terminated)
-		self.assertEqual(workload.plannedDownTime(), 300)
+		self.assertEqual(workload.plannedDownTime(), 500)
 
 	def testDefaultTerminationPeriodSClearedByLease(self) -> None:
 		def clockFn() -> float:
@@ -224,19 +222,17 @@ class TestWorkload(unittest.IsolatedAsyncioTestCase):
 			self.terminated = True
 
 		# Current time is 1000.0.
-		workload = Workload(
-			defaultTerminationPeriodS=500, terminationGracePeriodS=self.gracePeriod, clockFn=clockFn, terminateFn=terminateFn
-		)
+		workload = Workload(terminationPeriodS=500, clockFn=clockFn, terminateFn=terminateFn)
 
 		# Register a lease with TTL 100 (expiry at 1100).
 		workload.register(name="test", ttl=100)
 
-		# Calling terminationWatcher should clear the default termination period because there's an active lease.
+		# Calling terminationWatcher should clear the termination period because there's an active lease.
 		workload.terminationWatcher()
 
-		# Now plannedDownTime should be based on lease expiry (1100) + grace period (300) = 1400.
-		# 1400 - 1000 = 400.
-		self.assertEqual(workload.plannedDownTime(), 400)
+		# Now plannedDownTime should be based on lease expiry (1100) + termination period (500) = 1600.
+		# 1600 - 1000 = 600.
+		self.assertEqual(workload.plannedDownTime(), 600)
 
 
 if __name__ == "__main__":

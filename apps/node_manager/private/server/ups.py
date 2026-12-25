@@ -91,6 +91,13 @@ class NUTClientAccessor:
 
 		raise OSError(f"Could not parse server response for GET VAR: {line}")
 
+	def getOptional(self, device: str, variable: str) -> str | None:
+		"""Retrieves the value of a variable, or None if the server does not support it."""
+		try:
+			return self.get(device, variable)
+		except OSError:
+			return None
+
 
 class NUTClient:
 	"""A simple Python NUT (Network UPS Tools) client without external libraries.
@@ -157,6 +164,13 @@ class NUTClient:
 				sock.close()
 
 
+def toFloat(value: str | None) -> float | None:
+	try:
+		return float(value) if value is not None else None
+	except ValueError:
+		return None
+
+
 class UPS:
 	def __init__(self, config: Config) -> None:
 		self.clients: dict[str, typing.Any] = {}
@@ -177,12 +191,42 @@ class UPS:
 				if name != "":
 					raise
 
-	def batteries(self) -> typing.Any:
+	def read(self) -> dict[str, dict[str, list[float]]]:
+		"""Retrieves the current metrics for all UPS devices.
 
-		batteries = {}
+		Returns:
+		        A dictionary with 'battery', 'voltage' and 'power' entries.
+		"""
+		metrics: dict[str, dict[str, list[float]]] = {
+			"battery": {},
+			"voltage": {},
+			"power": {},
+		}
+
 		for name, data in self.clients.items():
 			with data["client"].connect() as accessor:
 				for ups in data["devices"]:
-					batteries[f"{name}.{ups}" if name else ups] = [float(accessor.get(ups, "battery.charge")) / 100.0]
+					key = f"{name}.{ups}" if name else ups
 
-		return batteries if batteries else None
+					charge = toFloat(accessor.getOptional(ups, "battery.charge"))
+					if charge is not None:
+						metrics["battery"][key] = [charge / 100.0]
+
+					inputVoltage = toFloat(accessor.getOptional(ups, "input.voltage"))
+					if inputVoltage is not None:
+						metrics["voltage"][f"{key}.input"] = [inputVoltage]
+
+					outputVoltage = toFloat(accessor.getOptional(ups, "output.voltage"))
+					if outputVoltage is not None:
+						metrics["voltage"][f"{key}.output"] = [outputVoltage]
+
+					power = toFloat(accessor.getOptional(ups, "ups.realpower"))
+					if power is None:
+						nominalPower = toFloat(accessor.getOptional(ups, "ups.realpower.nominal"))
+						load = toFloat(accessor.getOptional(ups, "ups.load"))
+						if nominalPower is not None and load is not None:
+							power = nominalPower * load / 100.0
+					if power is not None:
+						metrics["power"][key] = [power]
+
+		return metrics
