@@ -52,6 +52,30 @@
             "title": "PM10 {name}",
             "type": "linear",
             "unit": "ug/m3"
+        },
+        {
+            "inputs": {
+                "/data/power/{name}": {}
+            },
+            "tags": [
+                "sensors",
+                "power"
+            ],
+            "title": "Power {name}",
+            "type": "linear",
+            "unit": "W"
+        },
+        {
+            "inputs": {
+                "/data/voltage/{name}": {}
+            },
+            "tags": [
+                "sensors",
+                "voltage"
+            ],
+            "title": "Voltage {name}",
+            "type": "linear",
+            "unit": "V"
         }
     ],
     "nodes.schema": {
@@ -92,6 +116,17 @@
             "description": "Particulate matter (2.5 microns or less in diameter) readings per sensor in \u00b5g/m3.",
             "type": "object"
         },
+        "/data/power": {
+            "additionalProperties": {
+                "items": {
+                    "type": "number",
+                    "unit": "W"
+                },
+                "type": "array"
+            },
+            "description": "Real power per UPS in watts.",
+            "type": "object"
+        },
         "/data/temperature": {
             "additionalProperties": {
                 "items": {
@@ -101,6 +136,17 @@
                 "type": "array"
             },
             "description": "Temperature readings per sensor in degrees Celsius.",
+            "type": "object"
+        },
+        "/data/voltage": {
+            "additionalProperties": {
+                "items": {
+                    "type": "number",
+                    "unit": "V"
+                },
+                "type": "array"
+            },
+            "description": "Voltage readings per UPS input and output in volts.",
             "type": "object"
         }
     }
