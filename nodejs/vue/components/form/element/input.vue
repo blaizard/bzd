@@ -186,7 +186,7 @@
 			},
 			valueListRemove(index) {
 				let valueList = this.valueList.slice(0);
-				const value = valueList.pop(index);
+				const value = valueList.splice(index, 1)[0];
 				this.set(valueList, { action: "remove", value: value });
 			},
 			handleKeyDown(e, text) {

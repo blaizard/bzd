@@ -206,7 +206,7 @@
 			},
 			async itemDelete(index) {
 				let valueList = this.valueList.slice(0);
-				const value = valueList.pop(index);
+				const value = valueList.splice(index, 1)[0];
 				await this.set(valueList, { action: "delete", row: index, value: value });
 			},
 			async itemMove(indexFrom, indexTo) {
