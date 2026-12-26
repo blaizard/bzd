@@ -1,7 +1,7 @@
 {
     "packages": {
-        "@svgdotjs/svg.js@3.2.11": {
-            "integrity": "sha512-hr4VyN+q6/IoIY39f01L0LGyvlezDsdGLjll6xOT3t6GGCG5+9Hwadbno/rtnnZPKHFTzKKUGXVm2qkpe0kvsg=="
+        "@svgdotjs/svg.js@3.2.12": {
+            "integrity": "sha512-wrI8oUs6i/T5B0jc4KHEGTuxrDyTRXL00me2FjDLk9x/iLqZNQ5uT0/vipt2hhLjnuu9XQo8jTxsImFZQSsbQg=="
         },
         "@swc/helpers@0.5.24": {
             "integrity": "sha512-6tcXo4kA8HgGO7AVmawB57RYi/piBPYVHVcO6dXjX+SZw8GoHmi262sp4v2Ha2kNP9Cx84qei27yT+fjS1lxgg=="
@@ -56,13 +56,13 @@
         "sax@1.8.1": {
             "integrity": "sha512-eeTfYeNqx5qwVmnVcjreqzKR0tI7o/eTIKSEUjD3Wwje1jnjM0tJSvt4uCgn3HuXbBe7gC58sGhMklF6uCSOpQ=="
         },
-        "svgdom@0.1.30": {
+        "svgdom@0.1.31": {
             "dependencies": [
                 "fontkit@2.0.4",
                 "image-size@2.4.0",
                 "sax@1.8.1"
             ],
-            "integrity": "sha512-Ac04Zg5Ndbb4e9rWvq0gjENkeySQ29s2o7oMjifBBntgogUKP5PRiXAEd9F8AFWue80Nrh60tm1oLxvcvwCS6g=="
+            "integrity": "sha512-/XS+2hzyTvoqP7CyPNFmAVOaekOilXpjkUyd/AHRAErOpBMNKm4K05FiGu41BuZBBXiuGarMmWTI3H6GG4nHRA=="
         },
         "tiny-inflate@1.0.3": {
             "integrity": "sha512-pkY1fj1cKHb2seWDy0B16HeWyczlJA9/WW3u3c4z/NiWDsO3DOU5D7nhTLE9CF0yXv/QZFY7sEJmj24dK+Rrqw=="
@@ -86,10 +86,10 @@
         }
     },
     "top_level": {
-        "@svgdotjs/svg.js": "@svgdotjs/svg.js@3.2.11",
+        "@svgdotjs/svg.js": "@svgdotjs/svg.js@3.2.12",
         "commander": "commander@15.1.0",
         "elkjs": "elkjs@0.9.3",
-        "svgdom": "svgdom@0.1.30",
+        "svgdom": "svgdom@0.1.31",
         "web-worker": "web-worker@1.5.0"
     }
 }
