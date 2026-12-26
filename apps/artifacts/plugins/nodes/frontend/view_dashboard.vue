@@ -20,6 +20,7 @@
 				:endLabel="timeRangeLabels[1]"
 				:currentLabel="timelineCurrentLabel"
 				:live="live && hoverTimestamp === null"
+				:selection="timelineSelection"
 				@update:modelValue="onTimelineUpdate"
 				@select="onTimelineSelect"
 			/>
@@ -37,7 +38,7 @@
 					:is="viewComponent(dashboard)"
 					:endpoint="endpoint"
 					:options="dashboard"
-					:timeRange="timeRange"
+					:timeRange="displayTimeRange"
 					:live="live"
 					:configuration="options.configuration"
 					:hoverTimestamp="hoverTimestamp"
@@ -108,8 +109,10 @@
 				},
 				// Cached information for the getTimestamp function.
 				getTimestampCache: null,
+				/// Full timeline range.
 				timeRange: [null, null],
-				live: true,
+				/// Selected sub-range when zoomed, or null.
+				zoomedTimeRange: null,
 				options: {
 					interval: "Last 15 minutes",
 					tags: null,
@@ -178,12 +181,33 @@
 			ready() {
 				return this.timeRange[0] !== null && this.timeRange[1] !== null;
 			},
+			live() {
+				return this.zoomedTimeRange === null;
+			},
+			displayTimeRange() {
+				return this.zoomedTimeRange ?? this.timeRange;
+			},
+			timelineSelection() {
+				if (this.zoomedTimeRange === null || !this.ready) {
+					return null;
+				}
+				const [timestampOldest, timestampNewest] = this.timeRange;
+				const period = timestampNewest - timestampOldest;
+				if (period <= 0) {
+					return null;
+				}
+				const start = Math.min(Math.max((this.zoomedTimeRange[0] - timestampOldest) / period, 0), 1);
+				const end = Math.min(Math.max((this.zoomedTimeRange[1] - timestampOldest) / period, 0), 1);
+				return end > start ? [start, end] : null;
+			},
 			timelineRatio() {
 				if (!this.ready) {
 					return 1;
 				}
 				const [timestampOldest, timestampNewest] = this.timeRange;
-				const timestamp = Math.min(Math.max(this.hoverTimestamp ?? timestampNewest, timestampOldest), timestampNewest);
+				const cursorTimestamp =
+					this.hoverTimestamp ?? (this.zoomedTimeRange ? this.zoomedTimeRange[1] : timestampNewest);
+				const timestamp = Math.min(Math.max(cursorTimestamp, timestampOldest), timestampNewest);
 				const period = timestampNewest - timestampOldest;
 				if (period <= 0) {
 					return 1;
@@ -201,7 +225,7 @@
 				if (this.hoverTimestamp !== null) {
 					return dateToDefaultString(this.hoverTimestamp / 1000);
 				}
-				return this.live ? "Live" : "Zoomed";
+				return this.live ? "Live" : "";
 			},
 			formDescription() {
 				const description = [
@@ -222,40 +246,26 @@
 			},
 		},
 		methods: {
-			/// Compute the current live time range, or null if not available.
-			async getLiveTimeRange() {
-				if (this.dashboards.length === 0) {
-					return null;
-				}
-				const timestampNewest = await this.getTimestamp();
-				if (timestampNewest === null) {
-					return null;
-				}
-				return [timestampNewest - this.periodUs, timestampNewest];
-			},
-			/// Update the live time range, if currently following live data.
+			/// Update the live timeline range.
 			async updateLiveTimeRange() {
-				if (!this.live) {
+				if (this.dashboards.length === 0) {
 					return;
 				}
 				this.loading = true;
 				try {
-					const timeRange = await this.getLiveTimeRange();
-					if (this.live && timeRange !== null) {
-						this.timeRange = timeRange;
+					const timestampNewest = await this.getTimestamp();
+					if (timestampNewest !== null) {
+						this.timeRange = [timestampNewest - this.periodUs, timestampNewest];
 					}
 				} finally {
 					this.loading = false;
 				}
 			},
-			/// Restore the live time range and clear any active zoom.
-			async resetZoom() {
+			/// Clear the active zoom selection.
+			resetZoom() {
+				this.zoomedTimeRange = null;
 				this.hoverTimestamp = null;
-				const timeRange = await this.getLiveTimeRange();
-				this.live = true;
-				if (timeRange !== null) {
-					this.timeRange = timeRange;
-				}
+				this.updateLiveTimeRange();
 			},
 			/// Update the cursor timestamp from the timeline slider position.
 			onTimelineUpdate(ratio) {
@@ -286,8 +296,7 @@
 				if (end <= start) {
 					return;
 				}
-				this.live = false;
-				this.timeRange = [start, end];
+				this.zoomedTimeRange = [start, end];
 				this.hoverTimestamp = null;
 			},
 			/// Anchor the timestamp extrapolation on the newest timestamp fetched by a dashboard.

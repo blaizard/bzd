@@ -13,8 +13,8 @@
 			@pointerup="onPointerUp"
 			@pointercancel="onPointerCancel"
 		>
-			<div v-if="selection" class="timeline-slider-selection" :style="selectionStyle"></div>
-			<div v-else class="timeline-slider-cursor" :style="cursorStyle"></div>
+			<div v-if="displaySelection" class="timeline-slider-selection" :style="selectionStyle"></div>
+			<div v-if="!dragSelection" class="timeline-slider-cursor" :style="cursorStyle"></div>
 		</div>
 		<div class="timeline-slider-range">
 			<span>{{ startLabel }}</span>
@@ -31,13 +31,14 @@
 			endLabel: { type: String, default: "" },
 			currentLabel: { type: String, default: "" },
 			live: { type: Boolean, default: false },
+			selection: { type: Array, default: null },
 		},
 		emits: ["update:modelValue", "select"],
 		data: function () {
 			return {
 				dragging: false,
 				dragStart: null,
-				selection: null,
+				dragSelection: null,
 			};
 		},
 		computed: {
@@ -49,8 +50,14 @@
 				const percent = this.clampedValue * 100;
 				return { left: percent + "%", transform: `translateX(-${percent}%)` };
 			},
+			displaySelection() {
+				return this.dragSelection ?? this.selection;
+			},
 			selectionStyle() {
-				const [start, end] = this.selectionRange();
+				if (!this.displaySelection) {
+					return {};
+				}
+				const [start, end] = this.displaySelection;
 				return { left: start * 100 + "%", width: (end - start) * 100 + "%" };
 			},
 		},
@@ -66,12 +73,15 @@
 				this.$emit("update:modelValue", Math.min(Math.max(value, 0), 1));
 			},
 			selectionRange() {
-				return [Math.min(this.selection[0], this.selection[1]), Math.max(this.selection[0], this.selection[1])];
+				return [
+					Math.min(this.dragSelection[0], this.dragSelection[1]),
+					Math.max(this.dragSelection[0], this.dragSelection[1]),
+				];
 			},
 			resetDrag(event) {
 				this.dragging = false;
 				this.dragStart = null;
-				this.selection = null;
+				this.dragSelection = null;
 				if (event && this.$refs.track.hasPointerCapture(event.pointerId)) {
 					this.$refs.track.releasePointerCapture(event.pointerId);
 				}
@@ -82,7 +92,7 @@
 				}
 				this.dragging = true;
 				this.dragStart = { x: event.clientX, ratio: this.ratioFromEvent(event) };
-				this.selection = null;
+				this.dragSelection = null;
 				this.$refs.track.setPointerCapture(event.pointerId);
 			},
 			onPointerMove(event) {
@@ -90,13 +100,13 @@
 					return;
 				}
 				const ratio = this.ratioFromEvent(event);
-				if (!this.selection) {
+				if (!this.dragSelection) {
 					if (Math.abs(event.clientX - this.dragStart.x) < 4) {
 						return;
 					}
-					this.selection = [this.dragStart.ratio, ratio];
+					this.dragSelection = [this.dragStart.ratio, ratio];
 				} else {
-					this.selection[1] = ratio;
+					this.dragSelection[1] = ratio;
 				}
 			},
 			onPointerUp(event) {
@@ -104,10 +114,10 @@
 					return;
 				}
 				const ratio = this.ratioFromEvent(event);
-				if (this.selection) {
-					this.selection[1] = ratio;
+				if (this.dragSelection) {
+					this.dragSelection[1] = ratio;
 				}
-				const selection = this.selection ? this.selectionRange() : null;
+				const selection = this.dragSelection ? this.selectionRange() : null;
 				this.resetDrag(event);
 				if (selection) {
 					const [start, end] = selection;
