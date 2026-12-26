@@ -138,6 +138,24 @@
                 "get",
                 "/x/nodes/brand-new-uid-xyz/somekey?count=0"
             ]
+        },
+        {
+            "doc": "Check that list with a null paging value falls back to default paging.",
+            "expects": {
+                "status": 200
+            },
+            "request": [
+                "post",
+                "/api/v1/list",
+                {
+                    "data": {
+                        "paging": null,
+                        "path": [
+                            "memory"
+                        ]
+                    }
+                }
+            ]
         }
     ]
 }

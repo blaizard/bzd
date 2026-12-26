@@ -181,7 +181,7 @@ const Exception = ExceptionFactory("backend");
 	backend.rest.handle("post", "/list", async function (inputs) {
 		try {
 			const { volume, pathList } = getInternalPath(inputs.path);
-			const maxOrPaging = "paging" in inputs ? inputs.paging : 50;
+			const maxOrPaging = inputs.paging ?? 50;
 
 			if (!volume) {
 				const volumeNames = Object.keys(volumes);
