@@ -19,7 +19,7 @@
 				:startLabel="timeRangeLabels[0]"
 				:endLabel="timeRangeLabels[1]"
 				:currentLabel="timelineCurrentLabel"
-				:live="hoverTimestamp === null && selectedTimeRange === null"
+				:live="live && hoverTimestamp === null"
 				@update:modelValue="onTimelineUpdate"
 				@select="onTimelineSelect"
 			/>
@@ -38,6 +38,7 @@
 					:endpoint="endpoint"
 					:options="dashboard"
 					:timeRange="timeRange"
+					:live="live"
 					:configuration="options.configuration"
 					:hoverTimestamp="hoverTimestamp"
 					@update:configuration="options = { ...options, configuration: $event }"
@@ -68,9 +69,25 @@
 	import { dateToDefaultString } from "#bzd/nodejs/utils/to_string.js";
 	import { arrayFindCommonPrefix } from "#bzd/nodejs/utils/array.js";
 	import LocalStorage from "#bzd/nodejs/core/localstorage.js";
-	import Lock from "#bzd/nodejs/core/lock.js";
 
 	const optionsStorageKey = "bzd-artifacts-plugin-nodes-view-dashboard-options";
+	const intervalPeriods = {
+		"Last 5 minutes": 5 * 60 * 1000000,
+		"Last 15 minutes": 15 * 60 * 1000000,
+		"Last 30 minutes": 30 * 60 * 1000000,
+		"Last 1 hour": 1 * 60 * 60 * 1000000,
+		"Last 3 hours": 3 * 60 * 60 * 1000000,
+		"Last 6 hours": 6 * 60 * 60 * 1000000,
+		"Last 12 hours": 12 * 60 * 60 * 1000000,
+		"Last 24 hours": 24 * 60 * 60 * 1000000,
+		"Last 2 days": 2 * 24 * 60 * 60 * 1000000,
+		"Last 7 days": 7 * 24 * 60 * 60 * 1000000,
+		"Last 30 days": 30 * 24 * 60 * 60 * 1000000,
+		"Last 6 months": 6 * 30 * 24 * 60 * 60 * 1000000,
+		"Last 1 year": 365 * 24 * 60 * 60 * 1000000,
+		"Last 2 years": 2 * 365 * 24 * 60 * 60 * 1000000,
+		"Last 5 years": 5 * 365 * 24 * 60 * 60 * 1000000,
+	};
 
 	export default {
 		mixins: [Base, Component],
@@ -91,8 +108,8 @@
 				},
 				// Cached information for the getTimestamp function.
 				getTimestampCache: null,
-				liveTimeRange: [null, null],
-				selectedTimeRange: null,
+				timeRange: [null, null],
+				live: true,
 				options: {
 					interval: "Last 15 minutes",
 					tags: null,
@@ -100,17 +117,12 @@
 				},
 				// Per-dashboard heartbeat state: { counter, period }, used by the heartbeat directive.
 				heartbeats: new Map(),
-				periodUs: null,
-				lock: new Lock(),
 				viewportUpdatedTimeout: null,
 				timestampTimer: null,
 				hoverTimestamp: null,
 			};
 		},
 		watch: {
-			async triggerConditionsChange() {
-				await this.triggerFetch();
-			},
 			"options.interval"() {
 				this.resetZoom();
 			},
@@ -130,16 +142,9 @@
 			await this.fetchDashboards();
 			this.viewportUpdated();
 			window.addEventListener("scroll", this.handleScroll);
-			this.timestampTimer = setInterval(async () => {
-				this.loading = true;
-				try {
-					const timestampNewest = await this.getTimestamp();
-					if (timestampNewest !== null) {
-						this.liveTimeRange = [timestampNewest - this.periodUs, timestampNewest];
-					}
-				} finally {
-					this.loading = false;
-				}
+			this.updateLiveTimeRange();
+			this.timestampTimer = setInterval(() => {
+				this.updateLiveTimeRange();
 			}, 1000);
 		},
 		beforeUnmount() {
@@ -148,58 +153,8 @@
 			clearInterval(this.timestampTimer);
 		},
 		computed: {
-			// Conditions that can trigger a new data fetch.
-			triggerConditionsChange() {
-				return [this.dashboards, this.options.interval, this.viewport];
-			},
-			intervalOptions() {
-				return {
-					"Last 5 minutes": async () => {
-						await this.useLastPeriod(5 * 60 * 1000000);
-					},
-					"Last 15 minutes": async () => {
-						await this.useLastPeriod(15 * 60 * 1000000);
-					},
-					"Last 30 minutes": async () => {
-						await this.useLastPeriod(30 * 60 * 1000000);
-					},
-					"Last 1 hour": async () => {
-						await this.useLastPeriod(1 * 60 * 60 * 1000000);
-					},
-					"Last 3 hours": async () => {
-						await this.useLastPeriod(3 * 60 * 60 * 1000000);
-					},
-					"Last 6 hours": async () => {
-						await this.useLastPeriod(6 * 60 * 60 * 1000000);
-					},
-					"Last 12 hours": async () => {
-						await this.useLastPeriod(12 * 60 * 60 * 1000000);
-					},
-					"Last 24 hours": async () => {
-						await this.useLastPeriod(24 * 60 * 60 * 1000000);
-					},
-					"Last 2 days": async () => {
-						await this.useLastPeriod(2 * 24 * 60 * 60 * 1000000);
-					},
-					"Last 7 days": async () => {
-						await this.useLastPeriod(7 * 24 * 60 * 60 * 1000000);
-					},
-					"Last 30 days": async () => {
-						await this.useLastPeriod(30 * 24 * 60 * 60 * 1000000);
-					},
-					"Last 6 months": async () => {
-						await this.useLastPeriod(6 * 30 * 24 * 60 * 60 * 1000000);
-					},
-					"Last 1 year": async () => {
-						await this.useLastPeriod(365 * 24 * 60 * 60 * 1000000);
-					},
-					"Last 2 years": async () => {
-						await this.useLastPeriod(2 * 365 * 24 * 60 * 60 * 1000000);
-					},
-					"Last 5 years": async () => {
-						await this.useLastPeriod(5 * 365 * 24 * 60 * 60 * 1000000);
-					},
-				};
+			periodUs() {
+				return intervalPeriods[this.options.interval] ?? intervalPeriods["Last 15 minutes"];
 			},
 			availableTags() {
 				return [...new Set(this.dashboards.map((dashboard) => dashboard.tags || []).flat())].sort();
@@ -219,9 +174,6 @@
 			endpoint() {
 				const [volume, uid, ..._] = this.pathList;
 				return "/x/" + encodeURIComponent(volume) + "/" + encodeURIComponent(uid);
-			},
-			timeRange() {
-				return this.selectedTimeRange ?? this.liveTimeRange;
 			},
 			ready() {
 				return this.timeRange[0] !== null && this.timeRange[1] !== null;
@@ -249,14 +201,14 @@
 				if (this.hoverTimestamp !== null) {
 					return dateToDefaultString(this.hoverTimestamp / 1000);
 				}
-				return this.selectedTimeRange === null ? "Live" : "Zoomed";
+				return this.live ? "Live" : "Zoomed";
 			},
 			formDescription() {
 				const description = [
 					{
 						type: "Dropdown",
 						name: "interval",
-						list: Object.keys(this.intervalOptions),
+						list: Object.keys(intervalPeriods),
 					},
 				];
 				if (this.displayedDashboards.length === 0) {
@@ -270,13 +222,44 @@
 			},
 		},
 		methods: {
-			resetZoom() {
-				this.selectedTimeRange = null;
+			/// Compute the current live time range, or null if not available.
+			async getLiveTimeRange() {
+				if (this.dashboards.length === 0) {
+					return null;
+				}
+				const timestampNewest = await this.getTimestamp();
+				if (timestampNewest === null) {
+					return null;
+				}
+				return [timestampNewest - this.periodUs, timestampNewest];
+			},
+			/// Update the live time range, if currently following live data.
+			async updateLiveTimeRange() {
+				if (!this.live) {
+					return;
+				}
+				this.loading = true;
+				try {
+					const timeRange = await this.getLiveTimeRange();
+					if (this.live && timeRange !== null) {
+						this.timeRange = timeRange;
+					}
+				} finally {
+					this.loading = false;
+				}
+			},
+			/// Restore the live time range and clear any active zoom.
+			async resetZoom() {
 				this.hoverTimestamp = null;
+				const timeRange = await this.getLiveTimeRange();
+				this.live = true;
+				if (timeRange !== null) {
+					this.timeRange = timeRange;
+				}
 			},
 			/// Update the cursor timestamp from the timeline slider position.
 			onTimelineUpdate(ratio) {
-				if (this.selectedTimeRange !== null) {
+				if (!this.live) {
 					this.resetZoom();
 					return;
 				}
@@ -303,7 +286,8 @@
 				if (end <= start) {
 					return;
 				}
-				this.selectedTimeRange = [start, end];
+				this.live = false;
+				this.timeRange = [start, end];
 				this.hoverTimestamp = null;
 			},
 			/// Anchor the timestamp extrapolation on the newest timestamp fetched by a dashboard.
@@ -383,9 +367,6 @@
 				const elapsedTime = timestampUs() - this.getTimestampCache.client;
 				return this.getTimestampCache.server + elapsedTime;
 			},
-			async useLastPeriod(periodUs) {
-				this.periodUs = periodUs;
-			},
 			// Gather all inputs to gather from the list of dashboards.
 			inputsKeysFromDashboards(dashboards) {
 				return [
@@ -397,13 +378,6 @@
 							.flat(),
 					),
 				];
-			},
-			async triggerFetch() {
-				if (this.dashboards && this.options.interval in this.intervalOptions && this.viewport.dashboards.length > 0) {
-					await this.lock.acquire(async () => {
-						await this.intervalOptions[this.options.interval]();
-					});
-				}
 			},
 			dashboardClass(dashboard) {
 				return {

@@ -29,6 +29,7 @@
 			options: { mandatory: true, type: Object },
 			endpoint: { mandatory: true, type: String },
 			timeRange: { mandatory: true, type: Array },
+			live: { type: Boolean, default: true },
 			configuration: { type: Object, default: () => ({}) },
 			hoverTimestamp: { type: Number, default: null },
 		},
@@ -40,8 +41,9 @@
 			return {
 				collection: new TimeseriesCollection(),
 				fetching: false,
+				requestId: 0,
 				liveTimer: null,
-				refreshPeriodMs: null,
+				refreshPeriodMs: 3000,
 			};
 		},
 		watch: {
@@ -51,11 +53,11 @@
 					this.chart.update("none"); // "none" suppress animation.
 				}
 			},
-			timeRange(value, previous) {
+			timeRange() {
 				this.applyTimeRange();
-				if (value[1] - value[0] !== previous[1] - previous[0]) {
-					this.initialize();
-				}
+			},
+			windowKey() {
+				this.reload();
 			},
 			hoverTimestamp() {
 				if (this.chart) {
@@ -146,9 +148,10 @@
 				}),
 			);
 			this.applyTimeRange();
-			await this.initialize();
+			await this.reload();
 		},
 		beforeUnmount() {
+			this.requestId++;
 			clearInterval(this.liveTimer);
 			this.collection.close();
 			if (this.chart) {
@@ -157,6 +160,15 @@
 			}
 		},
 		computed: {
+			windowKey() {
+				if (!this.timeRange) {
+					return null;
+				}
+				if (this.live) {
+					return "live:" + (this.timeRange[1] - this.timeRange[0]);
+				}
+				return "fixed:" + this.timeRange[0] + ":" + this.timeRange[1];
+			},
 			graphType() {
 				return this.options.type;
 			},
@@ -186,47 +198,65 @@
 			},
 		},
 		methods: {
-			async initialize() {
-				if (this.fetching) {
-					return;
-				}
+			/// Load a fresh snapshot of the current time range.
+			async reload() {
+				const requestId = ++this.requestId;
 				this.fetching = true;
 				try {
-					const width = this.$el.clientWidth;
+					const timeRange = [...this.timeRange];
+					const periodUs = timeRange[1] - timeRange[0];
+					const width = Math.max(this.$el.clientWidth, 1);
 					const count = Math.max(Math.round(width / 2), 100);
-					const periodUs = this.timeRange[1] - this.timeRange[0];
-					this.refreshPeriodMs = Math.max(Math.round(periodUs / 1000 / width), 3000);
+					const refreshPeriodMs = Math.max(Math.round(periodUs / 1000 / width), 3000);
+					this.refreshPeriodMs = refreshPeriodMs;
+					const data = await this.fetchData({ before: timeRange[1], after: timeRange[0], count: count }, true);
+					if (requestId !== this.requestId) {
+						return;
+					}
 					this.collection.reset({ periodLimit: periodUs });
-					this.collection.add(
-						await this.fetchData({ before: this.timeRange[1], after: this.timeRange[0], count: count }, true),
-					);
+					this.collection.add(data);
 					this.applyTimeRange();
 					this.emitTimestamp();
+					this.updateLiveTimer();
 				} finally {
-					this.fetching = false;
+					if (requestId === this.requestId) {
+						this.fetching = false;
+					}
 				}
-
-				// Fetch new data.
-				clearInterval(this.liveTimer);
-				this.liveTimer = setInterval(async () => {
-					await this.fetchLatest();
-				}, this.refreshPeriodMs);
 			},
+			/// Start or stop polling for new data based on the live mode.
+			updateLiveTimer() {
+				clearInterval(this.liveTimer);
+				this.liveTimer = null;
+				if (this.live) {
+					this.liveTimer = setInterval(() => {
+						this.fetchLatest();
+					}, this.refreshPeriodMs);
+				}
+			},
+			/// Fetch new data since the newest sample, in live mode.
 			async fetchLatest() {
-				if (this.fetching) {
+				if (!this.live || this.fetching) {
 					return;
 				}
 				const [, timestampNewest] = this.collection.timeRange;
 				if (timestampNewest === null) {
 					return;
 				}
+				const requestId = this.requestId;
 				this.fetching = true;
 				try {
-					this.collection.add(await this.fetchData({ after: timestampNewest, count: 100, sampling: "newest" }));
+					const data = await this.fetchData({ after: timestampNewest, count: 100, sampling: "newest" });
+					if (!this.live || requestId !== this.requestId) {
+						return;
+					}
+					this.collection.add(data);
 					this.applyTimeRange();
 					this.emitTimestamp();
 				} finally {
-					this.fetching = false;
+					if (requestId === this.requestId) {
+						this.fetching = false;
+					}
 				}
 			},
 			async fetchData({ count, before = null, after = null, sampling = null }, updateLoading = false) {
@@ -283,16 +313,17 @@
 				}
 			},
 			applyTimeRange() {
-				if (this.chart) {
-					// Extend the window to include the newest fetched data, otherwise newly
-					// arrived samples would be clipped until the next time range update.
-					const [, timestampNewest] = this.collection.timeRange;
-					const timestampMax =
-						timestampNewest === null ? this.timeRange[1] : Math.max(this.timeRange[1], timestampNewest);
-					this.chart.options.scales.x.min = this.timeRange[0] / 1000;
-					this.chart.options.scales.x.max = timestampMax / 1000;
-					this.chart.update("none"); // "none" suppress animation.
+				if (!this.chart || !this.timeRange) {
+					return;
 				}
+				// In live mode, include newly fetched samples until the next time range update.
+				// In fixed mode the snapshot is already bounded to the selected range.
+				const [, timestampNewest] = this.collection.timeRange;
+				const timestampMax =
+					timestampNewest === null ? this.timeRange[1] : Math.max(this.timeRange[1], timestampNewest);
+				this.chart.options.scales.x.min = this.timeRange[0] / 1000;
+				this.chart.options.scales.x.max = timestampMax / 1000;
+				this.chart.update("none"); // "none" suppress animation.
 			},
 			/// Draw a vertical line at the synchronized timestamp on the chart.
 			crosshairPlugin() {

@@ -37,6 +37,7 @@
 			options: { mandatory: true, type: Object },
 			endpoint: { mandatory: true, type: String },
 			timeRange: { mandatory: true, type: Array },
+			live: { type: Boolean, default: true },
 			configuration: { type: Object, default: () => ({}) },
 			hoverTimestamp: { type: Number, default: null },
 		},
