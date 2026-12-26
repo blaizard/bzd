@@ -11,9 +11,10 @@
 			@pointerdown="onPointerDown"
 			@pointermove="onPointerMove"
 			@pointerup="onPointerUp"
-			@pointercancel="onPointerUp"
+			@pointercancel="onPointerCancel"
 		>
-			<div class="timeline-slider-cursor" :style="cursorStyle"></div>
+			<div v-if="selection" class="timeline-slider-selection" :style="selectionStyle"></div>
+			<div v-else class="timeline-slider-cursor" :style="cursorStyle"></div>
 		</div>
 		<div class="timeline-slider-range">
 			<span>{{ startLabel }}</span>
@@ -31,10 +32,12 @@
 			currentLabel: { type: String, default: "" },
 			live: { type: Boolean, default: false },
 		},
-		emits: ["update:modelValue"],
+		emits: ["update:modelValue", "select"],
 		data: function () {
 			return {
 				dragging: false,
+				dragStart: null,
+				selection: null,
 			};
 		},
 		computed: {
@@ -45,6 +48,10 @@
 			cursorStyle() {
 				const percent = this.clampedValue * 100;
 				return { left: percent + "%", transform: `translateX(-${percent}%)` };
+			},
+			selectionStyle() {
+				const [start, end] = this.selectionRange();
+				return { left: start * 100 + "%", width: (end - start) * 100 + "%" };
 			},
 		},
 		methods: {
@@ -58,31 +65,66 @@
 			emitValue(value) {
 				this.$emit("update:modelValue", Math.min(Math.max(value, 0), 1));
 			},
-			updateFromEvent(event) {
-				this.emitValue(this.ratioFromEvent(event));
+			selectionRange() {
+				return [Math.min(this.selection[0], this.selection[1]), Math.max(this.selection[0], this.selection[1])];
+			},
+			resetDrag(event) {
+				this.dragging = false;
+				this.dragStart = null;
+				this.selection = null;
+				if (event && this.$refs.track.hasPointerCapture(event.pointerId)) {
+					this.$refs.track.releasePointerCapture(event.pointerId);
+				}
 			},
 			onPointerDown(event) {
 				if (event.button !== 0) {
 					return;
 				}
 				this.dragging = true;
+				this.dragStart = { x: event.clientX, ratio: this.ratioFromEvent(event) };
+				this.selection = null;
 				this.$refs.track.setPointerCapture(event.pointerId);
-				this.updateFromEvent(event);
 			},
 			onPointerMove(event) {
 				if (!this.dragging) {
 					return;
 				}
-				this.updateFromEvent(event);
+				const ratio = this.ratioFromEvent(event);
+				if (!this.selection) {
+					if (Math.abs(event.clientX - this.dragStart.x) < 4) {
+						return;
+					}
+					this.selection = [this.dragStart.ratio, ratio];
+				} else {
+					this.selection[1] = ratio;
+				}
 			},
 			onPointerUp(event) {
 				if (!this.dragging) {
 					return;
 				}
-				this.dragging = false;
-				if (this.$refs.track.hasPointerCapture(event.pointerId)) {
-					this.$refs.track.releasePointerCapture(event.pointerId);
+				const ratio = this.ratioFromEvent(event);
+				if (this.selection) {
+					this.selection[1] = ratio;
 				}
+				const selection = this.selection ? this.selectionRange() : null;
+				this.resetDrag(event);
+				if (selection) {
+					const [start, end] = selection;
+					if (end >= 0.98 && end - start <= 0.05) {
+						this.$emit("select", null);
+					} else if (end > start) {
+						this.$emit("select", selection);
+					}
+				} else {
+					this.emitValue(ratio);
+				}
+			},
+			onPointerCancel(event) {
+				if (!this.dragging) {
+					return;
+				}
+				this.resetDrag(event);
 			},
 		},
 	};
@@ -153,6 +195,17 @@
 				bottom: 0;
 				width: 2px;
 				background-color: $bzdGraphColorGray;
+				pointer-events: none;
+			}
+
+			.timeline-slider-selection {
+				position: absolute;
+				top: 0;
+				bottom: 0;
+				box-sizing: border-box;
+				background-color: rgba($fieldSpecialBgColor, 25%);
+				border-left: 2px solid $fieldSpecialBgColor;
+				border-right: 2px solid $fieldSpecialBgColor;
 				pointer-events: none;
 			}
 		}
