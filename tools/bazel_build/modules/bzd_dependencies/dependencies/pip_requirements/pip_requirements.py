@@ -5,13 +5,14 @@ import typing
 
 from context.context import Context
 from dependencies.interface import Dependencies
+from dependencies.targets import findMacroTargets
 
 _PIN = re.compile(r"^([A-Za-z0-9][A-Za-z0-9._-]*)(?:\[[^\]]*\])?\s*==\s*(\S+)")
-_LOCATION = re.compile(r"^(.*?):\d+:\d+: .*? (\S+)$")
+_LOCATION = re.compile(r"^(.*):\d+:\d+$")
 
 
 class PipRequirements:
-	"""Discover and upgrade the locks managed by compile_pip_requirements rules."""
+	"""Discover and upgrade the locks managed by uv lock rules."""
 
 	def __init__(self, context: Context) -> None:
 		self.context = context
@@ -27,7 +28,7 @@ class PipRequirements:
 		return dependencies
 
 	def upgrade(self, dependencies: dict[str, Dependencies]) -> typing.Iterator[tuple[str, Dependencies]]:
-		"""Upgrade every requirements lock by running the update target of its compile rule."""
+		"""Upgrade every requirements lock by running its uv run target."""
 
 		targets = [target for target in self._targets() if target[0] in dependencies]
 		snapshots = {lock: lock.read_bytes() for _, _, lock in targets}
@@ -39,11 +40,6 @@ class PipRequirements:
 			for path, content in snapshots.items():
 				path.write_bytes(content)
 			raise
-		finally:
-			# rules_python replaces os.replace with shutil.copy, which leaves pip-compile atomic writes behind.
-			for _, _, lock in targets:
-				for path in lock.parent.glob(".__atomic-write*"):
-					path.unlink(missing_ok=True)
 
 	def _getLock(self, lock: pathlib.Path) -> Dependencies:
 		"""Get all pinned requirements of a lock file, one per occurrence."""
@@ -56,34 +52,32 @@ class PipRequirements:
 		return dependencies
 
 	def _targets(self) -> typing.Iterator[tuple[str, pathlib.Path, pathlib.Path]]:
-		"""Discover the update targets of the compile_pip_requirements rules."""
+		"""Discover the lock targets and their requirements files."""
 
-		repos = self.context.getLocalBzlmod()
-		expression = " + ".join(["//...", *(f"@{repo}//..." for repo in repos)])
-		result = self.context.localBazel(
-			["query", f'kind(py_binary, attr(generator_function, "pip_compile", {expression}))', "--output=location"],
-			timeoutS=None,
-		)
-		for line in sorted(result.getStdout().splitlines()):
-			location = _LOCATION.match(line)
-			if location is None:
+		targets = []
+		for rule in findMacroTargets(self.context, "lock"):
+			if rule.get("ruleClass") != "_pip_compile":
 				continue
-			path, label = location.groups()
-			name = label.rsplit(":", 1)[-1].removesuffix(".update")
-			lock = (pathlib.Path(path).parent / f"{name}.txt").resolve()
+			attributes = {attribute["name"]: attribute for attribute in rule["attribute"]}
+			output = attributes.get("output", {}).get("stringValue")
+			location = _LOCATION.match(rule["location"])
+			if output is None or location is None:
+				raise RuntimeError(f"Cannot find the requirements output of '{rule['name']}'.")
+			lock = (pathlib.Path(location.group(1)).parent / output).resolve()
 			root = next((parent for parent in lock.parents if (parent / "MODULE.bazel").exists()), None)
 			if root is None:
 				raise RuntimeError(f"Cannot find the module root of '{lock}'.")
-			yield label, root, lock
+			targets.append((rule["name"], root, lock))
+		yield from sorted(targets)
 
 	def _runBazel(self, moduleRoot: pathlib.Path, label: str) -> None:
-		"""Run the update target from the module root so rules_python writes to the right files."""
+		"""Run the uv lock target so it writes to the module's source tree."""
 
 		self.context.localBazel(
 			[
 				"run",
-				f"--run_under=env -C {shlex.quote(str(moduleRoot))} BUILD_WORKSPACE_DIRECTORY={shlex.quote(str(moduleRoot))}",
-				label,
+				f"--run_under=env BUILD_WORKSPACE_DIRECTORY={shlex.quote(str(moduleRoot))}",
+				f"{label}.run",
 				"--",
 				"--upgrade",
 			],

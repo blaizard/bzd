@@ -1,12 +1,11 @@
-load("@rules_python//python:pip.bzl", "compile_pip_requirements")
+load("@rules_python//python/uv:lock.bzl", "lock")
 
-compile_pip_requirements(
+lock(
     name = "requirements",
-    timeout = "long",
-    env = {"CUSTOM_COMPILE_COMMAND": "bazel run @bzd_sanitizer//python:requirements.update"},
-    extra_args = ["--no-strip-extras"],
+    srcs = [":requirements.in"],
+    out = "requirements.txt",
+    directory = "",
     generate_hashes = True,
-    requirements_in = ":requirements.in",
-    requirements_txt = ":requirements.txt",
+    strip_extras = False,
     tags = ["manual"],
 )

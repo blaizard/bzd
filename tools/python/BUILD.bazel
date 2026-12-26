@@ -1,6 +1,6 @@
 load("@bzd_lib//:sh_binary_wrapper.bzl", "sh_binary_wrapper")
-load("@rules_python//python:pip.bzl", "compile_pip_requirements")
 load("@rules_python//python/entry_points:py_console_script_binary.bzl", "py_console_script_binary")
+load("@rules_python//python/uv:lock.bzl", "lock")
 
 exports_files([
     "requirements.txt",
@@ -38,13 +38,12 @@ sh_binary_wrapper(
 )
 
 # bazel run //tools/python:requirements.update
-compile_pip_requirements(
+lock(
     name = "requirements",
-    timeout = "long",
-    extra_args = ["--no-strip-extras"],
+    srcs = [":requirements.in"],
+    out = "requirements.txt",
     generate_hashes = True,
-    requirements_in = ":requirements.in",
-    requirements_txt = ":requirements.txt",
+    strip_extras = False,
     tags = ["manual"],
 )
 

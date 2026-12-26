@@ -128,6 +128,9 @@ bzd_disk_clean()
     echo "---- Clean pip cache.."
     rm -rf ~/.cache/pip
 
+    echo "---- Clean uv cache.."
+    rm -rf ~/.cache/uv
+
     if command -v npm >/dev/null 2>&1; then
         echo "---- Clean npm cache."
         npm cache clean --force 2>/dev/null
