@@ -4,7 +4,7 @@
             "inputs": {
                 "/data/temperature/{name}": {}
             },
-            "min": 0,
+            "softMin": 0,
             "tags": [
                 "sensors",
                 "temperature"
@@ -17,8 +17,8 @@
             "inputs": {
                 "/data/humidity/{name}": {}
             },
-            "max": 1,
-            "min": 0,
+            "softMax": 1,
+            "softMin": 0,
             "tags": [
                 "sensors",
                 "humidity"
@@ -31,7 +31,7 @@
             "inputs": {
                 "/data/pm25/{name}": {}
             },
-            "min": 0,
+            "softMin": 0,
             "tags": [
                 "sensors",
                 "pm25"
@@ -44,7 +44,7 @@
             "inputs": {
                 "/data/pm10/{name}": {}
             },
-            "min": 0,
+            "softMin": 0,
             "tags": [
                 "sensors",
                 "pm10"
@@ -54,6 +54,7 @@
             "unit": "ug/m3"
         },
         {
+            "softMin": 0,
             "inputs": {
                 "/data/power/{name}": {}
             },
@@ -66,6 +67,7 @@
             "unit": "W"
         },
         {
+            "softMin": 0,
             "inputs": {
                 "/data/voltage/{name}": {}
             },

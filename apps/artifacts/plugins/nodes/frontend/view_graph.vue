@@ -133,8 +133,8 @@
 								},
 							},
 							y: {
-								suggestedMin: this.options.min,
-								suggestedMax: this.options.max,
+								suggestedMin: this.options.softMin,
+								suggestedMax: this.options.softMax,
 								ticks: {
 									callback: (value, index, ticks) => {
 										return this.options.unit ? UCUMToString(value, this.options.unit, value) : value;

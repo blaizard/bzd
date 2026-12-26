@@ -4,8 +4,8 @@
             "inputs": {
                 "/data/cpu/{name}": {}
             },
-            "max": 1,
-            "min": 0,
+            "softMax": 1,
+            "softMin": 0,
             "tags": [
                 "compute",
                 "cpu"
@@ -18,8 +18,8 @@
             "inputs": {
                 "/data/gpu/{name}": {}
             },
-            "max": 1,
-            "min": 0,
+            "softMax": 1,
+            "softMin": 0,
             "tags": [
                 "compute",
                 "gpu"
@@ -32,7 +32,7 @@
             "inputs": {
                 "/data/cpu_frequency/{name}": {}
             },
-            "min": 0,
+            "softMin": 0,
             "tags": [
                 "compute",
                 "cpu"
@@ -46,7 +46,7 @@
                 "/data/disk/{name}/total": {},
                 "/data/disk/{name}/used": {}
             },
-            "min": 0,
+            "softMin": 0,
             "tags": [
                 "compute",
                 "disk"
@@ -60,7 +60,7 @@
                 "/data/memory/{name}/total": {},
                 "/data/memory/{name}/used": {}
             },
-            "min": 0,
+            "softMin": 0,
             "tags": [
                 "compute",
                 "memory"
@@ -76,8 +76,8 @@
             "inputs": {
                 "/data/io/{name}/usage": {}
             },
-            "max": 1,
-            "min": 0,
+            "softMax": 1,
+            "softMin": 0,
             "tags": [
                 "compute",
                 "i/o"
@@ -93,7 +93,7 @@
             "inputs": {
                 "/data/io/{name}/in": {}
             },
-            "min": 0,
+            "softMin": 0,
             "tags": [
                 "compute",
                 "i/o"
@@ -109,7 +109,7 @@
             "inputs": {
                 "/data/io/{name}/out": {}
             },
-            "min": 0,
+            "softMin": 0,
             "tags": [
                 "compute",
                 "i/o"
@@ -125,7 +125,7 @@
             "inputs": {
                 "/data/network/{name}/in": {}
             },
-            "min": 0,
+            "softMin": 0,
             "tags": [
                 "compute",
                 "network"
@@ -141,7 +141,7 @@
             "inputs": {
                 "/data/network/{name}/out": {}
             },
-            "min": 0,
+            "softMin": 0,
             "tags": [
                 "compute",
                 "network"
@@ -154,8 +154,8 @@
             "inputs": {
                 "/data/battery/{name}": {}
             },
-            "max": 1,
-            "min": 0,
+            "softMax": 1,
+            "softMin": 0,
             "tags": [
                 "compute",
                 "battery"
