@@ -3,12 +3,12 @@
 		<h1>Jobs</h1>
 		<table class="jobs" v-loading="beforeFetchJobs">
 			<tr>
-				<th>Id</th>
-				<th>Type</th>
-				<th>Status</th>
-				<th>Duration</th>
-				<th>Arguments</th>
-				<th v-if="$authentication.isAuthenticated"></th>
+				<th class="job-id">Id</th>
+				<th class="type">Type</th>
+				<th class="status">Status</th>
+				<th class="duration">Duration</th>
+				<th class="args">Arguments</th>
+				<th v-if="$authentication.isAuthenticated" class="actions"></th>
 			</tr>
 			<tr
 				v-for="(info, jobId) in jobs"
@@ -224,19 +224,38 @@
 
 <style lang="scss" scoped>
 	.jobs {
+		table-layout: fixed;
+
+		.job-id {
+			width: 12%;
+		}
+		.type {
+			width: 12%;
+		}
+		.status {
+			width: 14%;
+		}
+		.duration {
+			width: 10%;
+		}
+		.args {
+			white-space: normal;
+			overflow-wrap: anywhere;
+		}
+		.actions {
+			width: 90px;
+			white-space: nowrap;
+
+			> * {
+				display: inline-block;
+				margin-right: 5px;
+			}
+		}
 		.job {
 			&.interactive {
 				&:hover {
 					background-color: #eee;
 					cursor: pointer;
-				}
-			}
-			.actions {
-				width: 0;
-
-				> * {
-					display: inline-block;
-					margin-right: 5px;
 				}
 			}
 		}
