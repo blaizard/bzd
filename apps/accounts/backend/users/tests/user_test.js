@@ -223,5 +223,17 @@ describe("Users", () => {
 				Exception.assert(user.getToken(name, null) === null, "Forged token '{}' must be rejected.", name);
 			}
 		});
+
+		it("allows token scopes covered by the user roles", async () => {
+			const admin = User.create("admin");
+			admin.addRole("admin");
+			admin.addToken("app", TokenInfo.make("artifacts", ["/volume/env"], 30, /*rolling*/ false));
+			Exception.assertEqual(admin.getToken("app", null).getScopes().toList(), ["/volume/env"]);
+			const user = User.create("uid");
+			user.addRole("user");
+			await Exception.assertThrowsWithMatch(async () => {
+				user.addToken("app", TokenInfo.make("artifacts", ["/volume/env"], 30, /*rolling*/ false));
+			}, "not valid");
+		});
 	});
 });

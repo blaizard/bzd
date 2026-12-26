@@ -290,10 +290,14 @@ const Log = LogFactory("backend");
 		Exception.assertPrecondition(application, "Application '{}' does not exists.", inputs.application);
 
 		// Get the SSO token.
+		const scopes = application
+			.getScopes()
+			.toList()
+			.filter((scope) => session.getScopes().contains(scope));
 		const token = await backend.authentication.makeSSOToken(
 			inputs.application,
 			session,
-			application.getScopes().toList(),
+			scopes,
 			inputs.persistent === "true",
 		);
 

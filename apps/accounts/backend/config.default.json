@@ -4,7 +4,8 @@
             "redirect": "http://localhost:8081/",
             "scopes": [
                 "/self/basic/r",
-                "/applications"
+                "/applications",
+                "/volume"
             ]
         },
         "localhost": {
