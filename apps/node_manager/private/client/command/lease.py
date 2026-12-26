@@ -26,11 +26,22 @@ def leaseContext(
 	baseUrl = f"http://{host}:{port}"
 	stop = threading.Event()
 
+	def registerLease() -> str:
+		for attempt in range(3):
+			try:
+				return leasePeriod(baseUrl=baseUrl, name=name, ttl=ttl, httpClient=httpClient)
+			except Exception:
+				if attempt == 2:
+					raise
+				stop.wait(3)
+		raise RuntimeError("Failed to register lease.")
+
 	if leaseId is None:
 		# Register the workload
-		leaseId = leasePeriod(baseUrl=baseUrl, name=name, ttl=ttl, httpClient=httpClient)
+		leaseId = registerLease()
 
 	def heartbeatLoop() -> None:
+		nonlocal leaseId
 		consecutiveFailures = 0
 		while not stop.is_set():
 			# Sleep for half of the TTL to ensure we heartbeat in time,
@@ -42,10 +53,16 @@ def leaseContext(
 				httpClient.post(f"{baseUrl}/workload/heartbeat", json={"id": leaseId, "ttl": ttl})
 				consecutiveFailures = 0
 			except Exception as e:  # noqa: BLE001
-				consecutiveFailures += 1
 				logger.error(f"Heartbeat failed: {e}")
-				if consecutiveFailures > 2:
-					stop.set()
+				try:
+					leaseId = registerLease()
+					logger.info(f"Lease re-registered: {leaseId}")
+					consecutiveFailures = 0
+				except Exception as e:  # noqa: BLE001
+					logger.error(f"Lease re-registration failed: {e}")
+					consecutiveFailures += 1
+					if consecutiveFailures > 2:
+						stop.set()
 
 	heartbeatThread = threading.Thread(target=heartbeatLoop, daemon=True)
 	heartbeatThread.start()
