@@ -3,7 +3,7 @@ import os
 import pathlib
 import typing
 
-from bzd.utils.run import ExecuteResult
+from bzd.utils.run import ExecuteResult, StreamCallback
 from bzd.utils.run import localBazel as _localBazel
 
 _IGNORED_DIRECTORIES = {".git", ".opencode", "node_modules", "vendor_src"}
@@ -41,17 +41,14 @@ class Context:
 	def getLocalBzlmod(self) -> dict[str, pathlib.Path]:
 		"""Get the local bzlmod repositories mapped under the workspace."""
 
-		result = self.localBazel(
-			["mod", "show_repo", "--all_visible_repos", "--output=streamed_jsonproto"],
-			timeoutS=None,
-		)
 		repos: dict[str, pathlib.Path] = {}
-		for line in result.getStdout().splitlines():
+
+		def handleLine(line: str) -> None:
 			if not line.strip():
-				continue
+				return
 			entry = json.loads(line)
 			if entry.get("repoRuleName") != "local_repository":
-				continue
+				return
 			path = next(
 				(attribute.get("stringValue") for attribute in entry.get("attribute", []) if attribute.get("name") == "path"),
 				None,
@@ -59,4 +56,10 @@ class Context:
 			root = (self.workspace / path).resolve() if path is not None else None
 			if root is not None and root.is_relative_to(self.workspace):
 				repos[entry["apparentName"].removeprefix("@")] = root
+
+		self.localBazel(
+			["mod", "show_repo", "--all_visible_repos", "--output=streamed_jsonproto"],
+			timeoutS=None,
+			stdout=StreamCallback(callback=handleLine, mode=StreamCallback.Mode.LINE),
+		)
 		return repos
