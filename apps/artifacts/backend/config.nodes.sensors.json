@@ -54,10 +54,10 @@
             "unit": "ug/m3"
         },
         {
-            "softMin": 0,
             "inputs": {
                 "/data/power/{name}": {}
             },
+            "softMin": 0,
             "tags": [
                 "sensors",
                 "power"
@@ -67,10 +67,10 @@
             "unit": "W"
         },
         {
-            "softMin": 0,
             "inputs": {
                 "/data/voltage/{name}": {}
             },
+            "softMin": 0,
             "tags": [
                 "sensors",
                 "voltage"
