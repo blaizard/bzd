@@ -9,7 +9,7 @@ import typing
 from apps.artifacts.api.python.node.node import Node
 from apps.artifacts.api.python.release.mock import ReleaseMock
 from apps.artifacts.api.python.release.release import Release
-from apps.bootloader.binary import Binary, ExceptionBinaryAbort, StablePolicy
+from apps.bootloader.binary import Binary, ExceptionBinaryAbort
 from apps.bootloader.config_python import STABLE_VERSION, application, updatePath, updatePolicy
 from apps.bootloader.utils import RollingNamedTemporaryFile
 from bzd.logging import Logger
@@ -45,9 +45,8 @@ class Context:
 		)
 		parser.add_argument(
 			"--bootloader-update-policy",
-			type=StablePolicy,
-			choices=[e.value for e in StablePolicy],
-			help="Update policy to decide if the application is valid.",
+			type=float,
+			help="Minimum time in seconds the application must run to be considered stable.",
 		)
 		parser.add_argument(
 			"--bootloader-update-path",
@@ -92,8 +91,9 @@ class Context:
 		return pathlib.Path(self.values.bootloader_application)
 
 	@property
-	def updatePolicy(self) -> StablePolicy:
-		return StablePolicy(self.values.bootloader_update_policy or updatePolicy())
+	def updatePolicy(self) -> float:
+		value = self.values.bootloader_update_policy
+		return float(value if value is not None else updatePolicy())
 
 	@property
 	def updateInterval(self) -> float:
@@ -294,7 +294,7 @@ def bootloader(context: Context) -> int:
 			context.binary.run(
 				args=context.rest,
 				env=context.env,
-				stablePolicy=context.updatePolicy,
+				stablePolicyS=context.updatePolicy,
 				stableCallback=stableCallback,
 			)
 			return 0
@@ -364,18 +364,18 @@ def runSelfTests(logger: Logger) -> None:
 	context = ContextForTest(
 		args=[
 			"--bootloader-update-policy",
-			"returnCodeZero",
+			"0.05",
 			"--bootloader-self-path",
 			"a",
 			"--bootloader-stable-path",
 			"b",
 			"--bootloader-application",
-			noopBinary,
-			"hello",
+			sleepBinary,
+			"0.2",
 		],
 		logger=logger,
 	)
-	assert bootloader(context) == 0, "Error path test failed."
+	assert bootloader(context) == 0, "Stable binary test failed."
 	assert context.stableBinary is not None
 	assert context.stableBinary.name == "a"
 

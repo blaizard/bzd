@@ -1,4 +1,3 @@
-import enum
 import io
 import pathlib
 import stat
@@ -7,12 +6,6 @@ import typing
 
 from bzd.logging import Logger
 from bzd.utils.run import Cancellation, localCommand
-
-
-class StablePolicy(str, enum.Enum):
-	returnCodeZero = "returnCodeZero"
-	runningPast10s = "runningPast10s"
-	runningPast1h = "runningPast1h"
 
 
 class ExceptionBinaryAbort(Exception):
@@ -101,7 +94,7 @@ class Binary:
 	def run(
 		self,
 		args: list[str] | None = None,
-		stablePolicy: StablePolicy | None = None,
+		stablePolicyS: float | None = None,
 		stableCallback: typing.Callable[[], None] | None = None,
 		env: dict[str, str] | None = None,
 	) -> None:
@@ -109,13 +102,7 @@ class Binary:
 
 		self.logger.info(f"Running {self.binary} {' '.join(args or [])}")
 
-		# Timer to set the binary as stable.
-		if stableCallback and stablePolicy == StablePolicy.runningPast10s:
-			timer = threading.Timer(10, stableCallback)
-		elif stableCallback and stablePolicy == StablePolicy.runningPast1h:
-			timer = threading.Timer(3600, stableCallback)
-		else:
-			timer = None
+		timer = threading.Timer(stablePolicyS, stableCallback) if stableCallback and stablePolicyS is not None else None
 		if timer:
 			timer.start()
 
@@ -129,8 +116,6 @@ class Binary:
 					env=env,
 					cancellation=self.cancellation,
 				)
-				if stableCallback and stablePolicy == StablePolicy.returnCodeZero:
-					stableCallback()
 			except Exception:
 				if self.cancellation.triggered:
 					raise ExceptionBinaryAbort()

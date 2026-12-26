@@ -1,5 +1,5 @@
 {
     "application": "",
     "updatePath": "",
-    "updatePolicy": "runningPast1h"
+    "updatePolicy": 3600
 }
