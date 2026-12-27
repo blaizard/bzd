@@ -381,7 +381,8 @@ export default class HttpServer {
 				timeoutS: {},
 				exceptionGuard: {},
 				authentication: {
-					type: ["array", "null"],
+					type: ["array", "string", "null"],
+					enum: ["manual"],
 					items: {
 						type: "string",
 					},
@@ -434,8 +435,10 @@ export default class HttpServer {
 				request.params = match;
 
 				try {
-					// Check if this request needs authentication.
-					if (options.authentication) {
+					// Resolve authentication if needed.
+					if (options.authentication === "manual") {
+						context.session = (await httpServer.config.authentication.verify(context)) || null;
+					} else if (options.authentication) {
 						context.session = await httpServer.config.authentication.verify(context, options.authentication);
 						if (!context.session) {
 							throw httpServer.config.authentication.httpErrorUnauthorized(/*requestAuthentication*/ true);

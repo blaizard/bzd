@@ -119,18 +119,15 @@ const Exception = ExceptionFactory("backend");
 		return "private" in volumes[volume].options;
 	}
 
-	async function isAuthorizedVolume(context, volume) {
-		if (isVolumePrivate(volume)) {
-			const maybeSession = await backend.authentication.verify(context, /*scopes*/ ["/volume/" + volume]);
-			if (!maybeSession) {
-				return false;
-			}
+	function isAuthorizedVolume(context, volume) {
+		if (!isVolumePrivate(volume)) {
+			return true;
 		}
-		return true;
+		return Boolean(context.session && context.session.getScopes().contains("/volume/" + volume));
 	}
 
-	async function assertAuthorizedVolume(context, volume) {
-		if (!(await isAuthorizedVolume(context, volume))) {
+	function assertAuthorizedVolume(context, volume) {
+		if (!isAuthorizedVolume(context, volume)) {
 			throw backend.authentication.httpErrorUnauthorized(/*requestAuthentication*/ true);
 		}
 	}
@@ -155,7 +152,7 @@ const Exception = ExceptionFactory("backend");
 				const { volume, pathList } = getInternalPath(Utils.pathToKey(inputs.path));
 
 				assertVolumeReady(volume);
-				await assertAuthorizedVolume(this, volume);
+				assertAuthorizedVolume(this, volume);
 
 				Exception.assertPrecondition(volume, "There is no volume associated with this path: '{}'.", inputs.path);
 				const storage = await backend.cache.get("volume", volume);
@@ -191,7 +188,7 @@ const Exception = ExceptionFactory("backend");
 							name: volume,
 							type: "bucket",
 							plugin: volumes[volume].options.type,
-							authorized: await isAuthorizedVolume(this, volume),
+							authorized: isAuthorizedVolume(this, volume),
 						},
 						{
 							list: true,
@@ -205,7 +202,7 @@ const Exception = ExceptionFactory("backend");
 			}
 
 			assertVolumeReady(volume);
-			await assertAuthorizedVolume(this, volume);
+			assertAuthorizedVolume(this, volume);
 
 			const storage = await backend.cache.get("volume", volume);
 			const result = await storage.list(pathList, maxOrPaging, /*includeMetadata*/ true);

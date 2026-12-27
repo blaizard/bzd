@@ -47,6 +47,15 @@ export default class MockHttpServer {
 		);
 
 		Exception.assert(this.started === false, "Cannot add new routes if the server is started.");
+		if (typeof options.authentication === "string") {
+			Exception.assert(
+				options.authentication === "manual",
+				"The route {}::{} has invalid authentication policy '{}', expected 'manual' or an array of scopes.",
+				method,
+				path,
+				options.authentication,
+			);
+		}
 		if (options.authentication !== null) {
 			Exception.assert(
 				this.config.authentication,
@@ -63,8 +72,10 @@ export default class MockHttpServer {
 
 		this.routers[methodLower].add(path, async (params, context) => {
 			try {
-				// Check if this request needs authentication.
-				if (options.authentication) {
+				// Resolve authentication if needed.
+				if (options.authentication === "manual") {
+					context.session = (await this.config.authentication.verify(context)) || null;
+				} else if (options.authentication) {
 					context.session = await this.config.authentication.verify(context, options.authentication);
 					if (!context.session) {
 						throw this.config.authentication.httpErrorUnauthorized(/*requestAuthentication*/ true);
